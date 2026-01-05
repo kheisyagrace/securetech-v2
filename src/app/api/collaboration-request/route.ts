@@ -12,15 +12,15 @@ export async function POST(request: NextRequest) {
             return errorResponse("Name and email are required");
         }
 
-        const result = await query(
+        await query(
             `INSERT INTO collaboration_requests 
             (name, email, organization, position, research_area, proposal_summary, status)
-            VALUES ($1, $2, $3, $4, $5, $6, $7)
-            RETURNING *`,
+            VALUES (?, ?, ?, ?, ?, ?, ?)`,
             [name, email, organization, position, research_area, proposal_summary, "pending"]
         );
 
-        return createdResponse(result.rows[0], "Request submitted successfully");
+        const newRequestResult = await query('SELECT * FROM collaboration_requests WHERE id = LAST_INSERT_ID()');
+        return createdResponse(newRequestResult.rows[0], "Request submitted successfully");
     } catch (error) {
         return serverErrorResponse(error);
     }

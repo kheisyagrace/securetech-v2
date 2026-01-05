@@ -16,7 +16,7 @@ export async function PUT(
         const { id } = await params;
         const newsId = parseInt(id);
 
-        const check = await query('SELECT id FROM news_events WHERE id = $1', [newsId]);
+        const check = await query('SELECT id FROM news_events WHERE id = ?', [newsId]);
         if (check.rows.length === 0) return notFoundResponse("News not found");
 
         const body = await request.json();
@@ -25,25 +25,26 @@ export async function PUT(
         const isPublished = status === "published";
         const eventDateVal = event_date ? new Date(event_date) : null;
 
-        const result = await query(
+        await query(
             `UPDATE news_events SET
-            title = $1,
-            slug = $2,
-            type = $3,
-            excerpt = $4,
-            content = $5,
-            author = $6,
-            event_date = $7,
-            status = $8,
-            is_published = $9,
-            is_featured = $10,
+            title = ?,
+            slug = ?,
+            type = ?,
+            excerpt = ?,
+            content = ?,
+            author = ?,
+            event_date = ?,
+            status = ?,
+            is_published = ?,
+            is_featured = ?,
             updated_at = NOW()
-            WHERE id = $11
-            RETURNING *`,
+            WHERE id = ?`,
             [title, slug, type, excerpt, content, author, eventDateVal, status, isPublished, is_featured, newsId]
         );
 
-        return successResponse(result.rows[0], "News updated successfully");
+        const updatedResult = await query('SELECT * FROM news_events WHERE id = ?', [newsId]);
+
+        return successResponse(updatedResult.rows[0], "News updated successfully");
     } catch (error) {
         return serverErrorResponse(error);
     }
@@ -62,7 +63,7 @@ export async function DELETE(
         const { id } = await params;
         const newsId = parseInt(id);
 
-        await query('DELETE FROM news_events WHERE id = $1', [newsId]);
+        await query('DELETE FROM news_events WHERE id = ?', [newsId]);
 
         return successResponse(null, "News deleted successfully");
     } catch (error) {

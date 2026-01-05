@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Check if user exists
-        const existing = await query('SELECT id FROM users WHERE email = $1', [email]);
+        const existing = await query('SELECT id FROM users WHERE email = ?', [email]);
         if (existing.rows.length > 0) {
             return errorResponse("Email already registered", 409);
         }
@@ -22,14 +22,17 @@ export async function POST(request: NextRequest) {
         // Hash password and create user
         const passwordHash = await hashPassword(password);
 
-        const result = await query(
+        await query(
             `INSERT INTO users (name, email, password, role, created_at, updated_at)
-            VALUES ($1, $2, $3, $4, NOW(), NOW())
-            RETURNING id, name, email, role, created_at`,
+            VALUES (?, ?, ?, ?, NOW(), NOW())`,
             [name, email, passwordHash, role || "user"]
         );
 
-        return createdResponse(result.rows[0], "User registered successfully");
+        // Fetch the created user
+        const newUserResult = await query('SELECT id, name, email, role, created_at FROM users WHERE email = ?', [email]);
+        const newUser = newUserResult.rows[0];
+
+        return createdResponse(newUser, "User registered successfully");
     } catch (error) {
         return serverErrorResponse(error);
     }

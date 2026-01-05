@@ -16,27 +16,26 @@ export async function PUT(
         const { id } = await params;
         const pubId = parseInt(id);
 
-        const check = await query('SELECT id FROM publications WHERE id = $1', [pubId]);
+        const check = await query('SELECT id FROM publications WHERE id = ?', [pubId]);
         if (check.rows.length === 0) return notFoundResponse("Publication not found");
 
         const body = await request.json();
 
-        const result = await query(
+        await query(
             `UPDATE publications SET
-            title = $1,
-            authors = $2,
-            publication_type = $3,
-            year = $4,
-            journal_name = $5,
-            journal_url = $6,
-            url = $7,
-            description = $8,
+            title = ?,
+            authors = ?,
+            publication_type = ?,
+            year = ?,
+            journal_name = ?,
+            journal_url = ?,
+            url = ?,
+            description = ?,
             updated_at = NOW()
-            WHERE id = $9
-            RETURNING *`,
+            WHERE id = ?`,
             [
                 body.title,
-                body.authors,
+                JSON.stringify(body.authors), // MySQL doesn't support array types directly, usage JSON
                 body.publication_type,
                 parseInt(body.year),
                 body.journal_name,
@@ -47,7 +46,9 @@ export async function PUT(
             ]
         );
 
-        return successResponse(result.rows[0]);
+        const updatedResult = await query('SELECT * FROM publications WHERE id = ?', [pubId]);
+
+        return successResponse(updatedResult.rows[0]);
     } catch (error) {
         return serverErrorResponse(error);
     }
@@ -66,7 +67,7 @@ export async function DELETE(
         const { id } = await params;
         const pubId = parseInt(id);
 
-        await query('DELETE FROM publications WHERE id = $1', [pubId]);
+        await query('DELETE FROM publications WHERE id = ?', [pubId]);
 
         return successResponse(null, "Publication deleted successfully");
     } catch (error) {

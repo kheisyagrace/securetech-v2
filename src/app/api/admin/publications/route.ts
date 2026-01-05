@@ -36,14 +36,13 @@ export async function POST(request: NextRequest) {
         const pubType = body.publication_type || "paper";
         const year = parseInt(body.year);
 
-        const result = await query(
-            `INSERT INTO publications 
+        await query(
+            `INSERT INTO publications
             (title, authors, publication_type, year, journal_name, journal_url, url, description, created_at, updated_at)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW(), NOW())
-            RETURNING *`,
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
             [
                 body.title,
-                authors,
+                JSON.stringify(body.authors),
                 pubType,
                 year,
                 body.journal_name,
@@ -53,7 +52,8 @@ export async function POST(request: NextRequest) {
             ]
         );
 
-        return createdResponse(result.rows[0]);
+        const newPubResult = await query('SELECT * FROM publications WHERE id = LAST_INSERT_ID()');
+        return createdResponse(newPubResult.rows[0]);
     } catch (error) {
         return serverErrorResponse(error);
     }

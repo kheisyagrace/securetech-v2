@@ -10,7 +10,7 @@ export async function GET(
     try {
         const { slug } = await params;
 
-        const result = await query('SELECT * FROM news_events WHERE slug = $1', [slug]);
+        const result = await query('SELECT * FROM news_events WHERE slug = ?', [slug]);
 
         if (result.rows.length === 0) {
             return notFoundResponse("Article not found");

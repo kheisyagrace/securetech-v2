@@ -6,14 +6,14 @@ export async function GET() {
     try {
         // Fetch themes
         const themesResult = await query(
-            'SELECT * FROM research_themes WHERE is_active = $1 ORDER BY name ASC',
+            'SELECT * FROM research_themes WHERE is_active = ? ORDER BY name ASC',
             [true]
         );
         const themes = themesResult.rows;
 
         // Fetch published projects
         const projectsResult = await query(
-            'SELECT * FROM projects WHERE status = $1',
+            'SELECT * FROM projects WHERE status = ?',
             ['Published'] // Assuming status is used instead of is_published boolean? Schema has status.
             // Wait, Schema has is_featured, status. I should check if is_published exists. 
             // projects Keys: [..., 'status', ..., 'is_featured'...]

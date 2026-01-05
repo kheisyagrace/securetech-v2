@@ -16,22 +16,21 @@ export async function PUT(
         const { id } = await params;
         const heroId = parseInt(id);
 
-        const check = await query('SELECT id FROM heroes WHERE id = $1', [heroId]);
+        const check = await query('SELECT id FROM heroes WHERE id = ?', [heroId]);
         if (check.rows.length === 0) return notFoundResponse("Hero not found");
 
         const body = await request.json();
         const { title, mission_statement, tagline, background_image_url, is_active } = body;
 
-        const result = await query(
+        await query(
             `UPDATE heroes SET
-            title = $1,
-            mission_statement = $2,
-            tagline = $3,
-            background_image_url = $4,
-            is_active = $5,
+            title = ?,
+            mission_statement = ?,
+            tagline = ?,
+            background_image_url = ?,
+            is_active = ?,
             updated_at = NOW()
-            WHERE id = $6
-            RETURNING *`,
+            WHERE id = ?`,
             [
                 title,
                 mission_statement,
@@ -42,7 +41,9 @@ export async function PUT(
             ]
         );
 
-        return successResponse(result.rows[0]);
+        const updatedResult = await query('SELECT * FROM heroes WHERE id = ?', [heroId]);
+
+        return successResponse(updatedResult.rows[0]);
     } catch (error) {
         return serverErrorResponse(error);
     }
@@ -61,7 +62,7 @@ export async function DELETE(
         const { id } = await params;
         const heroId = parseInt(id);
 
-        await query('DELETE FROM heroes WHERE id = $1', [heroId]);
+        await query('DELETE FROM heroes WHERE id = ?', [heroId]);
 
         return successResponse(null, "Hero deleted successfully");
     } catch (error) {

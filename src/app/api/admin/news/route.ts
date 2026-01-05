@@ -37,15 +37,15 @@ export async function POST(request: NextRequest) {
         const statusVal = status || "draft";
         const eventDateVal = event_date ? new Date(event_date) : null;
 
-        const result = await query(
+        await query(
             `INSERT INTO news_events 
             (title, slug, type, excerpt, content, author, event_date, status, is_published, is_featured, created_at, updated_at)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, NOW(), NOW())
-            RETURNING *`,
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
             [title, slug, typeVal, excerpt, content, author, eventDateVal, statusVal, isPublished, isFeaturedVal]
         );
 
-        return createdResponse(result.rows[0]);
+        const newNewsResult = await query('SELECT * FROM news_events WHERE slug = ?', [slug]);
+        return createdResponse(newNewsResult.rows[0]);
     } catch (error) {
         return serverErrorResponse(error);
     }

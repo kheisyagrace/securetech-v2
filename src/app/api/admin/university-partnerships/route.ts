@@ -31,11 +31,10 @@ export async function POST(request: NextRequest) {
         const isActive = body.is_active ?? true;
         const isFeatured = body.is_featured ?? false;
 
-        const result = await query(
+        await query(
             `INSERT INTO university_partnerships 
             (university_name, country, logo_url, description, collaboration_type, start_year, end_year, projects_count, is_active, is_featured, created_at, updated_at)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, NOW(), NOW())
-            RETURNING *`,
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
             [
                 body.university_name,
                 body.country,
@@ -50,7 +49,8 @@ export async function POST(request: NextRequest) {
             ]
         );
 
-        return createdResponse(result.rows[0]);
+        const newPartnershipResult = await query('SELECT * FROM university_partnerships WHERE id = LAST_INSERT_ID()');
+        return createdResponse(newPartnershipResult.rows[0]);
     } catch (error) {
         return serverErrorResponse(error);
     }

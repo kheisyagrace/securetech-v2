@@ -16,26 +16,25 @@ export async function PUT(
         const { id } = await params;
         const partnershipId = parseInt(id);
 
-        const check = await query('SELECT id FROM university_partnerships WHERE id = $1', [partnershipId]);
+        const check = await query('SELECT id FROM university_partnerships WHERE id = ?', [partnershipId]);
         if (check.rows.length === 0) return notFoundResponse("Partnership not found");
 
         const body = await request.json();
 
-        const result = await query(
+        await query(
             `UPDATE university_partnerships SET
-            university_name = $1,
-            country = $2,
-            logo_url = $3,
-            description = $4,
-            collaboration_type = $5,
-            start_year = $6,
-            end_year = $7,
-            projects_count = $8,
-            is_active = $9,
-            is_featured = $10,
+            university_name = ?,
+            country = ?,
+            logo_url = ?,
+            description = ?,
+            collaboration_type = ?,
+            start_year = ?,
+            end_year = ?,
+            projects_count = ?,
+            is_active = ?,
+            is_featured = ?,
             updated_at = NOW()
-            WHERE id = $11
-            RETURNING *`,
+            WHERE id = ?`,
             [
                 body.university_name,
                 body.country,
@@ -51,7 +50,9 @@ export async function PUT(
             ]
         );
 
-        return successResponse(result.rows[0]);
+        const updatedResult = await query('SELECT * FROM university_partnerships WHERE id = ?', [partnershipId]);
+
+        return successResponse(updatedResult.rows[0]);
     } catch (error) {
         return serverErrorResponse(error);
     }
@@ -70,7 +71,7 @@ export async function DELETE(
         const { id } = await params;
         const partnershipId = parseInt(id);
 
-        await query('DELETE FROM university_partnerships WHERE id = $1', [partnershipId]);
+        await query('DELETE FROM university_partnerships WHERE id = ?', [partnershipId]);
 
         return successResponse(null, "Partnership deleted successfully");
     } catch (error) {

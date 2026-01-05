@@ -29,11 +29,10 @@ export async function POST(request: NextRequest) {
 
         const isActive = is_active ?? true;
 
-        const result = await query(
+        await query(
             `INSERT INTO heroes 
             (title, mission_statement, tagline, background_image_url, is_active, created_at, updated_at)
-            VALUES ($1, $2, $3, $4, $5, NOW(), NOW())
-            RETURNING *`,
+            VALUES (?, ?, ?, ?, ?, NOW(), NOW())`,
             [
                 title,
                 mission_statement,
@@ -43,7 +42,8 @@ export async function POST(request: NextRequest) {
             ]
         );
 
-        return createdResponse(result.rows[0]);
+        const newHeroResult = await query('SELECT * FROM heroes WHERE id = LAST_INSERT_ID()');
+        return createdResponse(newHeroResult.rows[0]);
     } catch (error) {
         return serverErrorResponse(error);
     }

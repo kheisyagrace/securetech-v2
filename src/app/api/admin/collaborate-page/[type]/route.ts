@@ -15,23 +15,22 @@ export async function PUT(
 
         const { type } = await params;
 
-        const check = await query('SELECT id FROM collaborate_pages WHERE section_type = $1', [type]);
+        const check = await query('SELECT id FROM collaborate_pages WHERE section_type = ?', [type]);
         if (check.rows.length === 0) return notFoundResponse("Section not found");
 
         const body = await request.json();
 
-        const result = await query(
+        await query(
             `UPDATE collaborate_pages SET
-            title = $1,
-            subtitle = $2,
-            content = $3,
-            image_url = $4,
-            button_text = $5,
-            button_link = $6,
-            is_published = $7,
+            title = ?,
+            subtitle = ?,
+            content = ?,
+            image_url = ?,
+            button_text = ?,
+            button_link = ?,
+            is_published = ?,
             updated_at = NOW()
-            WHERE section_type = $8
-            RETURNING *`,
+            WHERE section_type = ?`,
             [
                 body.title,
                 body.subtitle,
@@ -44,7 +43,8 @@ export async function PUT(
             ]
         );
 
-        return successResponse(result.rows[0]);
+        const updatedResult = await query('SELECT * FROM collaborate_pages WHERE section_type = ?', [type]);
+        return successResponse(updatedResult.rows[0]);
     } catch (error) {
         return serverErrorResponse(error);
     }

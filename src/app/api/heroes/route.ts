@@ -5,7 +5,7 @@ import { successResponse, serverErrorResponse } from "@/lib/api-response";
 export async function GET() {
     try {
         const result = await query(
-            'SELECT * FROM heroes WHERE is_active = $1 ORDER BY created_at DESC',
+            'SELECT * FROM heroes WHERE is_active = ? ORDER BY created_at DESC',
             [true]
         );
         return successResponse(result.rows, "Heroes retrieved successfully");

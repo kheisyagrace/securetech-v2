@@ -16,21 +16,22 @@ export async function PUT(
         const { id } = await params;
         const requestId = parseInt(id);
 
-        const check = await query('SELECT id FROM collaboration_requests WHERE id = $1', [requestId]);
+        const check = await query('SELECT id FROM collaboration_requests WHERE id = ?', [requestId]);
         if (check.rows.length === 0) return notFoundResponse("Request not found");
 
         const body = await request.json();
 
-        const result = await query(
+        await query(
             `UPDATE collaboration_requests SET
-            status = $1,
+            status = ?,
             updated_at = NOW()
-            WHERE id = $2
-            RETURNING *`,
+            WHERE id = ?`,
             [body.status, requestId]
         );
 
-        return successResponse(result.rows[0]);
+        const updatedResult = await query('SELECT * FROM collaboration_requests WHERE id = ?', [requestId]);
+
+        return successResponse(updatedResult.rows[0]);
     } catch (error) {
         return serverErrorResponse(error);
     }

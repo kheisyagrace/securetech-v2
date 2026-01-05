@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
         const params: any[] = [];
 
         if (!showAll) {
-            queryText += ' WHERE is_active = $1';
+            queryText += ' WHERE is_active = ?';
             params.push(true);
         }
 

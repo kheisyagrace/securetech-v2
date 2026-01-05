@@ -14,11 +14,11 @@ export async function GET(request: NextRequest) {
         const conditions: string[] = [];
 
         if (status) {
-            conditions.push(`status = $${params.length + 1}`);
+            conditions.push('status = ?');
             params.push(status);
         }
         if (type) {
-            conditions.push(`type = $${params.length + 1}`);
+            conditions.push('type = ?');
             params.push(type);
         }
 

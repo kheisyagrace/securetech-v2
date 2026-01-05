@@ -28,11 +28,10 @@ export async function POST(request: NextRequest) {
 
         const isActive = body.is_active ?? true;
 
-        const result = await query(
+        await query(
             `INSERT INTO research_themes 
             (name, description, icon_name, is_active, created_at, updated_at)
-            VALUES ($1, $2, $3, $4, NOW(), NOW())
-            RETURNING *`,
+            VALUES (?, ?, ?, ?, NOW(), NOW())`,
             [
                 body.name,
                 body.description,
@@ -41,7 +40,8 @@ export async function POST(request: NextRequest) {
             ]
         );
 
-        return createdResponse(result.rows[0]);
+        const newThemeResult = await query('SELECT * FROM research_themes WHERE id = LAST_INSERT_ID()');
+        return createdResponse(newThemeResult.rows[0]);
     } catch (error) {
         return serverErrorResponse(error);
     }

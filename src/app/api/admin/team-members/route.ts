@@ -30,11 +30,10 @@ export async function POST(request: NextRequest) {
         const researchInterests = body.research_interests || [];
         const orderIndex = body.order_index || 0;
 
-        const result = await query(
+        await query(
             `INSERT INTO team_members 
             (full_name, title, role, bio, photo_url, email, phone, research_interests, order_index, is_active, created_at, updated_at)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, NOW(), NOW())
-            RETURNING *`,
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
             [
                 body.full_name,
                 body.title,
@@ -43,13 +42,14 @@ export async function POST(request: NextRequest) {
                 body.photo_url,
                 body.email,
                 body.phone,
-                researchInterests,
+                JSON.stringify(researchInterests),
                 orderIndex,
                 isActive
             ]
         );
 
-        return createdResponse(result.rows[0]);
+        const newMemberResult = await query('SELECT * FROM team_members WHERE id = LAST_INSERT_ID()');
+        return createdResponse(newMemberResult.rows[0]);
     } catch (error) {
         return serverErrorResponse(error);
     }

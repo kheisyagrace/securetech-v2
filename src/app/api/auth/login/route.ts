@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Find user
-        const result = await query('SELECT * FROM users WHERE email = $1', [email]);
+        const result = await query('SELECT * FROM users WHERE email = ?', [email]);
         const user = result.rows[0];
 
         if (!user) {

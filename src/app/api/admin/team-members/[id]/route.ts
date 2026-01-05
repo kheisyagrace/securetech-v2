@@ -16,26 +16,25 @@ export async function PUT(
         const { id } = await params;
         const memberId = parseInt(id);
 
-        const check = await query('SELECT id FROM team_members WHERE id = $1', [memberId]);
+        const check = await query('SELECT id FROM team_members WHERE id = ?', [memberId]);
         if (check.rows.length === 0) return notFoundResponse("Member not found");
 
         const body = await request.json();
 
-        const result = await query(
+        await query(
             `UPDATE team_members SET
-            full_name = $1,
-            title = $2,
-            role = $3,
-            bio = $4,
-            photo_url = $5,
-            email = $6,
-            phone = $7,
-            research_interests = $8,
-            order_index = $9,
-            is_active = $10,
+            full_name = ?,
+            title = ?,
+            role = ?,
+            bio = ?,
+            photo_url = ?,
+            email = ?,
+            phone = ?,
+            research_interests = ?,
+            order_index = ?,
+            is_active = ?,
             updated_at = NOW()
-            WHERE id = $11
-            RETURNING *`,
+            WHERE id = ?`,
             [
                 body.full_name,
                 body.title,
@@ -44,14 +43,16 @@ export async function PUT(
                 body.photo_url,
                 body.email,
                 body.phone,
-                body.research_interests,
+                JSON.stringify(body.research_interests),
                 body.order_index,
                 body.is_active,
                 memberId
             ]
         );
 
-        return successResponse(result.rows[0]);
+        const updatedResult = await query('SELECT * FROM team_members WHERE id = ?', [memberId]);
+
+        return successResponse(updatedResult.rows[0]);
     } catch (error) {
         return serverErrorResponse(error);
     }
@@ -70,7 +71,7 @@ export async function DELETE(
         const { id } = await params;
         const memberId = parseInt(id);
 
-        await query('DELETE FROM team_members WHERE id = $1', [memberId]);
+        await query('DELETE FROM team_members WHERE id = ?', [memberId]);
 
         return successResponse(null, "Member deleted successfully");
     } catch (error) {
