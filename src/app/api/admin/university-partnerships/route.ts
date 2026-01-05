@@ -1,0 +1,57 @@
+import { NextRequest } from "next/server";
+import { query } from "@/lib/db";
+import { getUserFromRequest } from "@/lib/auth";
+import { successResponse, createdResponse, unauthorizedResponse, forbiddenResponse, serverErrorResponse } from "@/lib/api-response";
+
+// GET - Get all partnerships for admin
+export async function GET(request: NextRequest) {
+    try {
+        const user = getUserFromRequest(request);
+        if (!user) return unauthorizedResponse();
+        if (user.role !== "admin") return forbiddenResponse();
+
+        const result = await query('SELECT * FROM university_partnerships ORDER BY created_at DESC');
+        return successResponse(result.rows);
+    } catch (error) {
+        return serverErrorResponse(error);
+    }
+}
+
+// POST - Create partnership
+export async function POST(request: NextRequest) {
+    try {
+        const user = getUserFromRequest(request);
+        if (!user) return unauthorizedResponse();
+        if (user.role !== "admin") return forbiddenResponse();
+
+        const body = await request.json();
+
+        // Default values
+        const projectsCount = body.projects_count || 0;
+        const isActive = body.is_active ?? true;
+        const isFeatured = body.is_featured ?? false;
+
+        const result = await query(
+            `INSERT INTO university_partnerships 
+            (university_name, country, logo_url, description, collaboration_type, start_year, end_year, projects_count, is_active, is_featured, created_at, updated_at)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, NOW(), NOW())
+            RETURNING *`,
+            [
+                body.university_name,
+                body.country,
+                body.logo_url,
+                body.description,
+                body.collaboration_type,
+                body.start_year,
+                body.end_year,
+                projectsCount,
+                isActive,
+                isFeatured
+            ]
+        );
+
+        return createdResponse(result.rows[0]);
+    } catch (error) {
+        return serverErrorResponse(error);
+    }
+}

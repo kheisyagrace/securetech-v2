@@ -1,0 +1,52 @@
+import { NextRequest } from "next/server";
+import { query } from "@/lib/db";
+import { getUserFromRequest } from "@/lib/auth";
+import { successResponse, createdResponse, errorResponse, unauthorizedResponse, forbiddenResponse, serverErrorResponse } from "@/lib/api-response";
+
+// GET /api/admin/news - Get all news (including drafts)
+export async function GET(request: NextRequest) {
+    try {
+        const user = getUserFromRequest(request);
+        if (!user) return unauthorizedResponse();
+        if (user.role !== "admin") return forbiddenResponse();
+
+        const result = await query('SELECT * FROM news_events ORDER BY created_at DESC');
+        return successResponse(result.rows);
+    } catch (error) {
+        return serverErrorResponse(error);
+    }
+}
+
+// POST /api/admin/news - Create news
+export async function POST(request: NextRequest) {
+    try {
+        const user = getUserFromRequest(request);
+        if (!user) return unauthorizedResponse();
+        if (user.role !== "admin") return forbiddenResponse();
+
+        const body = await request.json();
+        const { title, slug, type, excerpt, content, author, event_date, status, is_featured } = body;
+
+        if (!title || !slug || !content) {
+            return errorResponse("Title, slug, and content are required");
+        }
+
+        const isPublished = status === "published";
+        const isFeaturedVal = is_featured || false;
+        const typeVal = type || "news";
+        const statusVal = status || "draft";
+        const eventDateVal = event_date ? new Date(event_date) : null;
+
+        const result = await query(
+            `INSERT INTO news_events 
+            (title, slug, type, excerpt, content, author, event_date, status, is_published, is_featured, created_at, updated_at)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, NOW(), NOW())
+            RETURNING *`,
+            [title, slug, typeVal, excerpt, content, author, eventDateVal, statusVal, isPublished, isFeaturedVal]
+        );
+
+        return createdResponse(result.rows[0]);
+    } catch (error) {
+        return serverErrorResponse(error);
+    }
+}

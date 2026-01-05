@@ -1,0 +1,60 @@
+import { NextRequest } from "next/server";
+import { query } from "@/lib/db";
+import { getUserFromRequest } from "@/lib/auth";
+import { successResponse, createdResponse, unauthorizedResponse, forbiddenResponse, serverErrorResponse } from "@/lib/api-response";
+
+// GET /api/admin/publications
+export async function GET(request: NextRequest) {
+    try {
+        const user = getUserFromRequest(request);
+        if (!user) return unauthorizedResponse();
+        // Allow users to view? Usually admin only for management.
+        if (user.role !== "admin") return forbiddenResponse();
+
+        const result = await query('SELECT * FROM publications ORDER BY year DESC');
+        return successResponse(result.rows);
+    } catch (error) {
+        return serverErrorResponse(error);
+    }
+}
+
+// POST /api/admin/publications
+export async function POST(request: NextRequest) {
+    try {
+        const user = getUserFromRequest(request);
+        if (!user) return unauthorizedResponse();
+        if (user.role !== "admin") return forbiddenResponse();
+
+        const body = await request.json();
+
+        // Simple validation
+        if (!body.title || !body.year) {
+            return serverErrorResponse(new Error("Title and Year are required"));
+        }
+
+        const authors = body.authors || [];
+        const pubType = body.publication_type || "paper";
+        const year = parseInt(body.year);
+
+        const result = await query(
+            `INSERT INTO publications 
+            (title, authors, publication_type, year, journal_name, journal_url, url, description, created_at, updated_at)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW(), NOW())
+            RETURNING *`,
+            [
+                body.title,
+                authors,
+                pubType,
+                year,
+                body.journal_name,
+                body.journal_url,
+                body.url,
+                body.description
+            ]
+        );
+
+        return createdResponse(result.rows[0]);
+    } catch (error) {
+        return serverErrorResponse(error);
+    }
+}
