@@ -38,10 +38,15 @@ export async function GET() {
         });
 
         return NextResponse.json({ success: true, data: teamMembers });
-    } catch (error) {
+    } catch (error: any) {
         console.error('Error fetching team members:', error);
         return NextResponse.json(
-            { success: false, message: 'Failed to fetch team members' },
+            {
+                success: false,
+                message: 'Failed to fetch team members',
+                error: error.message, // Exposed for debugging
+                stack: error.stack     // Exposed for debugging
+            },
             { status: 500 }
         );
     }
