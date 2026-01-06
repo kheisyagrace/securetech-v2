@@ -9,11 +9,27 @@ export async function GET() {
             [true]
         );
 
-        // Parse JSON fields
-        const teamMembers = result.rows.map((member: any) => ({
-            ...member,
-            research_interests: member.research_interests ? JSON.parse(member.research_interests) : []
-        }));
+        // Parse JSON fields - handle both string and already-parsed JSON
+        const teamMembers = result.rows.map((member: any) => {
+            let research_interests = [];
+            if (member.research_interests) {
+                if (typeof member.research_interests === 'string') {
+                    try {
+                        research_interests = JSON.parse(member.research_interests);
+                    } catch (e) {
+                        console.error('Failed to parse research_interests:', member.research_interests);
+                        research_interests = [];
+                    }
+                } else if (Array.isArray(member.research_interests)) {
+                    research_interests = member.research_interests;
+                }
+            }
+
+            return {
+                ...member,
+                research_interests
+            };
+        });
 
         return successResponse(teamMembers, "Team members retrieved successfully");
     } catch (error) {
