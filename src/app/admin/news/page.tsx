@@ -21,6 +21,8 @@ interface NewsEvent {
     is_published: boolean;
     is_featured: boolean;
     event_date: string;
+    created_at: string;
+    imageUrl?: string;
 }
 
 // Helper to generate slug from title
@@ -37,7 +39,19 @@ export default function AdminNewsPage() {
     const [openModal, setOpenModal] = useState(false);
     const [editingItem, setEditingItem] = useState<NewsEvent | null>(null);
 
-    const [formData, setFormData] = useState({
+    interface NewsFormData {
+        title: string;
+        slug: string;
+        type: string;
+        excerpt: string;
+        content: string;
+        author: string;
+        status: string;
+        is_featured: boolean;
+        event_date: string;
+        imageUrl?: string;
+    }
+    const [formData, setFormData] = useState<NewsFormData>({
         title: "",
         slug: "",
         type: "news",
@@ -47,6 +61,7 @@ export default function AdminNewsPage() {
         status: "draft",
         is_featured: false,
         event_date: "",
+        imageUrl: "",
     });
 
     const fetchData = async () => {
@@ -80,6 +95,7 @@ export default function AdminNewsPage() {
             status: "draft",
             is_featured: false,
             event_date: "",
+            imageUrl: "",
         });
         setOpenModal(true);
     };
@@ -96,6 +112,7 @@ export default function AdminNewsPage() {
             status: item.status || "draft",
             is_featured: item.is_featured || false,
             event_date: item.event_date ? new Date(item.event_date).toISOString().split('T')[0] : "",
+            imageUrl: (item as any).imageUrl || "",
         });
         setOpenModal(true);
     };
@@ -132,6 +149,8 @@ export default function AdminNewsPage() {
         // Prepare payload
         const payload: Record<string, any> = {
             ...formData,
+            // Ensure imageUrl is sent only if present
+            ...(formData as any).imageUrl ? { imageUrl: (formData as any).imageUrl } : {},
             is_published: formData.status === "published",
         };
 
@@ -200,6 +219,40 @@ export default function AdminNewsPage() {
                                     className="w-full border p-2 rounded"
                                     required
                                 />
+                            </div>
+                            {/* Image Upload */}
+                            <div className="mt-4">
+                                <label className="block text-sm font-medium mb-1">Featured Image</label>
+                                <input
+                                    type="file"
+                                    accept="image/*"
+                                    onChange={async (e) => {
+                                        const file = e.target.files?.[0];
+                                        if (!file) return;
+                                        const form = new FormData();
+                                        form.append('image', file);
+                                        try {
+                                            console.log('Uploading file:', file.name);
+                                            const res = await api.postForm(`/admin/news/upload`, form) as any;
+                                            console.log('Upload response:', res);
+                                            if (res && res.success && res.data?.url) {
+                                                setFormData(prev => ({ ...prev, imageUrl: res.data.url }));
+                                                toast.success('Image uploaded successfully');
+                                            } else {
+                                                const errorMsg = res?.error || 'Image upload failed';
+                                                console.error('Upload failed:', errorMsg);
+                                                toast.error(errorMsg);
+                                            }
+                                        } catch (err) {
+                                            console.error('Upload exception:', err);
+                                            toast.error(`Image upload error: ${err instanceof Error ? err.message : 'Unknown error'}`);
+                                        }
+                                    }}
+                                    className="w-full"
+                                />
+                                {formData.imageUrl && (
+                                    <img src={formData.imageUrl} alt="Preview" className="mt-2 h-32 object-cover" />
+                                )}
                             </div>
                             <div className="grid grid-cols-2 gap-4">
                                 <div>

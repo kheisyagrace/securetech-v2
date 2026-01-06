@@ -109,7 +109,7 @@ export default function Home() {
                 </Button>
               </Link>
               <Link href="/collaborate">
-                <Button variant="outline">Join Us</Button>
+                <Button variant="outline" className="bg-[#EAE0CF]! hover:bg-[#EAE0CF]/70!">Join Us</Button>
               </Link>
             </div>
           </div>

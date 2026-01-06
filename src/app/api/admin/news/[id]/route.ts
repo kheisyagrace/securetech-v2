@@ -20,7 +20,7 @@ export async function PUT(
         if (check.rows.length === 0) return notFoundResponse("News not found");
 
         const body = await request.json();
-        const { title, slug, type, excerpt, content, author, event_date, status, is_featured } = body;
+        const { title, slug, type, excerpt, content, author, event_date, status, is_featured, imageUrl } = body;
 
         const isPublished = status === "published";
         const eventDateVal = event_date ? new Date(event_date) : null;
@@ -32,6 +32,7 @@ export async function PUT(
             type = ?,
             excerpt = ?,
             content = ?,
+            imageUrl = ?,
             author = ?,
             event_date = ?,
             status = ?,
@@ -39,7 +40,7 @@ export async function PUT(
             is_featured = ?,
             updated_at = NOW()
             WHERE id = ?`,
-            [title, slug, type, excerpt, content, author, eventDateVal, status, isPublished, is_featured, newsId]
+            [title, slug, type, excerpt, content, imageUrl, author, eventDateVal, status, isPublished, is_featured, newsId]
         );
 
         const updatedResult = await query('SELECT * FROM news_events WHERE id = ?', [newsId]);

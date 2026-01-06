@@ -25,7 +25,7 @@ export async function POST(request: NextRequest) {
         if (user.role !== "admin") return forbiddenResponse();
 
         const body = await request.json();
-        const { title, slug, type, excerpt, content, author, event_date, status, is_featured } = body;
+        const { title, slug, type, excerpt, content, author, event_date, status, is_featured, imageUrl } = body;
 
         if (!title || !slug || !content) {
             return errorResponse("Title, slug, and content are required");
@@ -39,9 +39,9 @@ export async function POST(request: NextRequest) {
 
         await query(
             `INSERT INTO news_events 
-            (title, slug, type, excerpt, content, author, event_date, status, is_published, is_featured, created_at, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
-            [title, slug, typeVal, excerpt, content, author, eventDateVal, statusVal, isPublished, isFeaturedVal]
+            (title, slug, type, excerpt, content, imageUrl, author, event_date, status, is_published, is_featured, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
+            [title, slug, typeVal, excerpt, content, imageUrl, author, eventDateVal, statusVal, isPublished, isFeaturedVal]
         );
 
         const newNewsResult = await query('SELECT * FROM news_events WHERE slug = ?', [slug]);

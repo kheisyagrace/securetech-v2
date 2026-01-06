@@ -40,9 +40,13 @@ export async function authFetch<T = unknown>(
     const token = localStorage.getItem("access_token");
 
     const headers: Record<string, string> = {
-        "Content-Type": "application/json",
         ...((options.headers as Record<string, string>) || {}),
     };
+
+    // Only set Content-Type if not already set and body is not FormData
+    if (!headers["Content-Type"] && !(options.body instanceof FormData)) {
+        headers["Content-Type"] = "application/json";
+    }
 
     if (token) {
         headers["Authorization"] = `Bearer ${token}`;
@@ -74,8 +78,20 @@ export async function authFetch<T = unknown>(
             }
         }
 
-        const data = await response.json();
-        return data;
+        // Try to parse JSON safely; if body is empty or not JSON, return raw response
+        let data: any;
+        try {
+            // Only attempt to parse if Content-Type is JSON
+            const contentType = response.headers.get('content-type') || '';
+            if (contentType.includes('application/json')) {
+                data = await response.json();
+            } else {
+                data = null;
+            }
+        } catch {
+            data = null;
+        }
+        return data as ApiResponse<T>;
     } catch (error) {
         return {
             success: false,
@@ -84,6 +100,7 @@ export async function authFetch<T = unknown>(
     }
 }
 
+
 // Shorthand methods
 const api = {
     get: <T = unknown>(endpoint: string) => authFetch<T>(endpoint, { method: "GET" }),
@@ -91,6 +108,13 @@ const api = {
         authFetch<T>(endpoint, {
             method: "POST",
             body: JSON.stringify(body),
+        }),
+    postForm: <T = unknown>(endpoint: string, formData: FormData) =>
+        authFetch<T>(endpoint, {
+            method: "POST",
+            body: formData,
+            // Let browser set appropriate multipart headers
+            headers: {},
         }),
     put: <T = unknown>(endpoint: string, body: unknown) =>
         authFetch<T>(endpoint, {

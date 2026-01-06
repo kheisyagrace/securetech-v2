@@ -45,10 +45,9 @@ export default async function ResearchAreaPage({ params }: ResearchPageProps) {
         notFound();
     }
 
-    // Get related research areas
-    const relatedAreas = area.relatedAreas
-        ? researchAreas.filter((a) => area.relatedAreas?.includes(a.slug))
-        : [];
+    // Get other research areas (all except current)
+    const currentIndex = researchAreas.findIndex((a) => a.slug === slug);
+    const otherAreas = researchAreas.filter((a) => a.slug !== slug);
 
     return (
         <main className="min-h-screen">
@@ -102,25 +101,25 @@ export default async function ResearchAreaPage({ params }: ResearchPageProps) {
                 </div>
             </section>
 
-            {/* Related Research Areas */}
-            {relatedAreas.length > 0 && (
+            {/* Other Research Areas */}
+            {otherAreas.length > 0 && (
                 <section className="py-16 px-6 bg-surface border-t border-border">
                     <div className="max-w-5xl mx-auto">
                         <h2 className="font-serif text-3xl font-semibold text-gray-900 mb-8">
-                            Related Research Areas
+                            Other Research Areas
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            {relatedAreas.map((relatedArea) => (
+                            {otherAreas.map((otherArea) => (
                                 <Link
-                                    key={relatedArea.slug}
-                                    href={`/research/${relatedArea.slug}`}
+                                    key={otherArea.slug}
+                                    href={`/research/${otherArea.slug}`}
                                 >
                                     <Card className="p-6 hover:shadow-md transition h-full">
                                         <h3 className="font-serif text-xl font-semibold mb-3">
-                                            {relatedArea.title}
+                                            {otherArea.title}
                                         </h3>
                                         <p className="text-text-secondary text-sm mb-4">
-                                            {relatedArea.shortDescription}
+                                            {otherArea.shortDescription}
                                         </p>
                                         <span className="inline-flex items-center gap-2 text-sm font-semibold text-gray-900">
                                             Learn more <ArrowRight size={16} />

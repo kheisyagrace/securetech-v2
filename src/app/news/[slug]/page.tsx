@@ -18,6 +18,7 @@ interface NewsEvent {
     is_featured: boolean;
     event_date: string;
     created_at: string;
+    imageUrl?: string;
 }
 
 export default function NewsDetailPage() {
@@ -102,18 +103,6 @@ export default function NewsDetailPage() {
                     Back to News
                 </Link>
 
-                {/* Type Badge */}
-                <div className="mb-4">
-                    <span className="px-3 py-1 bg-accent/10 text-accent text-xs font-bold uppercase tracking-wider rounded">
-                        {article.type}
-                    </span>
-                    {article.is_featured && (
-                        <span className="ml-2 px-3 py-1 bg-yellow-100 text-yellow-800 text-xs font-bold uppercase tracking-wider rounded">
-                            Featured
-                        </span>
-                    )}
-                </div>
-
                 {/* Title */}
                 <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl leading-tight mb-6">
                     {article.title}
@@ -135,6 +124,19 @@ export default function NewsDetailPage() {
                     )}
                 </div>
 
+                {/* Image */}
+                {article.imageUrl && (
+                    <div className="w-full md:w-2/3 mx-auto mb-8">
+                        <div className="relative w-full aspect-video rounded-lg overflow-hidden shadow-lg">
+                            <img
+                                src={article.imageUrl}
+                                alt={article.title}
+                                className="absolute inset-0 w-full h-full object-cover"
+                            />
+                        </div>
+                    </div>
+                )}
+
                 {/* Content - Read Only */}
                 <div
                     className="prose prose-lg max-w-none
@@ -145,6 +147,7 @@ export default function NewsDetailPage() {
                         prose-code:bg-gray-100 prose-code:px-1 prose-code:rounded
                         prose-li:text-gray-700
                         prose-strong:text-gray-900
+                        border-t pt-8
                     "
                     dangerouslySetInnerHTML={{ __html: article.content }}
                 />
