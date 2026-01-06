@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 import { useState, useEffect } from "react";
@@ -79,8 +80,17 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="text-xl font-serif font-normal">
-            Secure Tech
+          <Link href="/" className="flex items-center gap-3">
+            <Image
+              src="/securetech_logo.webp"
+              alt="Secure Tech Logo"
+              width={36}
+              height={36}
+              priority
+            />
+            <span className="text-xl font-serif font-normal">
+              Secure Tech
+            </span>
           </Link>
 
           <div className="flex items-center gap-8">

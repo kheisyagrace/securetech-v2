@@ -13,6 +13,7 @@ interface TeamMember {
   bio?: string;
   email?: string;
   photo_url?: string;
+  display_order: number;
 }
 
 export default function AboutPage() {
@@ -37,7 +38,23 @@ export default function AboutPage() {
     }
   };
 
-  const peopleByRole = people.reduce<Record<string, TeamMember[]>>(
+  // Sort people first by display_order (non-zero first, then zero)
+  const sortedPeople = [...people].sort((a, b) => {
+    // If one has display_order 0 and the other doesn't, non-zero comes first
+    if (a.display_order === 0 && b.display_order !== 0) return 1;
+    if (a.display_order !== 0 && b.display_order === 0) return -1;
+
+    // If both are 0 or both are non-zero, sort by display_order ascending
+    if (a.display_order !== b.display_order) {
+      return a.display_order - b.display_order;
+    }
+
+    // If display_order is the same, maintain original order (stable sort)
+    return 0;
+  });
+
+  // Group by role while maintaining the sorted order
+  const peopleByRole = sortedPeople.reduce<Record<string, TeamMember[]>>(
     (acc, person) => {
       if (!acc[person.role]) {
         acc[person.role] = [];
@@ -47,6 +64,16 @@ export default function AboutPage() {
     },
     {}
   );
+
+  // Sort members within each role by display_order
+  Object.keys(peopleByRole).forEach(role => {
+    peopleByRole[role].sort((a, b) => {
+      // Same logic: non-zero first, then zero
+      if (a.display_order === 0 && b.display_order !== 0) return 1;
+      if (a.display_order !== 0 && b.display_order === 0) return -1;
+      return a.display_order - b.display_order;
+    });
+  });
 
   if (loading) {
     return (

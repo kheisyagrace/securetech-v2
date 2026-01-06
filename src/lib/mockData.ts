@@ -35,12 +35,14 @@ export const researchThemes = [
 
 // Partner Organizations
 export const partners = [
-    { id: 1, name: "MIT", logo: "MIT" },
-    { id: 2, name: "Stanford", logo: "Stanford" },
-    { id: 3, name: "Oxford", logo: "Oxford" },
-    { id: 4, name: "Cambridge", logo: "Cambridge" },
-    { id: 5, name: "ETH Zurich", logo: "ETH" },
-    { id: 6, name: "Caltech", logo: "Caltech" },
+    { id: 1, name: "ACSI", logo: "/images/partner-industry/logo-acsi.png" },
+    { id: 2, name: "ALFA SIBER", logo: "/images/partner-industry/logo-alfasiber.png" },
+    { id: 3, name: "AMANDATA", logo: "/images/partner-industry/logo-amandata.png" },
+    { id: 4, name: "APNIC", logo: "/images/partner-industry/logo-apnic.webp" },
+    { id: 5, name: "ARUBA", logo: "/images/partner-industry/logo-aruba.svg" },
+    { id: 6, name: "IHP", logo: "/images/partner-industry/logo-ihp.png" },
+    { id: 7, name: "SOFTCHECK", logo: "/images/partner-industry/logo-softscheck.svg" },
+    { id: 8, name: "XYNEXIS", logo: "/images/partner-industry/logo-xynexis.png" },
 ];
 
 // Sample Research Projects
@@ -347,7 +349,7 @@ export const researchAreas: ResearchArea[] = [
         icon: "bug",
         shortDescription: "Advancing cyber deception through innovative honeypot research to detect and analyze evolving cyber threats.",
         overview: "Cyber Deception (Honeypot) research in Indonesia has evolved progressively through collaboration among academia, government, communities, and industry. This initiative focuses on the systematic collection, analysis, and sharing of cyberattack data to strengthen national and regional cybersecurity resilience.",
-        image: "/images/honeypot2.png",
+        image: "/images/honeypot.png",
         content: [
             {
                 type: "heading",
@@ -460,7 +462,7 @@ export const researchAreas: ResearchArea[] = [
         icon: "monitorSmartphone",
         shortDescription: "Pioneering SOC research in advanced threat detection, incident response, and proactive security operations.",
         overview: "Our SOC research program develops cutting-edge methodologies and tools for modern security operations, focusing on automation, threat hunting, and incident response optimization.",
-        image: "/images/honeypot.png",
+        image: "/images/soc.png",
         content: [
             {
                 type: 'heading',
@@ -742,7 +744,7 @@ print(analyze_ipv6_address(addr))`
         icon: "leaf",
         shortDescription: "A scalable, community-driven learning platform designed to build skills, empower professionals, and accelerate workforce readiness across diverse sectors.",
         overview: "Our Learning Management Platform (LMP) is designed to empower individuals, communities, and organizations through accessible, data-driven, and outcome-oriented learning. Rather than focusing on a single domain, the platform supports lifelong learning, professional upskilling, and community capacity building through flexible, scalable, and impact-focused learning experiences.",
-        image: "/images/lms-hero.png",
+        image: "/images/lms.png",
         content: [
             {
                 type: "heading",
@@ -858,7 +860,7 @@ print(analyze_ipv6_address(addr))`
         icon: "dna",
         shortDescription: "Advanced threat intelligence gathering, analysis, and dissemination for proactive cyber defense.",
         overview: "Our threat intelligence research develops methodologies and tools for collecting, analyzing, and operationalizing threat data to enable proactive defense and informed security decision-making.",
-        image: "/images/honeypot2.png",
+        image: "/images/threat-intelligence.png",
         content: [
             {
                 type: 'heading',

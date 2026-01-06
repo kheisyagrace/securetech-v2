@@ -85,6 +85,20 @@ export default function PublicationsPage() {
     return `${baseUrl}${path}`;
   };
 
+  const [expandedAbstracts, setExpandedAbstracts] = useState<Set<number | string>>(new Set());
+
+  const toggleAbstract = (id: number | string) => {
+    setExpandedAbstracts((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  };
+
   return (
     <main className="py-16 px-16">
       <div className="mx-auto">
@@ -181,10 +195,22 @@ export default function PublicationsPage() {
                   </p>
 
                   {pub.description && (
-                    <p className="text-gray-600 text-sm mb-6 leading-relaxed bg-gray-50 p-4 rounded-md border-l-2 border-accent/20">
+                    <p
+                      onClick={() => toggleAbstract(pub.id)}
+                      className={`
+                        text-gray-600 text-sm mb-6 leading-relaxed
+                        bg-gray-50 p-4 pb-0 rounded-md border-l-2 border-accent/20
+                        cursor-pointer select-none
+                        transition-all duration-300 ease-out
+                        hover:bg-gray-100
+                        ${expandedAbstracts.has(pub.id) ? "" : "line-clamp-2"}
+                      `}
+                      title={expandedAbstracts.has(pub.id) ? "Click to collapse abstract" : "Click to expand abstract"}
+                    >
                       {pub.description}
                     </p>
                   )}
+
 
                   <div className="flex flex-wrap items-center gap-6 text-sm">
                     {pub.url && (

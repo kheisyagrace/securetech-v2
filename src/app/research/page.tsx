@@ -1,6 +1,18 @@
+import { Metadata } from 'next';
 import Link from "next/link";
 import Card from "@/components/ui/Card";
 import { researchProjects } from "@/lib/mockData";
+
+export const metadata: Metadata = {
+  title: "Research Areas & Projects",
+  description: "Explore our cutting-edge research areas in cybersecurity, network security, AI security, cryptography, and digital innovation. Discover ongoing research projects and initiatives.",
+  keywords: ["research areas", "cybersecurity research", "research projects", "AI security", "network security", "cryptography", "ongoing research"],
+  openGraph: {
+    title: "Research Areas & Projects | SecureTech Research Center",
+    description: "Explore our cutting-edge research in cybersecurity, network security, and digital innovation.",
+    type: "website",
+  },
+};
 
 export default function ResearchPage() {
   return (

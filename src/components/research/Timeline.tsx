@@ -72,7 +72,7 @@ export default function Timeline({ events }: TimelineProps) {
                                     whileHover={{ scale: 1.1, rotate: 360 }}
                                     transition={{ type: "spring", stiffness: 260, damping: 20 }}
                                 >
-                                    <Icon size={20} className={event.highlight ? "text-white" : "text-gray-600"} />
+                                    <Icon size={20} className={event.highlight ? "text-white" : "text-gray-800"} />
                                 </motion.div>
                             </div>
 

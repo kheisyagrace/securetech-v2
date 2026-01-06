@@ -205,11 +205,11 @@ export default function Home() {
       <ResearchSplitLayout />
 
       {/* Partners Section */}
-      <section className="py-16 px-6">
+      {/* <section className="py-16 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <p className="text-sm text-text-tertiary uppercase tracking-wider mb-6">
-              Trusted By Leading Institutions
+              Our industry partner(Contributor)
             </p>
           </div>
 
@@ -220,6 +220,50 @@ export default function Home() {
                 className="text-2xl font-serif text-text-tertiary opacity-40 hover:opacity-60 transition-opacity"
               >
                 {partner.logo}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section> */}
+      {/* Partners Section */}
+      <section className="py-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <p className="text-sm text-text-tertiary uppercase tracking-wider mb-2">
+              Our Industry Partners
+            </p>
+            <h2 className="font-serif text-3xl">
+              Trusted Contributors & Collaborators
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-8">
+            {partners.map((partner) => (
+              <div
+                key={partner.id}
+                className="
+                  group
+                  flex flex-col items-center justify-center
+                  rounded-xl border border-border
+                  bg-white p-6
+                  transition-all duration-300
+                  hover:shadow-md hover:-translate-y-1
+                "
+              >
+                {/* Logo */}
+                <div className="relative h-16 w-full mb-4">
+                  <Image
+                    src={partner.logo}
+                    alt={partner.name}
+                    fill
+                    className="object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
+                  />
+                </div>
+
+                {/* Name */}
+                <p className="text-sm font-medium text-text-secondary text-center group-hover:text-text-primary transition-colors">
+                  {partner.name}
+                </p>
               </div>
             ))}
           </div>

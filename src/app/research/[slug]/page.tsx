@@ -49,6 +49,7 @@ export default async function ResearchAreaPage({ params }: ResearchPageProps) {
     const currentIndex = researchAreas.findIndex((a) => a.slug === slug);
     const otherAreas = researchAreas.filter((a) => a.slug !== slug);
 
+
     return (
         <main className="min-h-screen">
             {/* Back Navigation */}
