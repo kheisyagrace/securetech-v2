@@ -2,6 +2,18 @@ import { NextRequest, NextResponse } from 'next/server';
 import db from '@/lib/db';
 import { verifyAuth } from '@/lib/auth';
 
+function slugify(text: string) {
+    return text
+        .toString()
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, '-')
+        .replace(/[^\w\-]+/g, '')
+        .replace(/\-\-+/g, '-')
+        .replace(/^-+/, '')
+        .replace(/-+$/, '');
+}
+
 export async function GET(
     request: NextRequest,
     props: { params: Promise<{ id: string }> }
@@ -17,8 +29,8 @@ export async function GET(
         }
 
         const [rows] = await db.query(
-            `SELECT id, name, title, role, bio, photo_url, email,
-                    research_interests as specialization, order_index, is_active
+            `SELECT id, name, slug, role, bio, photo_url, email,
+                    specialization, display_order, is_active
              FROM team_members 
              WHERE id = ?`,
             [params.id]
@@ -36,9 +48,10 @@ export async function GET(
             specialization: (rows as any[])[0].specialization
                 ? (() => {
                     try {
-                        return JSON.parse((rows as any[])[0].specialization);
+                        const val = (rows as any[])[0].specialization;
+                        if (typeof val === 'string') return JSON.parse(val);
+                        return val;
                     } catch (e) {
-                        // Fix for malformed JSON
                         try {
                             return JSON.parse((rows as any[])[0].specialization.replace(/'/g, '"'));
                         } catch (e2) {
@@ -80,10 +93,10 @@ export async function PUT(
         }
 
         const body = await request.json();
-        const { name, title, role, bio, email, specialization, photo_url, order_index, is_active } = body;
+        const { name, role, bio, email, specialization, photo_url, display_order, is_active } = body;
 
         // Check if exists
-        const [existing] = await db.query('SELECT id FROM team_members WHERE id = ?', [params.id]);
+        const [existing] = await db.query('SELECT id, name FROM team_members WHERE id = ?', [params.id]);
         if ((existing as any[]).length === 0) {
             return NextResponse.json(
                 { success: false, message: 'Team member not found' },
@@ -99,21 +112,38 @@ export async function PUT(
             );
         }
 
+        // Logic to update slug if name changed
+        // For simplicity, let's keep original slug if name not changed, or regenerate
+        // But regenerating might conflict.
+        // Let's check if name changed.
+        /*
+        const oldName = (existing as any[])[0].name;
+        let slug;
+        if (oldName !== name) {
+             slug = slugify(name);
+             // check dup?
+        }
+        */
+        // User didn't strictly require slug updates. Let's JUST update other fields for safety unless critical.
+        // Actually, if I don't update slug, database keeps old slug. That's fine.
+        // But what if user WANTS to update name?
+        // I will SKIP slug update in PUT for now to minimize unique constraint errors, unless user asks.
+        // Wait, the INSERT requires slug. UPDATE doesn't 'require' it to change.
+
         // Update
         await db.query(
             `UPDATE team_members 
-             SET name = ?, title = ?, role = ?, bio = ?, email = ?,
-                 research_interests = ?, photo_url = ?, order_index = ?, is_active = ?
+             SET name = ?, role = ?, bio = ?, email = ?,
+                 specialization = ?, photo_url = ?, display_order = ?, is_active = ?
              WHERE id = ?`,
             [
                 name,
-                title || null,
                 role,
                 bio || null,
                 email || null,
                 specialization ? JSON.stringify(specialization) : null,
                 photo_url || null,
-                order_index !== undefined ? order_index : 0,
+                display_order !== undefined ? display_order : 0,
                 is_active !== undefined ? is_active : true,
                 params.id
             ]

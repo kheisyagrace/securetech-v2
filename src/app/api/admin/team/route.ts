@@ -2,6 +2,18 @@ import { NextRequest, NextResponse } from 'next/server';
 import db from '@/lib/db';
 import { verifyAuth } from '@/lib/auth';
 
+function slugify(text: string) {
+    return text
+        .toString()
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, '-')     // Replace spaces with -
+        .replace(/[^\w\-]+/g, '') // Remove all non-word chars
+        .replace(/\-\-+/g, '-')   // Replace multiple - with single -
+        .replace(/^-+/, '')       // Trim - from start
+        .replace(/-+$/, '');      // Trim - from end
+}
+
 export async function GET(request: NextRequest) {
     try {
         // Verify authentication
@@ -14,22 +26,27 @@ export async function GET(request: NextRequest) {
         }
 
         const [rows] = await db.query(
-            `SELECT id, name, title, role, bio, photo_url, email,
-                    research_interests as specialization, order_index, is_active,
+            `SELECT id, name, role, bio, photo_url, email,
+                    specialization, display_order, is_active,
                     created_at, updated_at
              FROM team_members 
-             ORDER BY order_index ASC, id ASC`
+             ORDER BY display_order ASC, id ASC`
         );
 
         const teamMembers = (rows as any[]).map(member => {
             let specialization = [];
             try {
                 if (member.specialization) {
-                    specialization = JSON.parse(member.specialization);
+                    // It might be already an object/array if the driver parses JSON types automatically
+                    if (typeof member.specialization === 'string') {
+                        specialization = JSON.parse(member.specialization);
+                    } else {
+                        specialization = member.specialization;
+                    }
                 }
             } catch (e) {
                 try {
-                    const fixed = member.specialization.replace(/'/g, '"');
+                    const fixed = (member.specialization as string).replace(/'/g, '"');
                     specialization = JSON.parse(fixed);
                 } catch (e2) {
                     console.warn(`Failed to parse specialization for member ${member.id}:`, member.specialization);
@@ -65,7 +82,7 @@ export async function POST(request: NextRequest) {
         }
 
         const body = await request.json();
-        const { name, title, role, bio, email, specialization, photo_url, is_active } = body;
+        const { name, role, bio, email, specialization, photo_url, is_active } = body;
 
         // Validation
         if (!name || !role) {
@@ -75,26 +92,35 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        // Get max order_index
+        // Generate slug
+        let slug = slugify(name);
+
+        // Check for duplicate slug and append random if needed
+        const [slugCheck] = await db.query('SELECT id FROM team_members WHERE slug = ?', [slug]);
+        if ((slugCheck as any[]).length > 0) {
+            slug = `${slug}-${Math.floor(Math.random() * 1000)}`;
+        }
+
+        // Get max display_order
         const [maxOrder] = await db.query(
-            'SELECT COALESCE(MAX(order_index), 0) as max_order FROM team_members'
+            'SELECT COALESCE(MAX(display_order), 0) as max_order FROM team_members'
         );
-        const order_index = (maxOrder as any[])[0].max_order + 1;
+        const display_order = (maxOrder as any[])[0].max_order + 1;
 
         // Insert team member
         const [result] = await db.query(
             `INSERT INTO team_members 
-             (name, title, role, bio, email, research_interests, photo_url, order_index, is_active)
+             (name, slug, role, bio, email, specialization, photo_url, display_order, is_active)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             [
                 name,
-                title || null,
+                slug,
                 role,
                 bio || null,
                 email || null,
                 specialization ? JSON.stringify(specialization) : null,
                 photo_url || null,
-                order_index,
+                display_order,
                 is_active !== undefined ? is_active : true
             ]
         );
@@ -111,7 +137,7 @@ export async function POST(request: NextRequest) {
                 success: false,
                 message: 'Failed to create team member',
                 error: error.message,
-                sqlMessage: error.sqlMessage, // Specific for MySQL/MariaDB
+                sqlMessage: error.sqlMessage,
                 stack: error.stack
             },
             { status: 500 }

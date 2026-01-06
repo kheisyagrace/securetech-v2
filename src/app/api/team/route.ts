@@ -4,11 +4,11 @@ import db from '@/lib/db';
 export async function GET() {
     try {
         const [rows] = await db.query(
-            `SELECT id, name, title, role, bio, photo_url, email,
-                    research_interests as specialization, order_index
+            `SELECT id, name, role, bio, photo_url, email,
+                    specialization, display_order
              FROM team_members 
              WHERE is_active = TRUE 
-             ORDER BY order_index ASC, id ASC`
+             ORDER BY display_order ASC, id ASC`
         );
 
         // Parse JSON fields safely

@@ -8,7 +8,7 @@ import api from "@/lib/api";
 interface TeamMember {
     id: number;
     name: string;
-    title?: string;
+
     role: string;
     bio?: string;
     email?: string;
@@ -35,7 +35,7 @@ export default function AdminTeamPage() {
     const [formData, setFormData] = useState({
         name: "",
         role: "",
-        title: "",
+
         bio: "",
         email: "",
         specialization: [] as string[],
@@ -71,7 +71,7 @@ export default function AdminTeamPage() {
         setFormData({
             name: "",
             role: "",
-            title: "",
+
             bio: "",
             email: "",
             specialization: [],
@@ -88,7 +88,7 @@ export default function AdminTeamPage() {
         setFormData({
             name: item.name,
             role: item.role,
-            title: item.title || "",
+
             bio: item.bio || "",
             email: item.email || "",
             specialization: item.specialization || [],
@@ -271,7 +271,7 @@ export default function AdminTeamPage() {
                                 </td>
                                 <td className="px-6 py-4">
                                     <div className="text-sm font-medium text-gray-900">{member.name}</div>
-                                    {member.title && <div className="text-sm text-gray-500">{member.title}</div>}
+
                                 </td>
                                 <td className="px-6 py-4">
                                     <span className="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800">{member.role}</span>
@@ -342,16 +342,7 @@ export default function AdminTeamPage() {
                                 />
                             </div>
 
-                            {/* Title */}
-                            <div>
-                                <label className="block text-sm font-medium mb-1">Title</label>
-                                <input
-                                    value={formData.title}
-                                    onChange={e => setFormData({ ...formData, title: e.target.value })}
-                                    className="w-full border p-2 rounded"
-                                    placeholder="e.g., S.Si., M.Kom., CISSP"
-                                />
-                            </div>
+
 
                             {/* Role - Dropdown + Custom Input */}
                             <div>
