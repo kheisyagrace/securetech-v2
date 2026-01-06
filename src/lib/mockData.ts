@@ -191,38 +191,775 @@ export const newsArticles = [
     },
 ];
 
-export const researchDatas = [
+// Research Areas with Rich Blog Content
+export interface TimelineEvent {
+    year: string;
+    title: string;
+    description: string;
+    highlight?: boolean;
+}
+
+export interface ContentSection {
+    type: 'heading' | 'paragraph' | 'image' | 'table' | 'list' | 'code' | 'quote' | 'timeline';
+    level?: 2 | 3; // for headings
+    content?: string;
+    items?: string[]; // for lists
+    ordered?: boolean; // for lists
+    src?: string; // for images
+    alt?: string; // for images
+    caption?: string; // for images
+    headers?: string[]; // for tables
+    rows?: string[][]; // for tables
+    language?: string; // for code blocks
+    events?: TimelineEvent[]; // for timeline
+}
+
+export interface ResearchArea {
+    id: string;
+    slug: string;
+    title: string;
+    icon: string;
+    shortDescription: string;
+    overview: string;
+    image: string;
+    content: ContentSection[];
+    relatedAreas?: string[]; // slugs of related research areas
+}
+
+export const researchAreas: ResearchArea[] = [
+    // {
+    //     id: "cyber-deception",
+    //     slug: "cyber-deception",
+    //     title: "Cyber Deception (Honeypot)",
+    //     icon: "bug",
+    //     shortDescription: "Advancing cyber deception with innovative honeypot research to detect and analyze evolving threats.",
+    //     overview: "Riset Cyber Deception (Honeypot) di Indonesia berkembang secara bertahap melalui kolaborasi akademisi, pemerintah, komunitas, dan industri. Inisiatif ini berfokus pada pengumpulan, analisis, dan berbagi data serangan siber untuk memperkuat ketahanan keamanan nasional dan regional.",
+    //     image: "/images/honeypot2.png",
+    //     content: [
+    //         {
+    //             type: 'heading',
+    //             level: 2,
+    //             content: 'Tentang Riset Cyber Deception'
+    //         },
+    //         {
+    //             type: 'paragraph',
+    //             content: 'Riset Cyber Deception (Honeypot) di Indonesia merupakan upaya kolaboratif yang melibatkan akademisi, pemerintah, komunitas, dan industri untuk memperkuat ketahanan keamanan siber nasional. Melalui pengumpulan dan analisis data serangan siber secara sistematis, riset ini memberikan wawasan mendalam tentang pola serangan, teknik penyerang, dan tren ancaman yang berkembang.'
+    //         },
+    //         {
+    //             type: 'image',
+    //             src: '/images/honeypot.png',
+    //             alt: 'Honeypot Architecture',
+    //             caption: 'Arsitektur honeypot untuk pengumpulan threat intelligence'
+    //         },
+    //         {
+    //             type: 'heading',
+    //             level: 2,
+    //             content: 'Timeline Riset Cyber Deception di Indonesia'
+    //         },
+    //         {
+    //             type: 'paragraph',
+    //             content: 'Perjalanan riset honeypot di Indonesia dimulai sejak 2011 dan terus berkembang hingga saat ini. Berikut adalah timeline perkembangan riset Cyber Deception di Indonesia:'
+    //         },
+    //         {
+    //             type: 'timeline',
+    //             events: [
+    //                 {
+    //                     year: '2011-2012',
+    //                     title: 'Awal Pembentukan',
+    //                     description: 'Pada 25 November 2011, Indonesia Honeynet Project (IHP) resmi dibentuk di Swiss German University melalui pertemuan akademisi, profesional, dan perwakilan pemerintah. Tahun berikutnya, IHP menjadi Honeynet Project Indonesia Chapter dan mulai aktif mengadakan seminar serta workshop keamanan siber di berbagai provinsi bekerja sama dengan pemerintah.',
+    //                     highlight: true
+    //                 },
+    //                 {
+    //                     year: '2018-2019',
+    //                     title: 'Konsolidasi dan Publikasi Nasional',
+    //                     description: 'Pada 2018, IHP bersama Badan Siber dan Sandi Negara (BSSN) menerbitkan IHP Yearly Report pertama. Setahun kemudian, kolaborasi riset internasional dimulai melalui hibah dari APNIC ISIF Asia, menandai fase riset honeypot berbasis data skala nasional.'
+    //                 },
+    //                 {
+    //                     year: '2020-2021',
+    //                     title: 'Collaborative Honeynet Threat Sharing Platform',
+    //                     description: 'Proyek ini dikembangkan oleh SGU bersama BSSN dan Indonesia Honeynet Project. Sistem ini mengintegrasikan log serangan honeypot dari berbagai organisasi ke dalam satu platform terpusat untuk meningkatkan threat intelligence dan kolaborasi lintas institusi.',
+    //                     highlight: true
+    //                 },
+    //                 {
+    //                     year: '2021-2022',
+    //                     title: 'Intelligent Honeynet Threat Sharing Platform',
+    //                     description: 'Memperluas cakupan dengan honeypot lanjutan (SSH, RDP, Ethereum), klasifikasi serangan yang lebih detail, distribusi intelijen ancaman melalui protokol standar MISP dan TAXII, serta dashboard publik berbasis komunitas melalui CSC-ISAC.'
+    //                 },
+    //                 {
+    //                     year: '2023-2024',
+    //                     title: 'HoneyV6 ID - Ekspansi ke IPv6',
+    //                     description: 'Proyek HoneyV6 ID melibatkan SGU, IHP, dan APJII untuk meneliti serangan siber pada lingkungan IPv4 dan IPv6 di ISP dan IXP Indonesia. Hasil riset ini memberikan wawasan penting terkait perbedaan pola serangan dan rekomendasi penguatan keamanan jaringan nasional.',
+    //                     highlight: true
+    //                 }
+    //             ]
+    //         },
+    //         {
+    //             type: 'heading',
+    //             level: 2,
+    //             content: 'Perkembangan Organisasi dan Komunitas'
+    //         },
+    //         {
+    //             type: 'list',
+    //             ordered: false,
+    //             items: [
+    //                 '2021: CSC-ISAC berdiri sebagai pusat berbagi informasi keamanan siber berbasis komunitas pertama di Indonesia',
+    //                 '2022: Musyawarah Nasional IHP memilih kepemimpinan baru setelah satu dekade kontribusi komunitas',
+    //                 '2023: Kolaborasi riset baru menargetkan serangan IPv6 pada infrastruktur Indonesia Internet Exchange (IIX)'
+    //             ]
+    //         },
+    //         {
+    //             type: 'heading',
+    //             level: 2,
+    //             content: 'Kolaborasi Utama'
+    //         },
+    //         {
+    //             type: 'table',
+    //             headers: ['Organisasi', 'Peran', 'Periode'],
+    //             rows: [
+    //                 ['Swiss German University', 'Institusi riset utama', '2011 - Sekarang'],
+    //                 ['BSSN (Badan Siber dan Sandi Negara)', 'Mitra pemerintah', '2018 - Sekarang'],
+    //                 ['Indonesia Honeynet Project', 'Komunitas riset', '2011 - Sekarang'],
+    //                 ['APNIC ISIF Asia', 'Pendanaan riset', '2019 - 2024'],
+    //                 ['APJII', 'Kolaborasi infrastruktur', '2023 - 2024'],
+    //                 ['CSC-ISAC', 'Threat intelligence sharing', '2021 - Sekarang']
+    //             ]
+    //         },
+    //         {
+    //             type: 'heading',
+    //             level: 2,
+    //             content: 'Dampak dan Pencapaian'
+    //         },
+    //         {
+    //             type: 'paragraph',
+    //             content: 'Rangkaian riset Cyber Deception (Honeypot) ini menunjukkan bagaimana pendekatan kolaboratif dan berbasis data mampu meningkatkan visibilitas ancaman siber, memperkuat early warning system, serta membangun ekosistem threat intelligence yang berkelanjutan di Indonesia dan kawasan ASEAN.'
+    //         },
+    //         {
+    //             type: 'quote',
+    //             content: 'Melalui kolaborasi akademisi, pemerintah, dan komunitas, riset honeypot di Indonesia telah menjadi fondasi penting dalam membangun ketahanan keamanan siber nasional.'
+    //         }
+    //     ],
+    //     relatedAreas: ['soc', 'threat-intelligence']
+    // },
     {
-        id: 1,
-        title: "Systematic Literature Review",
-        description: [
-            "Automates screening and structured data extraction for systematic reviews.",
-            "Supports researchers in search, evidence evaluation, and reporting workflows.",
-            "Reported time savings up to 80% for literature screening tasks.",
-        ],
+        id: "cyber-deception",
+        slug: "cyber-deception",
+        title: "Cyber Deception (Honeypot)",
+        icon: "bug",
+        shortDescription: "Advancing cyber deception through innovative honeypot research to detect and analyze evolving cyber threats.",
+        overview: "Cyber Deception (Honeypot) research in Indonesia has evolved progressively through collaboration among academia, government, communities, and industry. This initiative focuses on the systematic collection, analysis, and sharing of cyberattack data to strengthen national and regional cybersecurity resilience.",
         image: "/images/honeypot2.png",
+        content: [
+            {
+                type: "heading",
+                level: 2,
+                content: "About Cyber Deception Research"
+            },
+            {
+                type: "paragraph",
+                content: "Cyber Deception (Honeypot) research in Indonesia is a collaborative effort involving academia, government, communities, and industry to enhance national cybersecurity resilience. Through systematic collection and analysis of cyberattack data, this research provides deep insights into attack patterns, adversary techniques, and emerging threat trends."
+            },
+            {
+                type: "image",
+                src: "/images/honeypot.png",
+                alt: "Honeypot Architecture",
+                caption: "Honeypot architecture for threat intelligence collection"
+            },
+            {
+                type: "heading",
+                level: 2,
+                content: "Timeline of Cyber Deception Research in Indonesia"
+            },
+            {
+                type: "paragraph",
+                content: "The journey of honeypot research in Indonesia began in 2011 and continues to evolve to this day. Below is a timeline highlighting key milestones in the development of Cyber Deception research in Indonesia:"
+            },
+            {
+                type: "timeline",
+                events: [
+                    {
+                        year: "2011-2012",
+                        title: "Initial Establishment",
+                        description: "On November 25, 2011, the Indonesia Honeynet Project (IHP) was officially established at Swiss German University through a meeting of academics, professionals, and government representatives. The following year, IHP became the official Honeynet Project Indonesia Chapter and actively conducted cybersecurity seminars and workshops across various provinces in collaboration with government institutions.",
+                        highlight: true
+                    },
+                    {
+                        year: "2018-2019",
+                        title: "Consolidation and National Publication",
+                        description: "In 2018, IHP, together with the National Cyber and Crypto Agency (BSSN), published the first IHP Yearly Report. One year later, international research collaboration began through a grant from APNIC ISIF Asia, marking the start of data-driven honeypot research at a national scale."
+                    },
+                    {
+                        year: "2020-2021",
+                        title: "Collaborative Honeynet Threat Sharing Platform",
+                        description: "This project was developed by Swiss German University in collaboration with BSSN and the Indonesia Honeynet Project. The system integrates honeypot attack logs from multiple organizations into a centralized platform to enhance threat intelligence and cross-institutional collaboration.",
+                        highlight: true
+                    },
+                    {
+                        year: "2021-2022",
+                        title: "Intelligent Honeynet Threat Sharing Platform",
+                        description: "This phase expanded the research scope through advanced honeypots (SSH, RDP, Ethereum), more granular attack classification, standardized threat intelligence distribution via MISP and TAXII protocols, and a community-based public dashboard through CSC-ISAC."
+                    },
+                    {
+                        year: "2023-2024",
+                        title: "HoneyV6 ID – IPv6 Expansion",
+                        description: "The HoneyV6 ID project involved Swiss German University, the Indonesia Honeynet Project, and APJII to investigate cyberattacks in IPv4 and IPv6 environments across Indonesian ISPs and IXPs. The research produced valuable insights into attack pattern differences and provided recommendations for strengthening national network security.",
+                        highlight: true
+                    }
+                ]
+            },
+            {
+                type: "heading",
+                level: 2,
+                content: "Organizational and Community Development"
+            },
+            {
+                type: "list",
+                ordered: false,
+                items: [
+                    "2021: CSC-ISAC was established as Indonesia’s first community-based cybersecurity information sharing and analysis center",
+                    "2022: The IHP National Congress elected new leadership after a decade of community contributions",
+                    "2023: A new research collaboration focused on IPv6-based attacks targeting Indonesia Internet Exchange (IIX) infrastructure"
+                ]
+            },
+            {
+                type: "heading",
+                level: 2,
+                content: "Key Collaborations"
+            },
+            {
+                type: "table",
+                headers: ["Organization", "Role", "Period"],
+                rows: [
+                    ["Swiss German University", "Lead research institution", "2011 – Present"],
+                    ["BSSN (National Cyber and Crypto Agency)", "Government partner", "2018 – Present"],
+                    ["Indonesia Honeynet Project", "Research community", "2011 – Present"],
+                    ["APNIC ISIF Asia", "Research funding", "2019 – 2024"],
+                    ["APJII", "Infrastructure collaboration", "2023 – 2024"],
+                    ["CSC-ISAC", "Threat intelligence sharing", "2021 – Present"]
+                ]
+            },
+            {
+                type: "heading",
+                level: 2,
+                content: "Impact and Achievements"
+            },
+            {
+                type: "paragraph",
+                content: "This body of Cyber Deception (Honeypot) research demonstrates how collaborative and data-driven approaches can significantly improve cyber threat visibility, strengthen early warning systems, and build a sustainable threat intelligence ecosystem across Indonesia and the ASEAN region."
+            },
+            {
+                type: "quote",
+                content: "Through collaboration among academia, government, and the community, honeypot research in Indonesia has become a critical foundation for strengthening national cybersecurity resilience."
+            }
+        ],
+        relatedAreas: ["soc", "threat-intelligence"]
     },
     {
-        id: 2,
-        title: "Honeypot-based Cyber Deception",
-        description: [
-            "Collects attacker behavior through realistic decoy systems.",
-            "Improves threat intelligence and early attack detection.",
-            "Widely used in healthcare and IoT security research.",
-        ],
+        id: "soc",
+        slug: "soc",
+        title: "Security Operations Center",
+        icon: "monitorSmartphone",
+        shortDescription: "Pioneering SOC research in advanced threat detection, incident response, and proactive security operations.",
+        overview: "Our SOC research program develops cutting-edge methodologies and tools for modern security operations, focusing on automation, threat hunting, and incident response optimization.",
         image: "/images/honeypot.png",
+        content: [
+            {
+                type: 'heading',
+                level: 2,
+                content: 'SOC Evolution'
+            },
+            {
+                type: 'paragraph',
+                content: 'Modern Security Operations Centers face unprecedented challenges with the volume and sophistication of cyber threats. Our research aims to transform traditional reactive SOCs into proactive, intelligence-driven security hubs.'
+            },
+            {
+                type: 'heading',
+                level: 2,
+                content: 'Research Pillars'
+            },
+            {
+                type: 'list',
+                ordered: true,
+                items: [
+                    'Automated threat detection and correlation',
+                    'AI-powered incident triage and prioritization',
+                    'Security orchestration and automated response (SOAR)',
+                    'Threat hunting methodologies and frameworks',
+                    'SOC analyst training and skill development'
+                ]
+            },
+            {
+                type: 'heading',
+                level: 2,
+                content: 'Technology Stack'
+            },
+            {
+                type: 'paragraph',
+                content: 'Our SOC research leverages state-of-the-art technologies to build next-generation security operations capabilities:'
+            },
+            {
+                type: 'table',
+                headers: ['Technology', 'Purpose', 'Status'],
+                rows: [
+                    ['SIEM Integration', 'Log aggregation & analysis', 'Production'],
+                    ['ML-based Anomaly Detection', 'Behavioral analytics', 'Active Research'],
+                    ['Automated Playbooks', 'Incident response automation', 'Production'],
+                    ['Threat Intelligence Platform', 'IOC management', 'Production'],
+                    ['Security Data Lake', 'Long-term forensics', 'Development']
+                ]
+            },
+            {
+                type: 'heading',
+                level: 2,
+                content: 'Sample Detection Rule'
+            },
+            {
+                type: 'code',
+                language: 'yaml',
+                content: `title: Suspicious PowerShell Execution
+description: Detects encoded PowerShell commands
+status: experimental
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|contains:
+      - '-enc'
+      - '-encodedcommand'
+      - 'FromBase64String'
+  condition: selection
+falsepositives:
+  - Legitimate admin scripts
+level: high`
+            },
+            {
+                type: 'heading',
+                level: 2,
+                content: 'Operational Excellence'
+            },
+            {
+                type: 'paragraph',
+                content: 'Through our research, we have reduced mean time to detect (MTTD) by 65% and mean time to respond (MTTR) by 80% through intelligent automation and analyst augmentation.'
+            }
+        ],
+        relatedAreas: ['cyber-deception', 'threat-intelligence']
     },
     {
-        id: 3,
-        title: "AI-assisted Security Analytics",
-        description: [
-            "Uses machine learning to classify attack patterns.",
-            "Reduces analyst workload through automation.",
-            "Enhances decision-making with explainable AI models.",
+        id: "ipv6",
+        slug: "ipv6",
+        title: "IPv6 Security Research",
+        icon: "layers",
+        shortDescription: "Exploring security implications and threat modeling for next-generation internet protocol infrastructure.",
+        overview: "As the world transitions to IPv6, our research addresses unique security challenges and opportunities presented by the new protocol, from address space management to novel attack vectors.",
+        image: "/images/honeypot2.png",
+        content: [
+            {
+                type: 'heading',
+                level: 2,
+                content: 'The IPv6 Security Challenge'
+            },
+            {
+                type: 'paragraph',
+                content: 'IPv6 introduces fundamental changes to network architecture that create both security opportunities and challenges. Our research focuses on understanding and mitigating risks specific to IPv6 deployments.'
+            },
+            {
+                type: 'heading',
+                level: 2,
+                content: 'Research Domains'
+            },
+            {
+                type: 'list',
+                ordered: false,
+                items: [
+                    'IPv6 address scanning and reconnaissance techniques',
+                    'Neighbor Discovery Protocol (NDP) security',
+                    'IPv6 extension header exploitation',
+                    'Dual-stack security vulnerabilities',
+                    'IPv6-specific firewall and IDS rules',
+                    'Transition mechanism security (6to4, Teredo, etc.)'
+                ]
+            },
+            {
+                type: 'heading',
+                level: 2,
+                content: 'Threat Landscape'
+            },
+            {
+                type: 'table',
+                headers: ['Threat Category', 'Risk Level', 'Mitigation Status'],
+                rows: [
+                    ['NDP Spoofing', 'High', 'RA Guard implemented'],
+                    ['Extension Header Abuse', 'Medium', 'Under research'],
+                    ['Address Scanning', 'Low', 'Address randomization'],
+                    ['Tunneling Attacks', 'High', 'Protocol filtering'],
+                    ['Fragmentation Attacks', 'Medium', 'Rate limiting']
+                ]
+            },
+            {
+                type: 'heading',
+                level: 2,
+                content: 'IPv6 Address Analysis Tool'
+            },
+            {
+                type: 'code',
+                language: 'python',
+                content: `import ipaddress
+
+def analyze_ipv6_address(addr):
+    """Analyze IPv6 address for security properties"""
+    ip = ipaddress.IPv6Address(addr)
+    
+    properties = {
+        'is_private': ip.is_private,
+        'is_global': ip.is_global,
+        'is_link_local': ip.is_link_local,
+        'is_multicast': ip.is_multicast,
+        'has_privacy_extension': check_privacy_extension(ip)
+    }
+    
+    return properties
+
+# Example usage
+addr = "2001:db8::1"
+print(analyze_ipv6_address(addr))`
+            },
+            {
+                type: 'heading',
+                level: 2,
+                content: 'Future Directions'
+            },
+            {
+                type: 'paragraph',
+                content: 'We are developing automated tools for IPv6 security assessment and working with industry partners to establish best practices for secure IPv6 deployment in enterprise environments.'
+            }
         ],
-        image: "/images/honeypot.png",
+        relatedAreas: ['soc', 'threat-intelligence']
     },
+    //     {
+    //         id: "lms",
+    //         slug: "lms",
+    //         title: "Learning Management System",
+    //         icon: "leaf",
+    //         shortDescription: "Securing educational platforms and developing cybersecurity training frameworks for next-generation learning.",
+    //         overview: "Our LMS research focuses on both securing educational platforms against cyber threats and leveraging LMS technology to deliver effective cybersecurity training and awareness programs.",
+    //         image: "/images/honeypot.png",
+    //         content: [
+    //             {
+    //                 type: 'heading',
+    //                 level: 2,
+    //                 content: 'Dual Research Mission'
+    //             },
+    //             {
+    //                 type: 'paragraph',
+    //                 content: 'Our Learning Management System research serves two critical purposes: protecting educational infrastructure from cyber threats and creating innovative platforms for cybersecurity education and training.'
+    //             },
+    //             {
+    //                 type: 'heading',
+    //                 level: 2,
+    //                 content: 'Security Research Areas'
+    //             },
+    //             {
+    //                 type: 'list',
+    //                 ordered: false,
+    //                 items: [
+    //                     'Authentication and access control in educational environments',
+    //                     'Data privacy and FERPA compliance',
+    //                     'Protection against academic fraud and cheating',
+    //                     'Secure integration with third-party educational tools',
+    //                     'Student data protection and anonymization'
+    //                 ]
+    //             },
+    //             {
+    //                 type: 'heading',
+    //                 level: 2,
+    //                 content: 'Cybersecurity Training Platform'
+    //             },
+    //             {
+    //                 type: 'paragraph',
+    //                 content: 'We have developed a specialized LMS for cybersecurity training that includes hands-on labs, capture-the-flag challenges, and real-world scenario simulations.'
+    //             },
+    //             {
+    //                 type: 'table',
+    //                 headers: ['Training Module', 'Duration', 'Completion Rate'],
+    //                 rows: [
+    //                     ['Network Security Fundamentals', '4 weeks', '87%'],
+    //                     ['Web Application Security', '6 weeks', '82%'],
+    //                     ['Incident Response', '3 weeks', '91%'],
+    //                     ['Threat Intelligence', '5 weeks', '78%'],
+    //                     ['Secure Coding Practices', '8 weeks', '85%']
+    //                 ]
+    //             },
+    //             {
+    //                 type: 'heading',
+    //                 level: 2,
+    //                 content: 'Interactive Lab Environment'
+    //             },
+    //             {
+    //                 type: 'code',
+    //                 language: 'javascript',
+    //                 content: `// Sample LMS API for lab provisioning
+    // const provisionSecurityLab = async (userId, labType) => {
+    //   const labConfig = {
+    //     userId: userId,
+    //     labType: labType,
+    //     environment: 'isolated',
+    //     duration: 3600, // 1 hour
+    //     resources: {
+    //       vms: 3,
+    //       network: 'private',
+    //       monitoring: true
+    //     }
+    //   };
+
+    //   const lab = await createLabInstance(labConfig);
+    //   return {
+    //     labId: lab.id,
+    //     accessUrl: lab.url,
+    //     credentials: lab.credentials
+    //   };
+    // };`
+    //             },
+    //             {
+    //                 type: 'heading',
+    //                 level: 2,
+    //                 content: 'Impact on Education'
+    //             },
+    //             {
+    //                 type: 'paragraph',
+    //                 content: 'Our LMS platform has trained over 5,000 students and professionals in cybersecurity, with 80% reporting improved job performance and 65% achieving industry certifications within 6 months of completion.'
+    //             },
+    //             {
+    //                 type: 'quote',
+    //                 content: 'Education is the most powerful weapon we have in the fight against cyber threats. An informed user is a secure user.'
+    //             }
+    //         ],
+    //         relatedAreas: ['soc', 'cyber-deception']
+    //     },
+    {
+        id: "lms",
+        slug: "lms",
+        title: "Learning Management Platform",
+        icon: "leaf",
+        shortDescription: "A scalable, community-driven learning platform designed to build skills, empower professionals, and accelerate workforce readiness across diverse sectors.",
+        overview: "Our Learning Management Platform (LMP) is designed to empower individuals, communities, and organizations through accessible, data-driven, and outcome-oriented learning. Rather than focusing on a single domain, the platform supports lifelong learning, professional upskilling, and community capacity building through flexible, scalable, and impact-focused learning experiences.",
+        image: "/images/lms-hero.png",
+        content: [
+            {
+                type: "heading",
+                level: 2,
+                content: "Platform Vision"
+            },
+            {
+                type: "paragraph",
+                content: "The Learning Management Platform aims to bridge skills gaps and learning access disparities by providing a unified digital ecosystem for education, professional development, and community empowerment. The platform is built to support learners from beginners to seasoned professionals, while enabling institutions and partners to measure real-world impact."
+            },
+            {
+                type: "heading",
+                level: 2,
+                content: "Key Problems We Address"
+            },
+            {
+                type: "list",
+                ordered: false,
+                items: [
+                    "Limited access to quality and affordable learning opportunities",
+                    "Mismatch between education outcomes and workforce needs",
+                    "Low learning completion rates in traditional online platforms",
+                    "Lack of data-driven insight into skill acquisition and impact",
+                    "Insufficient support for community-based and localized learning"
+                ]
+            },
+            {
+                type: "heading",
+                level: 2,
+                content: "Core Platform Features"
+            },
+            {
+                type: "list",
+                ordered: false,
+                items: [
+                    "Blended and hybrid learning models (self-paced, live, and community-based)",
+                    "Personalized learning pathways powered by learner analytics",
+                    "Expert-led live assessments and mentoring sessions",
+                    "Mobile-first, low-bandwidth-friendly platform design",
+                    "Community-driven learning spaces and peer collaboration",
+                    "Integrated certificates aligned with industry and professional standards"
+                ]
+            },
+            {
+                type: "heading",
+                level: 2,
+                content: "Learning Experience for All Levels"
+            },
+            {
+                type: "table",
+                headers: ["Learner Segment", "Platform Value", "Outcomes"],
+                rows: [
+                    ["Beginners", "Guided onboarding, foundational courses, community support", "Core skills, confidence, learning continuity"],
+                    ["Students", "Structured curricula, assessments, certifications", "Academic readiness and employability"],
+                    ["Professionals", "Upskilling modules, expert mentoring, flexible scheduling", "Career advancement and productivity"],
+                    ["Communities & SMEs", "Localized content, collaborative learning paths", "Economic resilience and workforce readiness"]
+                ]
+            },
+            {
+                type: "heading",
+                level: 2,
+                content: "Data-Driven & Impact-Oriented Design"
+            },
+            {
+                type: "paragraph",
+                content: "The platform leverages learning analytics to track engagement, completion, skill acquisition, and post-learning outcomes. These insights enable continuous improvement, personalized recommendations, and transparent impact reporting for partners, institutions, and investors."
+            },
+            {
+                type: "heading",
+                level: 2,
+                content: "Community & Local Empowerment"
+            },
+            {
+                type: "paragraph",
+                content: "Beyond individual learning, the platform supports community-level capacity building through localized content, culturally relevant learning materials, and community-led learning pathways. This enables long-term resilience, entrepreneurship development, and inclusive growth."
+            },
+            {
+                type: "heading",
+                level: 2,
+                content: "Why This Platform Attracts Investors"
+            },
+            {
+                type: "list",
+                ordered: false,
+                items: [
+                    "Large and growing market for lifelong learning and upskilling",
+                    "Scalable SaaS-based architecture with multi-sector applicability",
+                    "Clear monetization paths (B2C, B2B, institutional partnerships)",
+                    "Strong social impact aligned with ESG and SDG goals",
+                    "Data-backed outcomes and measurable learning impact"
+                ]
+            },
+            {
+                type: "heading",
+                level: 2,
+                content: "Measured Impact & Early Outcomes"
+            },
+            {
+                type: "paragraph",
+                content: "Pilot implementations demonstrate improved learning completion rates, increased skill acquisition, and positive community-level outcomes. Learners report higher confidence, improved employability, and stronger engagement compared to traditional LMS platforms."
+            },
+            {
+                type: "quote",
+                content: "A learning platform should not only deliver content, but empower people, strengthen communities, and create measurable impact."
+            }
+        ],
+        relatedAreas: ["soc", "threat-intelligence"]
+    },
+    {
+        id: "threat-intelligence",
+        slug: "threat-intelligence",
+        title: "Threat Intelligence",
+        icon: "dna",
+        shortDescription: "Advanced threat intelligence gathering, analysis, and dissemination for proactive cyber defense.",
+        overview: "Our threat intelligence research develops methodologies and tools for collecting, analyzing, and operationalizing threat data to enable proactive defense and informed security decision-making.",
+        image: "/images/honeypot2.png",
+        content: [
+            {
+                type: 'heading',
+                level: 2,
+                content: 'Intelligence-Driven Security'
+            },
+            {
+                type: 'paragraph',
+                content: 'Threat intelligence transforms raw data about threats into actionable insights. Our research focuses on automating intelligence collection, improving analysis accuracy, and enabling rapid operationalization of threat data.'
+            },
+            {
+                type: 'heading',
+                level: 2,
+                content: 'Research Focus Areas'
+            },
+            {
+                type: 'list',
+                ordered: false,
+                items: [
+                    'Automated threat data collection from diverse sources',
+                    'Machine learning for threat actor attribution',
+                    'Indicator of Compromise (IOC) validation and enrichment',
+                    'Threat intelligence sharing frameworks',
+                    'Predictive threat modeling',
+                    'Dark web monitoring and analysis'
+                ]
+            },
+            {
+                type: 'heading',
+                level: 2,
+                content: 'Intelligence Sources'
+            },
+            {
+                type: 'table',
+                headers: ['Source Type', 'Coverage', 'Update Frequency'],
+                rows: [
+                    ['Open Source Intelligence', 'Global', 'Real-time'],
+                    ['Commercial Feeds', 'Targeted', 'Hourly'],
+                    ['Internal Honeypots', 'Custom', 'Continuous'],
+                    ['Information Sharing Groups', 'Industry-specific', 'Daily'],
+                    ['Dark Web Monitoring', 'Underground', 'Daily']
+                ]
+            },
+            {
+                type: 'heading',
+                level: 2,
+                content: 'Threat Intelligence Platform'
+            },
+            {
+                type: 'paragraph',
+                content: 'We have developed an open-source threat intelligence platform that aggregates data from multiple sources, performs automated enrichment, and provides APIs for integration with security tools.'
+            },
+            {
+                type: 'code',
+                language: 'python',
+                content: `from threat_intel import ThreatIntelligence
+
+# Initialize threat intelligence client
+ti = ThreatIntelligence(api_key="your_key")
+
+# Enrich an indicator
+ioc = "192.0.2.1"
+enriched = ti.enrich_ip(ioc)
+
+print(f"Reputation: {enriched.reputation}")
+print(f"Associated Malware: {enriched.malware_families}")
+print(f"First Seen: {enriched.first_seen}")
+print(f"Threat Actors: {enriched.threat_actors}")
+
+# Check if IOC is in active campaigns
+if enriched.in_active_campaign:
+    print(f"⚠️ Active in: {enriched.campaign_name}")
+    ti.create_alert(ioc, priority="high")`
+            },
+            {
+                type: 'heading',
+                level: 2,
+                content: 'Intelligence Lifecycle'
+            },
+            {
+                type: 'paragraph',
+                content: 'Our research follows the intelligence lifecycle: Direction → Collection → Processing → Analysis → Dissemination → Feedback. We have reduced the time from threat discovery to actionable intelligence from days to minutes.'
+            },
+            {
+                type: 'heading',
+                level: 2,
+                content: 'Collaboration & Sharing'
+            },
+            {
+                type: 'paragraph',
+                content: 'We actively participate in threat intelligence sharing communities and have contributed over 50,000 validated IOCs to public repositories, helping organizations worldwide defend against emerging threats.'
+            },
+            {
+                type: 'quote',
+                content: 'In cybersecurity, knowledge shared is defense multiplied. Threat intelligence is only as valuable as our willingness to share it.'
+            }
+        ],
+        relatedAreas: ['cyber-deception', 'soc']
+    }
 ];
+
 
 export const collaborationOpportunities = [
     {

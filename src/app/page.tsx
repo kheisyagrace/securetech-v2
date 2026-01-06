@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
-import { researchThemes, partners, researchDatas } from "@/lib/mockData";
+import { researchThemes, partners, researchAreas } from "@/lib/mockData";
 
 // Icon mapping
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -26,9 +26,9 @@ import Image from "next/image";
 
 const ResearchSplitLayout = () => {
   return (
-    <div className="min-h-screen bg-[#eaf2f8] px-6 py-20">
+    <div className="min-h-screen bg-[#eaf2f8] px-6 py-20" id="research">
       <div className="max-w-7xl mx-auto flex flex-col gap-32">
-        {researchDatas.map((item, index) => {
+        {researchAreas.map((item, index) => {
           const isImageLeft = index % 2 === 0;
 
           return (
@@ -58,14 +58,14 @@ const ResearchSplitLayout = () => {
                   {item.title}
                 </h2>
                 <div className="h-px w-24 bg-gray-300" />
-                <ul className="space-y-4 text-lg text-gray-700 leading-relaxed">
-                  {item.description.map((desc, i) => (
-                    <li key={i}>• {desc}</li>
-                  ))}
-                </ul>
-                <button className="mt-4 w-fit inline-flex items-center gap-2 rounded-lg border border-gray-900 px-5 py-3 text-sm font-semibold hover:bg-gray-900 hover:text-white transition">
-                  Learn more <ArrowRight size={16} />
-                </button>
+                <p className="text-lg text-gray-700 leading-relaxed">
+                  {item.overview}
+                </p>
+                <Link href={`/research/${item.slug}`}>
+                  <button className="mt-4 w-fit inline-flex items-center gap-2 rounded-lg border border-gray-900 px-5 py-3 text-sm font-semibold hover:bg-gray-900 hover:text-white transition">
+                    Learn more <ArrowRight size={16} />
+                  </button>
+                </Link>
               </div>
             </div>
           );
@@ -122,7 +122,7 @@ export default function Home() {
               return (
                 <Card key={theme.id} className="p-6 hover:shadow-sm">
                   <div className="mb-4">
-                    <Icon className="w-8 h-8 text-accent stroke-[1.5]" />
+                    <Icon className="w-8 h-8 stroke-[1.5]" />
                   </div>
                   <h3 className="font-serif text-xl mb-2">{theme.title}</h3>
                   <p className="text-text-secondary text-sm">
@@ -131,15 +131,6 @@ export default function Home() {
                 </Card>
               );
             })}
-          </div>
-
-          <div className="text-center mt-12">
-            <Link href="/research">
-              <Button variant="outline">
-                View All Projects
-                <ArrowRight className="ml-2 w-4 h-4" />
-              </Button>
-            </Link>
           </div>
         </div>
       </section>

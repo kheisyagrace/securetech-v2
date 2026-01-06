@@ -159,7 +159,7 @@ export default function CollaboratePage() {
                                     >
                                         <div className="flex items-center gap-4 mb-4">
                                             <div className="w-16 h-16 bg-linear-to-br from-accent/20 to-accent/10 rounded-full flex items-center justify-center">
-                                                <Building2 className="w-8 h-8 text-accent" />
+                                                <Building2 className="w-8 h-8" />
                                             </div>
                                             <div>
                                                 <h3 className="font-semibold text-lg">{partner.university_name}</h3>
@@ -171,7 +171,7 @@ export default function CollaboratePage() {
                                         </div>
                                         <p className="text-gray-600 text-sm mb-4">{partner.description}</p>
                                         <div className="flex flex-wrap gap-2 text-xs">
-                                            <span className="px-2 py-1 bg-accent/10 text-accent rounded">
+                                            <span className="px-2 py-1 bg-accent/10 rounded">
                                                 {partner.collaboration_type}
                                             </span>
                                             <span className="px-2 py-1 bg-gray-100 text-gray-600 rounded flex items-center gap-1">
@@ -216,7 +216,7 @@ export default function CollaboratePage() {
                                     >
                                         <h3 className="font-medium text-sm mb-1">{partner.university_name}</h3>
                                         <p className="text-xs text-gray-500">{partner.country}</p>
-                                        <span className="text-xs text-accent">{partner.collaboration_type}</span>
+                                        <span className="text-xs">{partner.collaboration_type}</span>
                                     </div>
                                 ))}
                             </div>
@@ -240,7 +240,7 @@ export default function CollaboratePage() {
             {/* Floating Join Button */}
             <button
                 onClick={() => setIsModalOpen(true)}
-                className="fixed bottom-8 right-8 bg-accent text-white px-6 py-4 rounded-full shadow-2xl hover:bg-accent/90 transition-all hover:scale-105 flex items-center gap-3 z-50 font-medium"
+                className="fixed bottom-8 right-8 bg-[#1C4D8D] text-white px-6 py-4 rounded-full shadow-2xl hover:bg-accent/90 transition-all hover:scale-105 flex items-center gap-3 z-50 font-medium"
             >
                 <Handshake size={24} />
                 Join Collaboration
