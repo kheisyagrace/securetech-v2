@@ -11,7 +11,14 @@ export async function GET(request: NextRequest) {
         if (user.role !== "admin") return forbiddenResponse();
 
         const result = await query('SELECT * FROM team_members ORDER BY order_index ASC');
-        return successResponse(result.rows);
+
+        // Parse JSON fields
+        const teamMembers = result.rows.map((member: any) => ({
+            ...member,
+            research_interests: member.research_interests ? JSON.parse(member.research_interests) : []
+        }));
+
+        return successResponse(teamMembers);
     } catch (error) {
         return serverErrorResponse(error);
     }
