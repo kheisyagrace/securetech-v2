@@ -5,6 +5,7 @@ import Button from "@/components/ui/Button";
 import Modal from "@/components/ui/Modal";
 import { Handshake, Globe, Calendar, Building2, ArrowRight, Send } from "lucide-react";
 import { toast } from "sonner";
+import FadeIn from "@/components/animations/FadeIn";
 
 interface CollaborateSection {
     id: number;
@@ -137,14 +138,16 @@ export default function CollaboratePage() {
                 <div className="mx-auto">
                     {/* Hero Section */}
                     {heroSection && (
-                        <section className="mb-20 text-center">
-                            <h1 className="font-serif text-5xl md:text-6xl mb-6">{heroSection.title}</h1>
-                            <p className="text-xl text-gray-600 mb-8 mx-auto">{heroSection.subtitle}</p>
-                            <div
-                                className="prose prose-lg max-w-4xl mx-auto text-gray-600"
-                                dangerouslySetInnerHTML={{ __html: heroSection.content }}
-                            />
-                        </section>
+                        <FadeIn>
+                            <section className="mb-20 text-center">
+                                <h1 className="font-serif text-5xl md:text-6xl mb-6">{heroSection.title}</h1>
+                                <p className="text-xl text-gray-600 mb-8 mx-auto">{heroSection.subtitle}</p>
+                                <div
+                                    className="prose prose-lg max-w-4xl mx-auto text-gray-600"
+                                    dangerouslySetInnerHTML={{ __html: heroSection.content }}
+                                />
+                            </section>
+                        </FadeIn>
                     )}
 
                     {/* Featured Partnerships */}
@@ -152,39 +155,40 @@ export default function CollaboratePage() {
                         <section className="mb-20">
                             <h2 className="font-serif text-3xl mb-8 text-center">Our Global Partners</h2>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                                {featuredPartnerships.map(partner => (
-                                    <div
-                                        key={partner.id}
-                                        className="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow border border-gray-100"
-                                    >
-                                        <div className="flex items-center gap-4 mb-4">
-                                            <div className="w-16 h-16 bg-linear-to-br from-accent/20 to-accent/10 rounded-full flex items-center justify-center">
-                                                <Building2 className="w-8 h-8" />
-                                            </div>
-                                            <div>
-                                                <h3 className="font-semibold text-lg">{partner.university_name}</h3>
-                                                <div className="flex items-center gap-2 text-sm text-gray-500">
-                                                    <Globe size={14} />
-                                                    {partner.country}
+                                {featuredPartnerships.map((partner, index) => (
+                                    <FadeIn key={partner.id} delay={index * 100} direction="up">
+                                        <div
+                                            className="bg-white rounded-xl shadow-lg p-8 hover:shadow-2xl hover:scale-105 transition-all duration-300 border border-gray-100"
+                                        >
+                                            <div className="flex items-center gap-4 mb-4">
+                                                <div className="w-16 h-16 bg-linear-to-br from-accent/20 to-accent/10 rounded-full flex items-center justify-center">
+                                                    <Building2 className="w-8 h-8" />
+                                                </div>
+                                                <div>
+                                                    <h3 className="font-semibold text-lg">{partner.university_name}</h3>
+                                                    <div className="flex items-center gap-2 text-sm text-gray-500">
+                                                        <Globe size={14} />
+                                                        {partner.country}
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <p className="text-gray-600 text-sm mb-4">{partner.description}</p>
-                                        <div className="flex flex-wrap gap-2 text-xs">
-                                            <span className="px-2 py-1 bg-accent/10 rounded">
-                                                {partner.collaboration_type}
-                                            </span>
-                                            <span className="px-2 py-1 bg-gray-100 text-gray-600 rounded flex items-center gap-1">
-                                                <Calendar size={12} />
-                                                Since {partner.start_year}
-                                            </span>
-                                            {partner.projects_count > 0 && (
-                                                <span className="px-2 py-1 bg-green-100 text-green-700 rounded">
-                                                    {partner.projects_count} Projects
+                                            <p className="text-gray-600 text-sm mb-4">{partner.description}</p>
+                                            <div className="flex flex-wrap gap-2 text-xs">
+                                                <span className="px-2 py-1 bg-accent/10 rounded">
+                                                    {partner.collaboration_type}
                                                 </span>
-                                            )}
+                                                <span className="px-2 py-1 bg-gray-100 text-gray-600 rounded flex items-center gap-1">
+                                                    <Calendar size={12} />
+                                                    Since {partner.start_year}
+                                                </span>
+                                                {partner.projects_count > 0 && (
+                                                    <span className="px-2 py-1 bg-green-100 text-green-700 rounded">
+                                                        {partner.projects_count} Projects
+                                                    </span>
+                                                )}
+                                            </div>
                                         </div>
-                                    </div>
+                                    </FadeIn>
                                 ))}
                             </div>
                         </section>

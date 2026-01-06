@@ -76,3 +76,26 @@ export function requireAdmin(request: NextRequest): JWTPayload {
     }
     return user;
 }
+
+// Verify authentication for API routes
+export async function verifyAuth(request: NextRequest) {
+    try {
+        const token = request.headers.get('authorization')?.replace('Bearer ', '');
+        const cookieToken = request.cookies.get('access_token')?.value;
+        const authToken = token || cookieToken;
+
+        if (!authToken) {
+            return { authenticated: false, user: null };
+        }
+
+        const payload = verifyAccessToken(authToken);
+        if (!payload) {
+            return { authenticated: false, user: null };
+        }
+
+        return { authenticated: true, user: payload };
+    } catch (error) {
+        console.error('Auth verification error:', error);
+        return { authenticated: false, user: null };
+    }
+}

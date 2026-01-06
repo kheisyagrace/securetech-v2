@@ -4,8 +4,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { useState, useEffect } from "react";
-import { User, LogOut, LayoutDashboard, ChevronDown } from "lucide-react";
+import { User, LogOut, LayoutDashboard, ChevronDown, Menu } from "lucide-react";
 import { useRouter } from "next/navigation";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -20,6 +27,7 @@ export default function Navbar() {
   const router = useRouter();
   const [user, setUser] = useState<{ name: string; email: string; role: string } | null>(null);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const checkAuth = () => {
@@ -76,6 +84,63 @@ export default function Navbar() {
           </Link>
 
           <div className="flex items-center gap-8">
+            {/* Mobile Menu Button */}
+            <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+              <SheetTrigger asChild>
+                <button
+                  className="md:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                  aria-label="Toggle menu"
+                >
+                  <Menu size={24} />
+                </button>
+              </SheetTrigger>
+              <SheetContent side="left" className="w-[300px] sm:w-[400px]">
+                <SheetHeader>
+                  <SheetTitle>Navigation</SheetTitle>
+                </SheetHeader>
+                <div className="mt-6 space-y-1">
+                  {navLinks.map((link) => {
+                    const isActive = pathname === link.href;
+                    return (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={`
+                          block px-4 py-3 rounded-lg text-base font-medium transition-colors
+                          ${isActive
+                            ? "bg-gray-100 text-text-primary"
+                            : "text-text-secondary hover:bg-gray-50"}
+                        `}
+                      >
+                        {link.label}
+                      </Link>
+                    );
+                  })}
+
+                  {/* Mobile Auth Buttons */}
+                  {!user && (
+                    <div className="pt-4 mt-4 border-t border-gray-200 space-y-2">
+                      <Link
+                        href="/auth/login"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="block w-full text-center rounded-lg px-4 py-3 text-base font-medium bg-white border border-gray-300 hover:bg-gray-50 transition"
+                      >
+                        Login
+                      </Link>
+                      <Link
+                        href="/auth/register"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="block w-full text-center rounded-lg px-4 py-3 text-base font-bold text-white bg-cyan-800 hover:bg-cyan-900 transition"
+                      >
+                        Register
+                      </Link>
+                    </div>
+                  )}
+                </div>
+              </SheetContent>
+            </Sheet>
+
             {/* Navigation Links */}
             <div className="hidden md:flex items-center gap-8">
               {navLinks.map((link) => {
@@ -154,6 +219,7 @@ export default function Navbar() {
                   <Link
                     href="/auth/login"
                     className="
+                      hidden md:block
                       rounded-md px-4 py-2 text-sm font-medium
                       hover:text-gray-400!
                       bg-white/70 backdrop-blur
@@ -168,6 +234,7 @@ export default function Navbar() {
                   <Link
                     href="/auth/register"
                     className="
+                      hidden md:block
                       rounded-md px-4 py-2 text-sm font-bold text-white!
                       bg-cyan-800/90
                       hover:bg-cyan-800

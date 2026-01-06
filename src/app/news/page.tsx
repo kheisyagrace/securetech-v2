@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Calendar, User, ArrowRight } from "lucide-react";
+import FadeIn from "@/components/animations/FadeIn";
 
 interface NewsEvent {
     id: number;
@@ -70,14 +71,16 @@ export default function NewsPage() {
     return (
         <main className="py-16 px-16">
             <div className="mx-auto space-y-6">
-                <div className="mb-12">
-                    <h1 className="font-serif text-4xl md:text-5xl mb-4">
-                        News & Events
-                    </h1>
-                    <p className="text-text-secondary text-lg">
-                        Stay updated with the latest developments from our research center.
-                    </p>
-                </div>
+                <FadeIn>
+                    <div className="mb-12">
+                        <h1 className="font-serif text-4xl md:text-5xl mb-4">
+                            News & Events
+                        </h1>
+                        <p className="text-text-secondary text-lg">
+                            Stay updated with the latest developments from our research center.
+                        </p>
+                    </div>
+                </FadeIn>
 
                 {/* Filter Tabs */}
                 <div className="flex flex-wrap gap-2 mb-10">
@@ -108,87 +111,37 @@ export default function NewsPage() {
                     <>
                         {/* Featured Article */}
                         {featuredArticle && (
-                            <Link
-                                href={`/news/${featuredArticle.slug}`}
-                                className="block group bg-white shadow-md rounded-lg overflow-hidden p-6"
-                            >
-                                <article className="flex gap-6 pb-6 border-b border-gray-200 hover:bg-gray-50 rounded-lg p-4 -m-4 transition-colors">
-                                    {/* Date */}
-                                    <div className="shrink-0 w-24 text-sm text-gray-400">
-                                        {formatDate(featuredArticle.created_at)}
-                                    </div>
-
-                                    {/* Content */}
-                                    <div className="flex-1 min-w-0">
-                                        <div className="flex items-center gap-2 mb-2">
-                                            <span className="px-2 py-0.5 bg-gray-100 text-gray-600 text-[10px] font-bold uppercase tracking-wider rounded">
-                                                {featuredArticle.type}
-                                            </span>
-                                            <span className="px-2 py-0.5 bg-yellow-100 text-yellow-800 text-[10px] font-bold uppercase tracking-wider rounded">
-                                                Featured
-                                            </span>
-                                        </div>
-                                        <h2 className="font-serif text-xl md:text-2xl mb-2 group-hover:text-accent transition-colors">
-                                            {featuredArticle.title}
-                                        </h2>
-                                        {featuredArticle.excerpt && (
-                                            <p className="text-gray-500 line-clamp-2 mb-3">
-                                                {featuredArticle.excerpt}
-                                            </p>
-                                        )}
-                                        <p className="text-sm text-gray-400">
-                                            By {featuredArticle.author || "Research Communications"}
-                                        </p>
-                                    </div>
-
-                                    {/* Arrow */}
-                                    <div className="shrink-0 self-center">
-                                        <ArrowRight
-                                            size={20}
-                                            className="text-gray-300 group-hover:text-accent group-hover:translate-x-1 transition-all"
-                                        />
-                                    </div>
-                                </article>
-                            </Link>
-                        )}
-
-                        {/* Article List */}
-                        <div className="space-y-6">
-                            {regularArticles.length === 0 && !featuredArticle && (
-                                <p className="text-gray-500 italic text-center py-10">
-                                    No articles found.
-                                </p>
-                            )}
-
-                            {regularArticles.map((article) => (
+                            <FadeIn delay={200}>
                                 <Link
-                                    key={article.id}
-                                    href={`/news/${article.slug}`}
-                                    className="block group bg-white shadow-md rounded-lg overflow-hidden p-6"
+                                    href={`/news/${featuredArticle.slug}`}
+                                    className="block group bg-white shadow-md rounded-lg overflow-hidden p-6 hover:shadow-xl hover:scale-[1.01] transition-all duration-300"
                                 >
                                     <article className="flex gap-6 pb-6 border-b border-gray-200 hover:bg-gray-50 rounded-lg p-4 -m-4 transition-colors">
                                         {/* Date */}
                                         <div className="shrink-0 w-24 text-sm text-gray-400">
-                                            {formatDate(article.created_at)}
+                                            {formatDate(featuredArticle.created_at)}
                                         </div>
 
                                         {/* Content */}
                                         <div className="flex-1 min-w-0">
                                             <div className="flex items-center gap-2 mb-2">
                                                 <span className="px-2 py-0.5 bg-gray-100 text-gray-600 text-[10px] font-bold uppercase tracking-wider rounded">
-                                                    {article.type}
+                                                    {featuredArticle.type}
+                                                </span>
+                                                <span className="px-2 py-0.5 bg-yellow-100 text-yellow-800 text-[10px] font-bold uppercase tracking-wider rounded">
+                                                    Featured
                                                 </span>
                                             </div>
                                             <h2 className="font-serif text-xl md:text-2xl mb-2 group-hover:text-accent transition-colors">
-                                                {article.title}
+                                                {featuredArticle.title}
                                             </h2>
-                                            {article.excerpt && (
+                                            {featuredArticle.excerpt && (
                                                 <p className="text-gray-500 line-clamp-2 mb-3">
-                                                    {article.excerpt}
+                                                    {featuredArticle.excerpt}
                                                 </p>
                                             )}
                                             <p className="text-sm text-gray-400">
-                                                By {article.author || "Research Communications"}
+                                                By {featuredArticle.author || "Research Communications"}
                                             </p>
                                         </div>
 
@@ -201,6 +154,59 @@ export default function NewsPage() {
                                         </div>
                                     </article>
                                 </Link>
+                            </FadeIn>
+                        )}
+
+                        {/* Article List */}
+                        <div className="space-y-6">
+                            {regularArticles.length === 0 && !featuredArticle && (
+                                <p className="text-gray-500 italic text-center py-10">
+                                    No articles found.
+                                </p>
+                            )}
+
+                            {regularArticles.map((article, index) => (
+                                <FadeIn key={article.id} delay={index * 50} direction="up">
+                                    <Link
+                                        href={`/news/${article.slug}`}
+                                        className="block group bg-white shadow-md rounded-lg overflow-hidden p-6 hover:shadow-xl hover:scale-[1.01] transition-all duration-300"
+                                    >
+                                        <article className="flex gap-6 pb-6 border-b border-gray-200 hover:bg-gray-50 rounded-lg p-4 -m-4 transition-colors">
+                                            {/* Date */}
+                                            <div className="shrink-0 w-24 text-sm text-gray-400">
+                                                {formatDate(article.created_at)}
+                                            </div>
+
+                                            {/* Content */}
+                                            <div className="flex-1 min-w-0">
+                                                <div className="flex items-center gap-2 mb-2">
+                                                    <span className="px-2 py-0.5 bg-gray-100 text-gray-600 text-[10px] font-bold uppercase tracking-wider rounded">
+                                                        {article.type}
+                                                    </span>
+                                                </div>
+                                                <h2 className="font-serif text-xl md:text-2xl mb-2 group-hover:text-accent transition-colors">
+                                                    {article.title}
+                                                </h2>
+                                                {article.excerpt && (
+                                                    <p className="text-gray-500 line-clamp-2 mb-3">
+                                                        {article.excerpt}
+                                                    </p>
+                                                )}
+                                                <p className="text-sm text-gray-400">
+                                                    By {article.author || "Research Communications"}
+                                                </p>
+                                            </div>
+
+                                            {/* Arrow */}
+                                            <div className="shrink-0 self-center">
+                                                <ArrowRight
+                                                    size={20}
+                                                    className="text-gray-300 group-hover:text-accent group-hover:translate-x-1 transition-all"
+                                                />
+                                            </div>
+                                        </article>
+                                    </Link>
+                                </FadeIn>
                             ))}
                         </div>
                     </>

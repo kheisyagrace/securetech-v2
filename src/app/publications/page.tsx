@@ -9,6 +9,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { FileText, ExternalLink, Quote, Download, FileCode } from "lucide-react";
+import FadeIn from "@/components/animations/FadeIn";
 
 type TabType = "papers" | "patents" | "case-studies" | "awards";
 
@@ -88,15 +89,17 @@ export default function PublicationsPage() {
     <main className="py-16 px-16">
       <div className="mx-auto">
         {/* Header */}
-        <div className="mb-12">
-          <h1 className="font-serif text-4xl md:text-5xl mb-4">
-            Publications & Impact
-          </h1>
-          <p className="text-text-secondary text-lg">
-            Explore our research outputs, including peer-reviewed papers,
-            patents, case studies, and awards.
-          </p>
-        </div>
+        <FadeIn>
+          <div className="mb-12">
+            <h1 className="font-serif text-4xl md:text-5xl mb-4">
+              Publications & Impact
+            </h1>
+            <p className="text-text-secondary text-lg">
+              Explore our research outputs, including peer-reviewed papers,
+              patents, case studies, and awards.
+            </p>
+          </div>
+        </FadeIn>
 
         {/* Tabs */}
         <div className="mb-8 border-b border-border">
@@ -157,74 +160,75 @@ export default function PublicationsPage() {
           {loading ? (
             <div className="text-center py-20 text-gray-400">Loading publications...</div>
           ) : (
-            activeTab === "papers" && filteredPublications.map((pub) => (
-              <div
-                key={pub.id}
-                className="pb-8 border-b border-border last:border-0 bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow"
-              >
-                <div className="flex justify-between items-start gap-4 mb-2">
-                  <h2 className="font-serif text-xl md:text-2xl leading-tight">{pub.title}</h2>
-                  <span className="shrink-0 bg-accent/10 text-accent px-2 py-1 rounded text-[10px] uppercase font-bold tracking-wider">
-                    {pub.publication_type}
-                  </span>
-                </div>
+            activeTab === "papers" && filteredPublications.map((pub, index) => (
+              <FadeIn key={pub.id} delay={index * 50} direction="up">
+                <div
+                  className="pb-8 border-b border-border last:border-0 bg-white p-6 rounded-lg shadow-sm hover:shadow-xl hover:scale-[1.02] transition-all duration-300"
+                >
+                  <div className="flex justify-between items-start gap-4 mb-2">
+                    <h2 className="font-serif text-xl md:text-2xl leading-tight">{pub.title}</h2>
+                    <span className="shrink-0 bg-accent/10 text-accent px-2 py-1 rounded text-[10px] uppercase font-bold tracking-wider">
+                      {pub.publication_type}
+                    </span>
+                  </div>
 
-                <p className="text-text-secondary text-sm mb-3 font-medium">
-                  {pub.authors ? pub.authors.join(", ") : "Unknown Authors"}
-                </p>
-
-                <p className="text-text-tertiary text-sm mb-4 italic">
-                  {pub.journal_name} • {pub.year}
-                </p>
-
-                {pub.description && (
-                  <p className="text-gray-600 text-sm mb-6 leading-relaxed bg-gray-50 p-4 rounded-md border-l-2 border-accent/20">
-                    {pub.description}
+                  <p className="text-text-secondary text-sm mb-3 font-medium">
+                    {pub.authors ? pub.authors.join(", ") : "Unknown Authors"}
                   </p>
-                )}
 
-                <div className="flex flex-wrap items-center gap-6 text-sm">
-                  {pub.url && (
-                    <a href={pub.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-accent hover:text-accent/80 transition-colors font-medium">
-                      <ExternalLink size={16} />
-                      View via DOI
-                    </a>
-                  )}
-                  {pub.journal_url && (
-                    <a href={pub.journal_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-accent hover:text-accent/80 transition-colors font-medium">
-                      <ExternalLink size={16} />
-                      Visit Journal
-                    </a>
+                  <p className="text-text-tertiary text-sm mb-4 italic">
+                    {pub.journal_name} • {pub.year}
+                  </p>
+
+                  {pub.description && (
+                    <p className="text-gray-600 text-sm mb-6 leading-relaxed bg-gray-50 p-4 rounded-md border-l-2 border-accent/20">
+                      {pub.description}
+                    </p>
                   )}
 
-                  <div className="flex items-center gap-4 ml-auto">
-                    {pub.pdf_path && (
-                      <a
-                        href={getFullUrl(pub.pdf_path)}
-                        download
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 bg-accent text-white px-3 py-1.5 rounded-md hover:bg-accent/90 transition-colors text-xs font-bold"
-                      >
-                        <Download size={14} />
-                        PDF
+                  <div className="flex flex-wrap items-center gap-6 text-sm">
+                    {pub.url && (
+                      <a href={pub.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-accent hover:text-accent/80 transition-colors font-medium">
+                        <ExternalLink size={16} />
+                        View via DOI
                       </a>
                     )}
-                    {pub.bibtex_path && (
-                      <a
-                        href={getFullUrl(pub.bibtex_path)}
-                        download
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 border border-border text-text-primary px-3 py-1.5 rounded-md hover:bg-gray-50 transition-colors text-xs font-bold"
-                      >
-                        <FileCode size={14} />
-                        BibTeX
+                    {pub.journal_url && (
+                      <a href={pub.journal_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-accent hover:text-accent/80 transition-colors font-medium">
+                        <ExternalLink size={16} />
+                        Visit Journal
                       </a>
                     )}
+
+                    <div className="flex items-center gap-4 ml-auto">
+                      {pub.pdf_path && (
+                        <a
+                          href={getFullUrl(pub.pdf_path)}
+                          download
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1.5 bg-accent text-white px-3 py-1.5 rounded-md hover:bg-accent/90 transition-colors text-xs font-bold"
+                        >
+                          <Download size={14} />
+                          PDF
+                        </a>
+                      )}
+                      {pub.bibtex_path && (
+                        <a
+                          href={getFullUrl(pub.bibtex_path)}
+                          download
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1.5 border border-border text-text-primary px-3 py-1.5 rounded-md hover:bg-gray-50 transition-colors text-xs font-bold"
+                        >
+                          <FileCode size={14} />
+                          BibTeX
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
+              </FadeIn>
             ))
           )}
 

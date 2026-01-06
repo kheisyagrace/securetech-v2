@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   Bug,
@@ -11,6 +13,7 @@ import {
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import { researchThemes, partners, researchAreas } from "@/lib/mockData";
+import FadeIn from "@/components/animations/FadeIn";
 
 // Icon mapping
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -34,39 +37,47 @@ const ResearchSplitLayout = () => {
           return (
             <div
               key={item.id}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center"
+              className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center bg-white rounded-xl"
             >
               {/* IMAGE */}
-              <div
-                className={`${isImageLeft ? "order-1" : "order-2"} bg-[#6e9bc5] rounded-2xl shadow-xl border border-black/5 p-8`}
+              <FadeIn
+                delay={200}
+                direction={isImageLeft ? "left" : "right"}
+                className={`order-2 ${isImageLeft ? "lg:order-1" : "lg:order-2"}`}
               >
-                <div className="w-full h-110 relative rounded-xl overflow-hidden">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    className="object-contain"
-                  />
+                <div className="bg-[#6e9bc5] rounded-2xl shadow-xl border border-black/5 p-8 hover:shadow-2xl transition-shadow duration-300">
+                  <div className="w-full h-110 relative rounded-xl overflow-hidden">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      className="object-contain"
+                    />
+                  </div>
                 </div>
-              </div>
+              </FadeIn>
 
               {/* TEXT */}
-              <div
-                className={`${isImageLeft ? "order-2" : "order-1"} flex flex-col gap-6`}
+              <FadeIn
+                delay={400}
+                direction={isImageLeft ? "right" : "left"}
+                className={`order-1 ${isImageLeft ? "lg:order-2" : "lg:order-1"}`}
               >
-                <h2 className="font-serif text-4xl font-semibold text-gray-900">
-                  {item.title}
-                </h2>
-                <div className="h-px w-24 bg-gray-300" />
-                <p className="text-lg text-gray-700 leading-relaxed">
-                  {item.overview}
-                </p>
-                <Link href={`/research/${item.slug}`}>
-                  <button className="mt-4 w-fit inline-flex items-center gap-2 rounded-lg border border-gray-900 px-5 py-3 text-sm font-semibold hover:bg-gray-900 hover:text-white transition">
-                    Learn more <ArrowRight size={16} />
-                  </button>
-                </Link>
-              </div>
+                <div className="flex flex-col gap-6 p-6">
+                  <h2 className="font-serif text-4xl font-semibold text-gray-900">
+                    {item.title}
+                  </h2>
+                  <div className="h-px w-24 bg-gray-300" />
+                  <p className="text-lg text-gray-700 leading-relaxed">
+                    {item.overview}
+                  </p>
+                  <Link href={`/research/${item.slug}`}>
+                    <button className="mt-4 w-fit inline-flex items-center gap-2 rounded-lg border border-gray-900 px-5 py-3 text-sm font-semibold hover:bg-gray-900 hover:text-white hover:scale-105 transition-all duration-300">
+                      Learn more <ArrowRight size={16} />
+                    </button>
+                  </Link>
+                </div>
+              </FadeIn>
             </div>
           );
         })}
@@ -80,55 +91,96 @@ export default function Home() {
     <main>
       {/* Hero Section */}
       <section className="py-24 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl mb-6 leading-tight tracking-tight">
-            Advancing Knowledge Through Innovative Research
-          </h1>
-          <p className="text-lg md:text-xl text-text-secondary mb-10 mx-auto leading-relaxed">
-            We are a multidisciplinary research center dedicated to solving the
-            world&apos;s most pressing challenges through scientific excellence and
-            collaborative innovation.
-          </p>
-          <div className="flex items-center justify-center gap-4">
-            <Link href="/research">
-              <Button variant="solid">
-                Explore Research
-                <ArrowRight className="ml-2 w-4 h-4" />
-              </Button>
-            </Link>
-            <Link href="/collaborate">
-              <Button variant="outline">Join Us</Button>
-            </Link>
+        <FadeIn>
+          <div className="max-w-4xl mx-auto text-center">
+            <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl mb-6 leading-tight tracking-tight">
+              Advancing Knowledge Through Innovative Research
+            </h1>
+            <p className="text-lg md:text-xl text-text-secondary mb-10 mx-auto leading-relaxed">
+              We are a multidisciplinary research center dedicated to solving the
+              world&apos;s most pressing challenges through scientific excellence and
+              collaborative innovation.
+            </p>
+            <div className="flex items-center justify-center gap-4">
+              <Link href="/research">
+                <Button variant="solid">
+                  Explore Research
+                  <ArrowRight className="ml-2 w-4 h-4" />
+                </Button>
+              </Link>
+              <Link href="/collaborate">
+                <Button variant="outline">Join Us</Button>
+              </Link>
+            </div>
           </div>
-        </div>
+        </FadeIn>
       </section>
 
       {/* Research Themes Preview */}
       <section className="py-16 px-6 bg-surface">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl md:text-4xl mb-4">
-              Research Areas
-            </h2>
-            <p className="text-text-secondary mx-auto">
-              Our work spans multiple disciplines, united by a commitment to
-              scientific rigor and real-world impact.
-            </p>
-          </div>
+          <FadeIn>
+            <div className="text-center mb-12">
+              <h2 className="font-serif text-3xl md:text-4xl mb-4">
+                Research Areas
+              </h2>
+              <p className="text-text-secondary mx-auto">
+                Our work spans multiple disciplines, united by a commitment to
+                scientific rigor and real-world impact.
+              </p>
+            </div>
+          </FadeIn>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {researchThemes.map((theme) => {
+            {researchThemes.map((theme, index) => {
               const Icon = iconMap[theme.icon];
+              const handleClick = () => {
+                const researchSection = document.getElementById('research');
+                if (researchSection) {
+                  researchSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              };
+
               return (
-                <Card key={theme.id} className="p-6 hover:shadow-sm">
-                  <div className="mb-4">
-                    <Icon className="w-8 h-8 stroke-[1.5]" />
+                <FadeIn key={theme.id} delay={index * 100} direction="up">
+                  <div
+                    className="cursor-pointer group"
+                    onClick={handleClick}
+                  >
+                    <Card
+                      className="
+                        p-6 h-full
+                        border border-transparent
+                        hover:border-gray-900
+                        hover:shadow-lg
+                        hover:scale-[1.03]
+                        transition-transform transition-shadow transition-colors
+                        duration-500 ease-out
+                      "
+                    >
+                      <div
+                        className="
+                          mb-4
+                          transition-transform
+                          duration-500
+                          ease-out
+                          group-hover:translate-x-1.5
+                        "
+                      >
+                        <Icon className="w-8 h-8 stroke-[1.5]" />
+                      </div>
+
+                      <h3 className="font-serif text-xl mb-2 transition-colors duration-300 group-hover:text-gray-900">
+                        {theme.title}
+                      </h3>
+
+                      <p className="text-text-secondary text-sm">
+                        {theme.description}
+                      </p>
+                    </Card>
                   </div>
-                  <h3 className="font-serif text-xl mb-2">{theme.title}</h3>
-                  <p className="text-text-secondary text-sm">
-                    {theme.description}
-                  </p>
-                </Card>
+                </FadeIn>
+
               );
             })}
           </div>
