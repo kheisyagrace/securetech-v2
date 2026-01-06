@@ -63,8 +63,8 @@ export async function POST(request: NextRequest) {
         const filepath = path.join(uploadDir, filename);
         await writeFile(filepath, buffer);
 
-        // Return URL
-        const photoUrl = `/uploads/team/${filename}`;
+        // Return URL (served via API to bypass static file issues in production)
+        const photoUrl = `/api/uploads/team/${filename}`;
 
         return NextResponse.json({
             success: true,
