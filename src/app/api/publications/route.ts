@@ -6,30 +6,42 @@ export async function GET() {
     try {
         const result = await query('SELECT * FROM publications ORDER BY year DESC');
 
-        // Parse JSON fields - handle both string and already-parsed JSON
+        // Parse JSON fields - MariaDB JSON type returns objects, not strings
         const publications = result.rows.map((pub: any) => {
+            // Ensure authors is always an array
             let authors = [];
+
             if (pub.authors) {
-                if (typeof pub.authors === 'string') {
+                // If it's already an array (MariaDB JSON type auto-parses)
+                if (Array.isArray(pub.authors)) {
+                    authors = pub.authors;
+                }
+                // If it's a string (shouldn't happen with JSON type, but handle it)
+                else if (typeof pub.authors === 'string') {
                     try {
-                        authors = JSON.parse(pub.authors);
+                        const parsed = JSON.parse(pub.authors);
+                        authors = Array.isArray(parsed) ? parsed : [];
                     } catch (e) {
-                        console.error('Failed to parse authors:', pub.authors);
+                        console.error('Failed to parse authors:', pub.authors, e);
                         authors = [];
                     }
-                } else if (Array.isArray(pub.authors)) {
-                    authors = pub.authors;
+                }
+                // If it's an object (shouldn't happen, but handle it)
+                else if (typeof pub.authors === 'object') {
+                    // Convert object to array if needed
+                    authors = Object.values(pub.authors);
                 }
             }
 
             return {
                 ...pub,
-                authors
+                authors: Array.isArray(authors) ? authors : []
             };
         });
 
         return successResponse(publications, "Publications retrieved successfully");
     } catch (error) {
+        console.error('Publications API error:', error);
         return serverErrorResponse(error);
     }
 }
