@@ -102,9 +102,9 @@ export default function Home() {
               collaborative innovation.
             </p>
             <div className="flex items-center justify-center gap-4">
-              <Link href="/research">
-                <Button variant="solid">
-                  Explore Research
+              <Link href="/publications">
+                <Button variant="solid" className="bg-[#6e9bc5]! text-white hover:bg-[#6e9bc5]/80! hover:text-white">
+                  Explore Publications
                   <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
               </Link>

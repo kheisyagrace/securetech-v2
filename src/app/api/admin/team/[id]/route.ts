@@ -17,7 +17,7 @@ export async function GET(
         }
 
         const [rows] = await db.query(
-            `SELECT id, full_name as name, title, role, bio, photo_url, email,
+            `SELECT id, name, title, role, bio, photo_url, email,
                     research_interests as specialization, order_index, is_active
              FROM team_members 
              WHERE id = ?`,
@@ -96,7 +96,7 @@ export async function PUT(
         // Update
         await db.query(
             `UPDATE team_members 
-             SET full_name = ?, title = ?, role = ?, bio = ?, email = ?,
+             SET name = ?, title = ?, role = ?, bio = ?, email = ?,
                  research_interests = ?, photo_url = ?, order_index = ?, is_active = ?
              WHERE id = ?`,
             [

@@ -4,7 +4,7 @@ import db from '@/lib/db';
 export async function GET() {
     try {
         const [rows] = await db.query(
-            `SELECT id, full_name as name, title, role, bio, photo_url, email,
+            `SELECT id, name, title, role, bio, photo_url, email,
                     research_interests as specialization, order_index
              FROM team_members 
              WHERE is_active = TRUE 
@@ -38,15 +38,10 @@ export async function GET() {
         });
 
         return NextResponse.json({ success: true, data: teamMembers });
-    } catch (error: any) {
+    } catch (error) {
         console.error('Error fetching team members:', error);
         return NextResponse.json(
-            {
-                success: false,
-                message: 'Failed to fetch team members',
-                error: error.message, // Exposed for debugging
-                stack: error.stack     // Exposed for debugging
-            },
+            { success: false, message: 'Failed to fetch team members' },
             { status: 500 }
         );
     }

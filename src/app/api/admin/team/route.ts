@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
         }
 
         const [rows] = await db.query(
-            `SELECT id, full_name as name, title, role, bio, photo_url, email,
+            `SELECT id, name, title, role, bio, photo_url, email,
                     research_interests as specialization, order_index, is_active,
                     created_at, updated_at
              FROM team_members 
@@ -84,7 +84,7 @@ export async function POST(request: NextRequest) {
         // Insert team member
         const [result] = await db.query(
             `INSERT INTO team_members 
-             (full_name, title, role, bio, email, research_interests, photo_url, order_index, is_active)
+             (name, title, role, bio, email, research_interests, photo_url, order_index, is_active)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             [
                 name,
