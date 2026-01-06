@@ -104,10 +104,16 @@ export async function POST(request: NextRequest) {
             message: 'Team member created successfully',
             data: { id: (result as any).insertId }
         }, { status: 201 });
-    } catch (error) {
+    } catch (error: any) {
         console.error('Error creating team member:', error);
         return NextResponse.json(
-            { success: false, message: 'Failed to create team member' },
+            {
+                success: false,
+                message: 'Failed to create team member',
+                error: error.message,
+                sqlMessage: error.sqlMessage, // Specific for MySQL/MariaDB
+                stack: error.stack
+            },
             { status: 500 }
         );
     }

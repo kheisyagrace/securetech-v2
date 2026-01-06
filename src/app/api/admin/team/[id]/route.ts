@@ -50,10 +50,16 @@ export async function GET(
         };
 
         return NextResponse.json({ success: true, data: member });
-    } catch (error) {
+    } catch (error: any) {
         console.error('Error fetching team member:', error);
         return NextResponse.json(
-            { success: false, message: 'Failed to fetch team member' },
+            {
+                success: false,
+                message: 'Failed to fetch team member',
+                error: error.message,
+                sqlMessage: error.sqlMessage,
+                stack: error.stack
+            },
             { status: 500 }
         );
     }
@@ -117,10 +123,16 @@ export async function PUT(
             success: true,
             message: 'Team member updated successfully'
         });
-    } catch (error) {
+    } catch (error: any) {
         console.error('Error updating team member:', error);
         return NextResponse.json(
-            { success: false, message: 'Failed to update team member' },
+            {
+                success: false,
+                message: 'Failed to update team member',
+                error: error.message,
+                sqlMessage: error.sqlMessage,
+                stack: error.stack
+            },
             { status: 500 }
         );
     }
@@ -155,10 +167,16 @@ export async function DELETE(
             success: true,
             message: 'Team member deleted successfully'
         });
-    } catch (error) {
+    } catch (error: any) {
         console.error('Error deleting team member:', error);
         return NextResponse.json(
-            { success: false, message: 'Failed to delete team member' },
+            {
+                success: false,
+                message: 'Failed to delete team member',
+                error: error.message,
+                sqlMessage: error.sqlMessage,
+                stack: error.stack
+            },
             { status: 500 }
         );
     }
