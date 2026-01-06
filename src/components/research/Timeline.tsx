@@ -1,3 +1,12 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import {
+    Zap, Code, Database, Shield, Globe, Cpu, Server, Lock, Wifi, Cloud,
+    Network, Terminal, Key, FileCode, Layers, Radio
+} from "lucide-react";
+
 interface TimelineEvent {
     year: string;
     title: string;
@@ -9,56 +18,97 @@ interface TimelineProps {
     events: TimelineEvent[];
 }
 
+const ICONS = [
+    Shield, Database, Network, Lock, Code, Server,
+    Globe, Cpu, Wifi, Cloud, Zap, Terminal,
+    Key, FileCode, Layers, Radio
+];
+
 export default function Timeline({ events }: TimelineProps) {
+    const ref = useRef<HTMLDivElement>(null);
+    const { scrollYProgress } = useScroll({
+        target: ref,
+        offset: ["start end", "end start"],
+    });
+
+    const scaleY = useSpring(scrollYProgress, {
+        stiffness: 100,
+        damping: 30,
+        restDelta: 0.001
+    });
+
     return (
-        <div className="relative">
-            {/* Vertical line */}
-            <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-gray-300 transform md:-translate-x-1/2" />
+        <div ref={ref} className="relative py-10">
+            {/* Tracing Beam Container */}
+            <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-1 bg-gray-200 transform md:-translate-x-1/2 rounded-full overflow-hidden">
+                {/* Animated Beam */}
+                <motion.div
+                    className="absolute top-0 left-0 right-0 bg-gradient-to-b from-cyan-500 via-blue-500 to-indigo-600 origin-top w-full"
+                    style={{ scaleY, height: "100%" }}
+                />
+            </div>
 
             {/* Events */}
-            <div className="space-y-12">
+            <div className="space-y-16">
                 {events.map((event, index) => {
                     const isLeft = index % 2 === 0;
+                    const Icon = ICONS[index % ICONS.length];
 
                     return (
-                        <div
+                        <motion.div
                             key={index}
-                            className={`relative flex items-center ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'
-                                } flex-col md:gap-8`}
+                            initial={{ opacity: 0, y: 50 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: "-100px" }}
+                            transition={{ duration: 0.5, delay: index * 0.1 }}
+                            className={`relative flex items-start ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'
+                                } flex-col md:gap-8 gap-6 pl-16 md:pl-0`}
                         >
-                            {/* Timeline dot */}
-                            <div className="absolute left-0 md:left-1/2 w-4 h-4 bg-gray-900 rounded-full border-4 border-white shadow-md transform md:-translate-x-1/2 z-10" />
-
-                            {/* Spacer for mobile */}
-                            <div className="md:hidden w-full h-4" />
-
-                            {/* Content */}
-                            <div
-                                className={`flex-1 ${isLeft ? 'md:text-right md:pr-12' : 'md:text-left md:pl-12'
-                                    } pl-8 md:pl-0`}
-                            >
-                                <div
-                                    className={`inline-block bg-white border ${event.highlight ? 'border-gray-900 shadow-lg' : 'border-gray-200 shadow-sm'
-                                        } rounded-lg p-6 hover:shadow-md transition-shadow`}
+                            {/* Icon / Dot logic */}
+                            <div className="absolute left-6 md:left-1/2 transform -translate-x-1/2 z-10">
+                                <motion.div
+                                    className={`flex items-center justify-center w-12 h-12 rounded-full border-4 border-white shadow-lg ${event.highlight ? 'bg-gradient-to-br from-cyan-600 to-blue-700 text-white' : 'bg-white text-gray-600'
+                                        }`}
+                                    whileHover={{ scale: 1.1, rotate: 360 }}
+                                    transition={{ type: "spring", stiffness: 260, damping: 20 }}
                                 >
+                                    <Icon size={20} className={event.highlight ? "text-white" : "text-gray-600"} />
+                                </motion.div>
+                            </div>
+
+                            {/* Content Side */}
+                            <div
+                                className={`flex-1 ${isLeft ? 'md:text-right' : 'md:text-left'
+                                    } w-full`}
+                            >
+                                <motion.div
+                                    className={`bg-white border ${event.highlight ? 'border-l-4 border-l-cyan-600 shadow-xl' : 'border-gray-100 shadow-md'
+                                        } rounded-xl p-6 hover:shadow-2xl transition-all duration-300 relative overflow-hidden group`}
+                                    whileHover={{ y: -5 }}
+                                >
+                                    {/* Subtle background decoration */}
+                                    <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                                        <Icon size={100} />
+                                    </div>
+
                                     <div
-                                        className={`text-sm font-semibold ${event.highlight ? 'text-gray-900' : 'text-gray-600'
-                                            } mb-2`}
+                                        className={`text-sm font-bold tracking-wider uppercase mb-2 ${event.highlight ? 'text-cyan-700' : 'text-gray-500'
+                                            }`}
                                     >
                                         {event.year}
                                     </div>
-                                    <h3 className="font-serif text-xl font-semibold text-gray-900 mb-2">
+                                    <h3 className="font-serif text-2xl font-bold text-gray-900 mb-3 group-hover:text-cyan-800 transition-colors">
                                         {event.title}
                                     </h3>
-                                    <p className="text-gray-700 text-sm leading-relaxed">
+                                    <p className="text-gray-600 leading-relaxed relative z-10">
                                         {event.description}
                                     </p>
-                                </div>
+                                </motion.div>
                             </div>
 
-                            {/* Empty spacer for alternating layout */}
+                            {/* Spacer for alternating layout */}
                             <div className="hidden md:block flex-1" />
-                        </div>
+                        </motion.div>
                     );
                 })}
             </div>
