@@ -36,13 +36,13 @@ export async function POST(request: NextRequest) {
             (university_name, country, logo_url, description, collaboration_type, start_year, end_year, projects_count, is_active, is_featured, created_at, updated_at)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
             [
-                body.university_name,
-                body.country,
-                body.logo_url,
-                body.description,
-                body.collaboration_type,
-                body.start_year,
-                body.end_year,
+                body.university_name || null,
+                body.country || null,
+                body.logo_url || null,
+                body.description || null,
+                body.collaboration_type || null,
+                body.start_year || null,
+                body.end_year || null,
                 projectsCount,
                 isActive,
                 isFeatured

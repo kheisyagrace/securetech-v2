@@ -36,16 +36,16 @@ export async function PUT(
             updated_at = NOW()
             WHERE id = ?`,
             [
-                body.university_name,
-                body.country,
-                body.logo_url,
-                body.description,
-                body.collaboration_type,
-                body.start_year,
-                body.end_year,
-                body.projects_count,
-                body.is_active,
-                body.is_featured,
+                body.university_name || null,
+                body.country || null,
+                body.logo_url || null,
+                body.description || null,
+                body.collaboration_type || null,
+                body.start_year || null,
+                body.end_year || null,
+                body.projects_count || null,
+                body.is_active ?? false,
+                body.is_featured ?? false,
                 partnershipId
             ]
         );
