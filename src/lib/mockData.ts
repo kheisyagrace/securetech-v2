@@ -43,6 +43,7 @@ export const partners = [
     { id: 6, name: "IHP", logo: "/images/partner-industry/logo-ihp.png" },
     { id: 7, name: "SOFTCHECK", logo: "/images/partner-industry/logo-softscheck.svg" },
     { id: 8, name: "XYNEXIS", logo: "/images/partner-industry/logo-xynexis.png" },
+    { id: 9, name: "NETCITI", logo: "/images/partner-industry/logo-netciti.png" },
 ];
 
 // Partner Gov
