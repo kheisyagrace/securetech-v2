@@ -45,6 +45,12 @@ export const partners = [
     { id: 8, name: "XYNEXIS", logo: "/images/partner-industry/logo-xynexis.png" },
 ];
 
+// Partner Gov
+export const governments = [
+    { id: 1, name: "BSSN", logo: "/images/partner-industry/logo-bssn.png" },
+    { id: 2, name: "BRIN", logo: "/images/partner-industry/logo-brin.svg" },
+];
+
 // Sample Research Projects
 export const researchProjects = [
     {

@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
-import { researchThemes, partners, researchAreas } from "@/lib/mockData";
+import { researchThemes, partners, governments, researchAreas } from "@/lib/mockData";
 import FadeIn from "@/components/animations/FadeIn";
 import NewsBanner from "@/components/home/NewsBanner";
 
@@ -265,6 +265,48 @@ export default function Home() {
                 {/* Name */}
                 <p className="text-sm font-medium text-text-secondary text-center group-hover:text-text-primary transition-colors">
                   {partner.name}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Gov Partners Section */}
+      <section className="py-20 px-6 border-t bg-surface">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="font-serif text-3xl">
+              Our Government Partners
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-8">
+            {governments.map((government) => (
+              <div
+                key={government.id}
+                className="
+                  group
+                  flex flex-col items-center justify-center
+                  rounded-xl border border-border
+                  bg-white p-6
+                  transition-all duration-300
+                  hover:shadow-md hover:-translate-y-1
+                "
+              >
+                {/* Logo */}
+                <div className="relative h-16 w-full mb-4 bg-black/10 rounded-lg">
+                  <Image
+                    src={government.logo}
+                    alt={government.name}
+                    fill
+                    className="object-contain group-hover:grayscale-0 transition-all duration-300 p-2"
+                  />
+                </div>
+
+                {/* Name */}
+                <p className="text-sm font-medium text-text-secondary text-center group-hover:text-text-primary transition-colors">
+                  {government.name}
                 </p>
               </div>
             ))}
