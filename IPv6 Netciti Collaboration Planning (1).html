@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGU & Netciti - Kolaborasi IPv6 & Tangerang IX</title>
+    <meta name="description" content="Kolaborasi Strategis Netciti dan SGU untuk Transformasi Digital Berbasis IPv6 dan Pembentukan Tangerang IX.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#0056b3', // Generic corporate blue
+                            cyan: '#00a8e8', // Tech cyan
+                            dark: '#0f172a',
+                            light: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #0056b3 0%, #00a8e8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-pattern {
+            background-color: #0f172a;
+            background-image: radial-gradient(#1e293b 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-4">
+                    <!-- Logos Placeholder -->
+                    <div class="flex items-center space-x-3">
+                        <div class="h-10 w-10 bg-brand-blue rounded flex items-center justify-center text-white font-bold font-display">SGU</div>
+                        <span class="text-slate-300 text-2xl font-light">|</span>
+                        <div class="h-10 w-10 bg-brand-cyan rounded flex items-center justify-center text-white font-bold font-display">NC</div>
+                    </div>
+                    <span class="hidden md:block font-bold text-slate-800 text-lg tracking-tight">Kolaborasi IPv6</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-slate-600 hover:text-brand-blue font-medium transition">Beranda</a>
+                    <a href="#about" class="text-slate-600 hover:text-brand-blue font-medium transition">Tentang</a>
+                    <a href="#tangerang-ix" class="text-slate-600 hover:text-brand-blue font-medium transition">Tangerang IX</a>
+                    <a href="#technical" class="text-slate-600 hover:text-brand-blue font-medium transition">Teknis</a>
+                    <a href="#timeline" class="text-slate-600 hover:text-brand-blue font-medium transition">Timeline</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-slate-600 hover:text-brand-blue">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 p-4 space-y-3 shadow-lg">
+            <a href="#home" class="block text-slate-600 font-medium">Beranda</a>
+            <a href="#about" class="block text-slate-600 font-medium">Tentang</a>
+            <a href="#tangerang-ix" class="block text-slate-600 font-medium">Tangerang IX</a>
+            <a href="#technical" class="block text-slate-600 font-medium">Teknis</a>
+            <a href="#timeline" class="block text-slate-600 font-medium">Timeline</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden hero-pattern">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900/90"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center px-4 py-2 rounded-full bg-brand-cyan/10 border border-brand-cyan/20 text-brand-cyan text-sm font-semibold mb-8 animate-fade-in-up">
+                <span class="flex h-2 w-2 rounded-full bg-brand-cyan mr-2 animate-pulse"></span>
+                Tangerang, Januari 2026
+            </div>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-display font-bold text-white mb-6 leading-tight">
+                Membangun Masa Depan <br />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-blue-400">Konektivitas Digital</span>
+            </h1>
+            <p class="text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Kolaborasi strategis antara <strong>Swiss German University (SGU)</strong> dan <strong>Netciti</strong> dalam implementasi IPv6 dan pembentukan Tangerang Internet Exchange (Tangerang IX).
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#about" class="px-8 py-4 bg-brand-cyan hover:bg-cyan-500 text-white font-semibold rounded-lg shadow-lg shadow-cyan-500/30 transition transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                    Pelajari Lebih Lanjut <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#technical" class="px-8 py-4 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold rounded-lg transition transform hover:-translate-y-1">
+                    Lihat Topologi
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section (Background Data) -->
+    <section class="py-12 bg-white relative -mt-10 z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Stat 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-xl border border-slate-100 text-center hover:shadow-2xl transition">
+                    <div class="inline-flex p-3 rounded-full bg-blue-50 text-brand-blue mb-4">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-4xl font-bold text-slate-900 mb-1">229 Juta</h3>
+                    <p class="text-slate-500 font-medium">Pengguna Internet 2025</p>
+                    <p class="text-xs text-slate-400 mt-2">Penetrasi 80.66%</p>
+                </div>
+                <!-- Stat 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-xl border border-slate-100 text-center hover:shadow-2xl transition">
+                    <div class="inline-flex p-3 rounded-full bg-orange-50 text-orange-600 mb-4">
+                        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-4xl font-bold text-slate-900 mb-1">18%</h3>
+                    <p class="text-slate-500 font-medium">Adopsi IPv6 Saat Ini</p>
+                    <p class="text-xs text-slate-400 mt-2">Tantangan Nasional</p>
+                </div>
+                <!-- Stat 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-xl border border-slate-100 text-center hover:shadow-2xl transition">
+                    <div class="inline-flex p-3 rounded-full bg-green-50 text-green-600 mb-4">
+                        <i data-lucide="target" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-4xl font-bold text-slate-900 mb-1">31%</h3>
+                    <p class="text-slate-500 font-medium">Target Nasional 2030</p>
+                    <p class="text-xs text-slate-400 mt-2">Kenaikan 3% per tahun</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Collaboration -->
+    <section id="about" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <h2 class="text-sm font-bold text-brand-cyan tracking-wide uppercase mb-2">Latar Belakang</h2>
+                    <h3 class="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-6">Sinergi Industri & Akademisi</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        Indonesia menargetkan adopsi IPv6 mencapai 31% pada tahun 2030. Untuk menjawab tantangan ini, SGU dan Netciti menjalin kerjasama strategis. Kolaborasi ini tidak hanya berfokus pada infrastruktur, tetapi juga pengembangan Sumber Daya Manusia (SDM) yang kompeten dalam teknologi jaringan masa depan.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-brand-cyan/20 flex items-center justify-center mt-1">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-cyan"></i>
+                            </div>
+                            <span class="ml-3 text-slate-700">Akselerasi transformasi digital (IoT, 5G, AI, Cloud).</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-brand-cyan/20 flex items-center justify-center mt-1">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-cyan"></i>
+                            </div>
+                            <span class="ml-3 text-slate-700">Riset keamanan siber (Cyber Security) berbasis IPv6.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-brand-cyan/20 flex items-center justify-center mt-1">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-cyan"></i>
+                            </div>
+                            <span class="ml-3 text-slate-700">Pematuhan regulasi Kominfo No 13 Tahun 2014 & SE No 5 Tahun 2024.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="lg:w-1/2">
+                    <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100">
+                        <div class="p-1 bg-gradient-to-r from-brand-blue to-brand-cyan"></div>
+                        <div class="p-8">
+                            <h4 class="text-xl font-bold text-slate-800 mb-4">Benefit Kolaborasi</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <div class="h-8 w-8 bg-brand-cyan rounded flex items-center justify-center text-white font-bold text-xs">NC</div>
+                                        <span class="font-bold text-slate-700">Netciti</span>
+                                    </div>
+                                    <p class="text-sm text-slate-600">Ready IPv6 Infrastructure, dukungan Smart City, dan kemandirian teknologi pelanggan.</p>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <div class="h-8 w-8 bg-brand-blue rounded flex items-center justify-center text-white font-bold text-xs">SGU</div>
+                                        <span class="font-bold text-slate-700">SGU</span>
+                                    </div>
+                                    <p class="text-sm text-slate-600">Akses infrastruktur nyata untuk riset Cyber Lab, publikasi ilmiah, dan pelatihan praktis.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tangerang IX Section -->
+    <section id="tangerang-ix" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-brand-blue rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+        <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-96 h-96 bg-brand-cyan rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span class="inline-block py-1 px-3 rounded-full bg-brand-cyan/20 border border-brand-cyan/50 text-brand-cyan text-sm font-bold mb-4">Inisiatif Regional</span>
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">Tangerang IX</h2>
+                <p class="text-xl text-slate-300 max-w-3xl mx-auto">
+                    Membangun Internet Exchange (IIX) IPv6 antar instansi di Wilayah Tangerang untuk mewujudkan ekosistem jaringan nasional yang modern dan aman.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-slate-800/50 backdrop-blur border border-slate-700 p-8 rounded-2xl hover:border-brand-cyan/50 transition duration-300 group">
+                    <div class="bg-slate-700 p-4 rounded-xl inline-block mb-6 group-hover:bg-brand-blue transition">
+                        <i data-lucide="network" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Interkoneksi Lokal</h3>
+                    <p class="text-slate-400">Pertukaran trafik lokal yang lebih cepat dan efisien antar instansi di Tangerang tanpa harus berputar melalui jalur internasional.</p>
+                </div>
+                <div class="bg-slate-800/50 backdrop-blur border border-slate-700 p-8 rounded-2xl hover:border-brand-cyan/50 transition duration-300 group">
+                    <div class="bg-slate-700 p-4 rounded-xl inline-block mb-6 group-hover:bg-brand-blue transition">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Keamanan Siber</h3>
+                    <p class="text-slate-400">Riset bersama mengenai kebijakan keamanan siber dan tata kelola jaringan berbasis IPv6 di Cyber Lab SGU.</p>
+                </div>
+                <div class="bg-slate-800/50 backdrop-blur border border-slate-700 p-8 rounded-2xl hover:border-brand-cyan/50 transition duration-300 group">
+                    <div class="bg-slate-700 p-4 rounded-xl inline-block mb-6 group-hover:bg-brand-blue transition">
+                        <i data-lucide="cpu" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">IoT & Smart City</h3>
+                    <p class="text-slate-400">Infrastruktur backbone yang siap mendukung miliaran perangkat IoT dan inisiatif Smart City Tangerang.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Details Section -->
+    <section id="technical" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-4">Implementasi Teknis</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">
+                    Pilot Project Riset di SGU Cyberlab (Ruko Prominence) menggunakan arsitektur Dual Stack.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Code/Tech Spec Block -->
+                <div class="bg-slate-900 rounded-lg shadow-2xl overflow-hidden font-mono text-sm">
+                    <div class="bg-slate-800 px-4 py-2 flex items-center gap-2 border-b border-slate-700">
+                        <div class="flex gap-1.5">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        </div>
+                        <span class="text-slate-400 ml-2">config_ipv6.json</span>
+                    </div>
+                    <div class="p-6 text-slate-300 space-y-2">
+                        <div class="flex">
+                            <span class="text-purple-400 w-24">Network:</span>
+                            <span class="text-green-400">Netciti Fiber Backbone</span>
+                        </div>
+                        <div class="flex">
+                            <span class="text-purple-400 w-24">Location:</span>
+                            <span>SGU Cyberlab (Ruko Prominence)</span>
+                        </div>
+                        <div class="flex">
+                            <span class="text-purple-400 w-24">Method:</span>
+                            <span class="text-yellow-300">Dual Stack (IPv4 & IPv6)</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row">
+                            <span class="text-purple-400 w-24">Allocated:</span>
+                            <span class="text-blue-400 font-bold bg-blue-900/30 px-1 rounded">2406:a500:c3e7:abcd::/64</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row">
+                            <span class="text-purple-400 w-24">Net Prefix:</span>
+                            <span class="text-slate-500">2406:a500:c3e7::/48</span>
+                        </div>
+                        <div class="mt-4 border-t border-slate-700 pt-4">
+                            <span class="text-slate-500"># Components</span><br>
+                            <span class="text-white">- Cisco Router (Dual Stack)</span><br>
+                            <span class="text-white">- Distribution Layer Switch</span><br>
+                            <span class="text-white">- Monitoring Server</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Explanation -->
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 mt-1">
+                            <i data-lucide="layers" class="w-8 h-8 text-brand-blue"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-900">Arsitektur Dual Stack</h4>
+                            <p class="text-slate-600">
+                                Memungkinkan perangkat terhubung ke IPv4 dan IPv6 secara bersamaan. Ini menjamin kompatibilitas ke belakang (backward compatibility) sambil mempersiapkan jaringan masa depan.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 mt-1">
+                            <i data-lucide="router" class="w-8 h-8 text-brand-blue"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-900">Riset Perangkat Keras</h4>
+                            <p class="text-slate-600">
+                                Uji coba performa Router, Switch, dan Access Point dalam menangani trafik IPv6 native vs tunneling.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 mt-1">
+                            <i data-lucide="activity" class="w-8 h-8 text-brand-blue"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-900">Consumer Behavior</h4>
+                            <p class="text-slate-600">
+                                Analisis perilaku penggunaan data konsumen pada jaringan IPv6 untuk optimalisasi layanan Netciti.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="py-20 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-display font-bold text-slate-900">Timeline Implementasi 2026</h2>
+            </div>
+
+            <div class="relative">
+                <!-- Line -->
+                <div class="absolute left-4 md:left-1/2 h-full w-0.5 bg-slate-200 -ml-px"></div>
+
+                <!-- Item 1 -->
+                <div class="relative flex items-center justify-between md:justify-normal mb-8 group">
+                    <div class="order-1 md:w-5/12 text-left md:text-right px-4">
+                        <h3 class="font-bold text-lg text-slate-900">Addressing IPv6</h3>
+                        <p class="text-slate-500">Alokasi alamat IP oleh Netciti & SGU</p>
+                    </div>
+                    <div class="z-20 flex items-center order-1 bg-brand-cyan shadow-lg w-8 h-8 rounded-full justify-center absolute left-0 md:static">
+                        <span class="text-white font-bold text-xs">1</span>
+                    </div>
+                    <div class="order-1 md:w-5/12 px-4 md:pl-8 ml-8 md:ml-0">
+                        <span class="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">Januari 2026</span>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative flex items-center justify-between md:flex-row-reverse mb-8 group">
+                    <div class="order-1 md:w-5/12 text-left px-4">
+                        <h3 class="font-bold text-lg text-slate-900">Hardware Delivery</h3>
+                        <p class="text-slate-500">Pengiriman Kabel, Switch, Modem ke Lab SGU</p>
+                    </div>
+                    <div class="z-20 flex items-center order-1 bg-white border-2 border-brand-cyan shadow-lg w-8 h-8 rounded-full justify-center absolute left-0 md:static">
+                        <span class="text-brand-cyan font-bold text-xs">2</span>
+                    </div>
+                    <div class="order-1 md:w-5/12 px-4 md:pr-8 ml-8 md:ml-0 text-right">
+                        <span class="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">Februari 2026</span>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="relative flex items-center justify-between md:justify-normal group">
+                    <div class="order-1 md:w-5/12 text-left md:text-right px-4">
+                        <h3 class="font-bold text-lg text-slate-900">Implementasi & Konfigurasi</h3>
+                        <p class="text-slate-500">Setup Addressing dan Routing oleh Tim SGU</p>
+                    </div>
+                    <div class="z-20 flex items-center order-1 bg-white border-2 border-brand-cyan shadow-lg w-8 h-8 rounded-full justify-center absolute left-0 md:static">
+                        <span class="text-brand-cyan font-bold text-xs">3</span>
+                    </div>
+                    <div class="order-1 md:w-5/12 px-4 md:pl-8 ml-8 md:ml-0">
+                        <span class="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">Feb - Mar 2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-display font-bold mb-4">SGU x Netciti</h3>
+                    <p class="text-slate-400 max-w-sm mb-6">
+                        Mewujudkan kedaulatan digital Indonesia melalui infrastruktur IPv6 yang tangguh dan SDM yang unggul.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-slate-400 hover:text-white transition"><i data-lucide="globe" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-white transition"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-white transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Tautan</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="text-slate-400 hover:text-brand-cyan transition">Tentang</a></li>
+                        <li><a href="#tangerang-ix" class="text-slate-400 hover:text-brand-cyan transition">Tangerang IX</a></li>
+                        <li><a href="#technical" class="text-slate-400 hover:text-brand-cyan transition">Teknis</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Lokasi Riset</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        SGU Cyberlab<br>
+                        Ruko Prominence<br>
+                        Tangerang, Banten<br>
+                        Indonesia
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-slate-500 text-sm">© 2026 Kolaborasi SGU & Netciti. All rights reserved.</p>
+                <p class="text-slate-600 text-sm mt-2 md:mt-0">Dibuat Berdasarkan Dokumen Kerjasama Jan 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize Icons -->
+    <script>
+        lucide.createIcons();
+        
+        // Simple Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

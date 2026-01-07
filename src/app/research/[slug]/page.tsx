@@ -66,8 +66,17 @@ export default async function ResearchAreaPage({ params }: ResearchPageProps) {
             </section>
 
             {/* Hero Section */}
-            <section className="py-16 px-6 bg-surface">
-                <div className="max-w-5xl mx-auto">
+            <section className="relative py-16 px-6 bg-slate-50 overflow-hidden">
+                {/* Dot Pattern Background */}
+                <div
+                    className="absolute inset-0 opacity-30"
+                    style={{
+                        backgroundImage: 'radial-gradient(#cbd5e1 1px, transparent 1px)',
+                        backgroundSize: '30px 30px'
+                    }}
+                ></div>
+
+                <div className="max-w-5xl mx-auto relative z-10">
                     <h1 className="font-serif text-4xl md:text-5xl font-semibold text-gray-900 mb-6">
                         {area.title}
                     </h1>

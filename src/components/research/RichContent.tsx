@@ -74,27 +74,27 @@ export default function RichContent({ sections }: RichContentProps) {
                     )}
 
                     {section.type === "table" && section.headers && section.rows && (
-                        <div className="overflow-x-auto my-6">
-                            <table className="min-w-full border border-gray-200 rounded-lg overflow-hidden">
-                                <thead className="bg-gray-50">
+                        <div className="overflow-x-auto my-8">
+                            <table className="min-w-full border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                                <thead className="bg-slate-50">
                                     <tr>
                                         {section.headers.map((header, i) => (
                                             <th
                                                 key={i}
-                                                className="px-6 py-3 text-left text-sm font-semibold text-gray-900 border-b border-gray-200"
+                                                className="px-6 py-4 text-left text-sm font-bold text-slate-900 border-b border-slate-200"
                                             >
                                                 {header}
                                             </th>
                                         ))}
                                     </tr>
                                 </thead>
-                                <tbody className="bg-white divide-y divide-gray-200">
+                                <tbody className="bg-white divide-y divide-slate-100">
                                     {section.rows.map((row, i) => (
-                                        <tr key={i} className="hover:bg-gray-50 transition">
+                                        <tr key={i} className="hover:bg-slate-50 transition-colors duration-150">
                                             {row.map((cell, j) => (
                                                 <td
                                                     key={j}
-                                                    className="px-6 py-4 text-sm text-gray-700 whitespace-nowrap"
+                                                    className="px-6 py-4 text-sm text-slate-700"
                                                 >
                                                     {cell}
                                                 </td>
@@ -107,15 +107,20 @@ export default function RichContent({ sections }: RichContentProps) {
                     )}
 
                     {section.type === "code" && section.content && (
-                        <div className="my-6">
-                            <div className="bg-gray-900 rounded-lg overflow-hidden border border-gray-700">
-                                <div className="bg-gray-800 px-4 py-2 border-b border-gray-700">
-                                    <span className="text-xs text-gray-400 font-mono">
+                        <div className="my-8">
+                            <div className="bg-slate-900 rounded-lg overflow-hidden shadow-xl font-mono text-sm">
+                                <div className="bg-slate-800 px-4 py-2 flex items-center gap-2 border-b border-slate-700">
+                                    <div className="flex gap-1.5">
+                                        <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                                        <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                        <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                                    </div>
+                                    <span className="text-slate-400 ml-2 text-xs">
                                         {section.language || "code"}
                                     </span>
                                 </div>
-                                <pre className="p-4 overflow-x-auto">
-                                    <code className="text-sm text-gray-100 font-mono leading-relaxed">
+                                <pre className="p-6 overflow-x-auto">
+                                    <code className="text-sm text-slate-300 leading-relaxed">
                                         {section.content}
                                     </code>
                                 </pre>
@@ -124,8 +129,8 @@ export default function RichContent({ sections }: RichContentProps) {
                     )}
 
                     {section.type === "quote" && section.content && (
-                        <blockquote className="border-l-4 border-gray-300 pl-6 py-2 my-6 italic text-lg text-gray-700">
-                            {section.content}
+                        <blockquote className="border-l-4 border-blue-500 bg-blue-50/50 pl-6 pr-6 py-4 my-8 italic text-lg text-slate-700 rounded-r-lg">
+                            "{section.content}"
                         </blockquote>
                     )}
 
