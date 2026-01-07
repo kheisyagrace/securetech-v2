@@ -253,12 +253,12 @@ export default function Home() {
                 "
               >
                 {/* Logo */}
-                <div className="relative h-16 w-full mb-4">
+                <div className="relative h-16 w-full mb-4 bg-black/10 rounded-lg">
                   <Image
                     src={partner.logo}
                     alt={partner.name}
                     fill
-                    className="object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
+                    className="object-contain group-hover:grayscale-0 transition-all duration-300 p-2"
                   />
                 </div>
 
