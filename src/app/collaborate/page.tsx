@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from "next/image";
 import Button from "@/components/ui/Button";
 import Modal from "@/components/ui/Modal";
 import { Handshake, Globe, Calendar, Building2, ArrowRight, Send } from "lucide-react";
@@ -236,6 +237,56 @@ export default function CollaboratePage() {
                                 className="prose prose-lg max-w-4xl mx-auto"
                                 dangerouslySetInnerHTML={{ __html: offeringsSection.content }}
                             />
+                        </section>
+                    )}
+
+                    {/* University Partnerships */}
+                    {partnerships.length > 0 && (
+                        <section className="mb-20">
+                            <h2 className="font-serif text-3xl mb-12 text-center">
+                                Our University Partners
+                            </h2>
+
+                            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-8">
+                                {partnerships.map((partner) => (
+                                    <FadeIn key={partner.id}>
+                                        <div className="
+                                            group
+                                            flex flex-col items-center justify-center
+                                            rounded-xl border border-border
+                                            bg-white p-6
+                                            transition-all duration-300
+                                            hover:shadow-md hover:-translate-y-1
+                                        ">
+                                            {/* Logo */}
+                                            <div className="relative h-16 w-full mb-4">
+                                                {partner.logo_url ? (
+                                                    <Image
+                                                        src={partner.logo_url}
+                                                        alt={partner.university_name}
+                                                        fill
+                                                        className="object-contain"
+                                                    />
+                                                ) : (
+                                                    <div className="w-full h-full flex items-center justify-center bg-gray-100 rounded">
+                                                        <Building2 size={32} className="text-gray-400" />
+                                                    </div>
+                                                )}
+                                            </div>
+
+                                            {/* Name */}
+                                            <p className="text-sm font-medium text-center text-text-primary group-hover:text-accent transition-colors">
+                                                {partner.university_name}
+                                            </p>
+                                            {partner.country && (
+                                                <p className="text-xs text-gray-500 text-center mt-1">
+                                                    {partner.country}
+                                                </p>
+                                            )}
+                                        </div>
+                                    </FadeIn>
+                                ))}
+                            </div>
                         </section>
                     )}
                 </div>

@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import DataTable from "@/components/admin/DataTable";
 import Button from "@/components/ui/Button";
 import { toast } from "sonner";
 import api from "@/lib/api";
-import { Save, Building2, FileText, Inbox } from "lucide-react";
+import { Save, Building2, FileText, Inbox, X } from "lucide-react";
 
 interface CollaborateSection {
     id: number;
@@ -75,6 +76,10 @@ export default function AdminCollaboratePage() {
         is_active: true,
         is_featured: false,
     });
+
+    // Logo upload state
+    const [logoFile, setLogoFile] = useState<File | null>(null);
+    const [logoPreview, setLogoPreview] = useState<string>("");
 
     const fetchData = async () => {
         try {
@@ -146,6 +151,8 @@ export default function AdminCollaboratePage() {
             is_active: true,
             is_featured: false,
         });
+        setLogoFile(null);
+        setLogoPreview("");
         setPartnershipModal(true);
     };
 
@@ -162,22 +169,49 @@ export default function AdminCollaboratePage() {
             is_active: item.is_active,
             is_featured: item.is_featured,
         });
+        setLogoFile(null);
+        setLogoPreview(item.logo_url || "");
         setPartnershipModal(true);
     };
 
     const handleSavePartnership = async (e: React.FormEvent) => {
         e.preventDefault();
+
+        let logoUrl = logoPreview;
+
+        // Upload logo if new file selected
+        if (logoFile) {
+            const formData = new FormData();
+            formData.append('file', logoFile);
+            formData.append('type', 'partnerships');
+
+            const uploadResult = await api.post<{ url: string }>('/admin/upload', formData);
+            if (uploadResult.success && uploadResult.data) {
+                logoUrl = uploadResult.data.url;
+            } else {
+                toast.error("Failed to upload logo");
+                return;
+            }
+        }
+
+        const payload = {
+            ...partnershipForm,
+            logo_url: logoUrl
+        };
+
         const endpoint = editingPartnership
             ? `/admin/university-partnerships/${editingPartnership.id}`
             : `/admin/university-partnerships`;
 
         const result = editingPartnership
-            ? await api.put(endpoint, partnershipForm)
-            : await api.post(endpoint, partnershipForm);
+            ? await api.put(endpoint, payload)
+            : await api.post(endpoint, payload);
 
         if (result.success) {
             toast.success(editingPartnership ? "Partnership updated" : "Partnership created");
             setPartnershipModal(false);
+            setLogoFile(null);
+            setLogoPreview("");
             fetchData();
         } else {
             toast.error(result.error || "Failed to save partnership");
@@ -430,6 +464,51 @@ export default function AdminCollaboratePage() {
                                     </select>
                                 </div>
                             </div>
+
+                            {/* Logo Upload */}
+                            <div>
+                                <label className="block text-sm font-medium mb-1">University Logo</label>
+
+                                {/* Logo Preview */}
+                                {(logoPreview || (editingPartnership && editingPartnership.logo_url)) && (
+                                    <div className="mb-2 relative w-32 h-32 border rounded bg-gray-50">
+                                        <Image
+                                            src={logoPreview || editingPartnership?.logo_url || ""}
+                                            alt="Logo preview"
+                                            fill
+                                            className="object-contain p-2"
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setLogoFile(null);
+                                                setLogoPreview("");
+                                            }}
+                                            className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 transition-colors"
+                                        >
+                                            <X size={16} />
+                                        </button>
+                                    </div>
+                                )}
+
+                                {/* File Input */}
+                                <input
+                                    type="file"
+                                    accept="image/*"
+                                    onChange={(e) => {
+                                        const file = e.target.files?.[0];
+                                        if (file) {
+                                            setLogoFile(file);
+                                            setLogoPreview(URL.createObjectURL(file));
+                                        }
+                                    }}
+                                    className="w-full text-sm"
+                                />
+                                <p className="text-xs text-gray-500 mt-1">
+                                    Recommended: PNG or SVG, max 5MB
+                                </p>
+                            </div>
+
                             <div>
                                 <label className="block text-sm font-medium mb-1">Description</label>
                                 <textarea
