@@ -97,7 +97,7 @@ export default function Timeline({ events }: TimelineProps) {
                                     whileHover={{ y: -5 }}
                                 >
                                     {/* Subtle background decoration */}
-                                    <div className={`absolute top-0 ${isLeft ? 'left-0' : 'right-0'} p-4 opacity-5 group-hover:opacity-10 transition-opacity`}>
+                                    <div className={`absolute top-0 ${isLeft ? 'left-0' : 'right-0'} p-4 opacity-10 group-hover:opacity-20 transition-opacity`}>
                                         <Icon size={100} />
                                     </div>
 
