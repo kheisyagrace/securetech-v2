@@ -46,9 +46,12 @@ export default function AdminPublicationsPage() {
 
     const fetchData = async () => {
         try {
-            const result = await api.get<Publication[]>(`/publications`);
+            // Fetch all publications without pagination for admin (or with high limit)
+            const result = await api.get<any>(`/publications?limit=1000`);
             if (result.success && result.data) {
-                setData(result.data);
+                // Handle both old format (direct array) and new format (nested with pagination)
+                const publications = result.data.data || result.data;
+                setData(Array.isArray(publications) ? publications : []);
             }
         } catch (error) {
             console.error("Failed to fetch publications:", error);
