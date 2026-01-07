@@ -65,7 +65,17 @@ export default function Timeline({ events }: TimelineProps) {
                                 } flex-col md:gap-8 gap-6 pl-16 md:pl-0`}
                         >
                             {/* Icon / Dot logic */}
-                            <div className="absolute left-6 md:left-1/2 transform -translate-x-1/2 z-10">
+                            <div
+                                className={`absolute z-10
+                                    left-6
+                                    md:left-1/2
+                                    ${isLeft
+                                        ? 'md:-translate-x-[120%]'
+                                        : 'md:translate-x-[20%]'
+                                    }
+                                `}
+                            >
+
                                 <motion.div
                                     className={`flex items-center justify-center w-12 h-12 rounded-full border-4 border-white shadow-lg ${event.highlight ? 'bg-gradient-to-br from-cyan-600 to-blue-700 text-white' : 'bg-white text-gray-600'
                                         }`}

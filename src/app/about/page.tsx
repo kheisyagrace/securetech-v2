@@ -178,11 +178,11 @@ export default function AboutPage() {
 
                       <div className="pt-8 p-8">
                         {/* Quote / Bio */}
-                        <blockquote className="font-serif text-xl leading-snug text-[#0f3d3e] mb-6">
-                          “SecureTech can extract technically complex variables
-                          from an enormous volume of papers with researcher-level
-                          accuracy—that’s incredible.”
-                        </blockquote>
+                        {person.bio && (
+                          <blockquote className="font-serif text-xl leading-snug text-[#0f3d3e] mb-6">
+                            "{person.bio}"
+                          </blockquote>
+                        )}
 
                         {/* Identity */}
                         <div className="mb-6">
