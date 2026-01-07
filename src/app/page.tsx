@@ -38,7 +38,8 @@ const ResearchSplitLayout = () => {
           return (
             <div
               key={item.id}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center bg-white rounded-xl"
+              id={`research-${item.id}`}
+              className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center bg-white rounded-xl scroll-mt-20"
             >
               {/* IMAGE */}
               <FadeIn
@@ -140,9 +141,19 @@ export default function Home() {
             {researchThemes.map((theme, index) => {
               const Icon = iconMap[theme.icon];
 
+              const handleClick = () => {
+                const targetElement = document.getElementById(`research-${theme.id}`);
+                if (targetElement) {
+                  targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+              };
+
               return (
                 <FadeIn key={theme.id} delay={index * 100} direction="up">
-                  <Link href={`/research/${theme.id}`} className="group">
+                  <div
+                    onClick={handleClick}
+                    className="group cursor-pointer"
+                  >
                     <Card
                       className="
                         p-6 h-full
@@ -152,7 +163,6 @@ export default function Home() {
                         hover:scale-[1.03]
                         transition-transform transition-shadow transition-colors
                         duration-500 ease-out
-                        cursor-pointer
                       "
                     >
                       <div
@@ -175,7 +185,7 @@ export default function Home() {
                         {theme.description}
                       </p>
                     </Card>
-                  </Link>
+                  </div>
                 </FadeIn>
 
               );

@@ -201,7 +201,7 @@ export default function PublicationsPage() {
                   className="pb-8 border-b border-border last:border-0 bg-white p-6 rounded-lg shadow-sm hover:shadow-xl hover:scale-[1.02] transition-all duration-300"
                 >
                   <div className="flex justify-between items-start gap-4 mb-2">
-                    <h2 className="font-serif text-xl md:text-2xl leading-tight">{pub.title}</h2>
+                    <h2 className="font-serif text-xl md:text-2xl leading-tight capitalize">{pub.title}</h2>
                     <span className="shrink-0 bg-accent/10 text-accent px-2 py-1 rounded text-[10px] uppercase font-bold tracking-wider">
                       {pub.publication_type}
                     </span>
