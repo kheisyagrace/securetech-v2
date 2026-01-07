@@ -23,6 +23,8 @@ interface NewsEvent {
     event_date: string;
     created_at: string;
     imageUrl?: string;
+    link_type: 'inside' | 'outside';
+    external_url?: string;
 }
 
 // Helper to generate slug from title
@@ -50,6 +52,8 @@ export default function AdminNewsPage() {
         is_featured: boolean;
         event_date: string;
         imageUrl?: string;
+        link_type: 'inside' | 'outside';
+        external_url?: string;
     }
     const [formData, setFormData] = useState<NewsFormData>({
         title: "",
@@ -62,6 +66,8 @@ export default function AdminNewsPage() {
         is_featured: false,
         event_date: "",
         imageUrl: "",
+        link_type: "inside",
+        external_url: "",
     });
 
     const fetchData = async () => {
@@ -96,6 +102,8 @@ export default function AdminNewsPage() {
             is_featured: false,
             event_date: "",
             imageUrl: "",
+            link_type: "inside",
+            external_url: "",
         });
         setOpenModal(true);
     };
@@ -113,6 +121,8 @@ export default function AdminNewsPage() {
             is_featured: item.is_featured || false,
             event_date: item.event_date ? new Date(item.event_date).toISOString().split('T')[0] : "",
             imageUrl: (item as any).imageUrl || "",
+            link_type: item.link_type || "inside",
+            external_url: item.external_url || "",
         });
         setOpenModal(true);
     };
@@ -330,16 +340,65 @@ export default function AdminNewsPage() {
                                 />
                                 <label htmlFor="is_featured" className="text-sm font-medium">Featured Article</label>
                             </div>
+
+                            {/* Link Type */}
                             <div>
-                                <label className="block text-sm font-medium mb-2">Content</label>
-                                <Suspense fallback={<div className="border p-4 rounded h-48 bg-gray-50 flex items-center justify-center">Loading editor...</div>}>
-                                    <RichTextEditor
-                                        content={formData.content}
-                                        onChange={(html) => setFormData({ ...formData, content: html })}
-                                        placeholder="Write your article content here..."
-                                    />
-                                </Suspense>
+                                <label className="block text-sm font-medium mb-2">Link Type</label>
+                                <div className="flex gap-6">
+                                    <label className="flex items-center gap-2">
+                                        <input
+                                            type="radio"
+                                            name="link_type"
+                                            value="inside"
+                                            checked={formData.link_type === 'inside'}
+                                            onChange={e => setFormData({ ...formData, link_type: 'inside' })}
+                                            className="w-4 h-4"
+                                        />
+                                        <span className="text-sm">Inside (Blog Post)</span>
+                                    </label>
+                                    <label className="flex items-center gap-2">
+                                        <input
+                                            type="radio"
+                                            name="link_type"
+                                            value="outside"
+                                            checked={formData.link_type === 'outside'}
+                                            onChange={e => setFormData({ ...formData, link_type: 'outside' })}
+                                            className="w-4 h-4"
+                                        />
+                                        <span className="text-sm">Outside (External Link)</span>
+                                    </label>
+                                </div>
                             </div>
+
+                            {/* External URL - Only show when link_type is 'outside' */}
+                            {formData.link_type === 'outside' && (
+                                <div>
+                                    <label className="block text-sm font-medium mb-1">External URL *</label>
+                                    <input
+                                        type="url"
+                                        value={formData.external_url}
+                                        onChange={e => setFormData({ ...formData, external_url: e.target.value })}
+                                        className="w-full border p-2 rounded"
+                                        placeholder="https://example.com/article"
+                                        required={formData.link_type === 'outside'}
+                                    />
+                                    <p className="text-xs text-gray-500 mt-1">This link will open in a new tab when clicked from the banner</p>
+                                </div>
+                            )}
+
+                            {/* Content Editor - Only show when link_type is 'inside' */}
+                            {formData.link_type === 'inside' && (
+                                <div>
+                                    <label className="block text-sm font-medium mb-2">Content</label>
+                                    <Suspense fallback={<div className="border p-4 rounded h-48 bg-gray-50 flex items-center justify-center">Loading editor...</div>}>
+                                        <RichTextEditor
+                                            content={formData.content}
+                                            onChange={(html) => setFormData({ ...formData, content: html })}
+                                            placeholder="Write your article content here..."
+                                        />
+                                    </Suspense>
+                                </div>
+                            )}
                             <div className="flex justify-end gap-3 mt-6 pt-4 border-t">
                                 <Button variant="outline" type="button" onClick={() => setOpenModal(false)}>Cancel</Button>
                                 <Button variant="solid" type="submit">

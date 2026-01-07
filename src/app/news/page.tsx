@@ -17,6 +17,8 @@ interface NewsEvent {
     is_featured: boolean;
     created_at: string;
     event_date: string;
+    link_type: 'inside' | 'outside';
+    external_url?: string;
 }
 
 export default function NewsPage() {
@@ -68,6 +70,14 @@ export default function NewsPage() {
         });
     };
 
+    const handleArticleClick = (article: NewsEvent) => {
+        if (article.link_type === 'outside' && article.external_url) {
+            window.open(article.external_url, '_blank', 'noopener,noreferrer');
+        } else {
+            window.location.href = `/news/${article.slug}`;
+        }
+    };
+
     return (
         <main className="py-16 px-16">
             <div className="mx-auto space-y-6">
@@ -112,9 +122,9 @@ export default function NewsPage() {
                         {/* Featured Article */}
                         {featuredArticle && (
                             <FadeIn delay={200}>
-                                <Link
-                                    href={`/news/${featuredArticle.slug}`}
-                                    className="block group bg-white shadow-md rounded-lg overflow-hidden p-6 hover:shadow-xl hover:scale-[1.01] transition-all duration-300"
+                                <div
+                                    onClick={() => handleArticleClick(featuredArticle)}
+                                    className="block group bg-white shadow-md rounded-lg overflow-hidden p-6 hover:shadow-xl hover:scale-[1.01] transition-all duration-300 cursor-pointer"
                                 >
                                     <article className="flex gap-6 pb-6 border-b border-gray-200 hover:bg-gray-50 rounded-lg p-4 -m-4 transition-colors">
                                         {/* Date */}
@@ -131,6 +141,11 @@ export default function NewsPage() {
                                                 <span className="px-2 py-0.5 bg-yellow-100 text-yellow-800 text-[10px] font-bold uppercase tracking-wider rounded">
                                                     Featured
                                                 </span>
+                                                {featuredArticle.link_type === 'outside' && (
+                                                    <span className="px-2 py-0.5 bg-blue-100 text-blue-800 text-[10px] font-bold uppercase tracking-wider rounded">
+                                                        External
+                                                    </span>
+                                                )}
                                             </div>
                                             <h2 className="font-serif text-xl md:text-2xl mb-2 group-hover:text-accent transition-colors">
                                                 {featuredArticle.title}
@@ -153,7 +168,7 @@ export default function NewsPage() {
                                             />
                                         </div>
                                     </article>
-                                </Link>
+                                </div>
                             </FadeIn>
                         )}
 
@@ -167,9 +182,9 @@ export default function NewsPage() {
 
                             {regularArticles.map((article, index) => (
                                 <FadeIn key={article.id} delay={index * 50} direction="up">
-                                    <Link
-                                        href={`/news/${article.slug}`}
-                                        className="block group bg-white shadow-md rounded-lg overflow-hidden p-6 hover:shadow-xl hover:scale-[1.01] transition-all duration-300"
+                                    <div
+                                        onClick={() => handleArticleClick(article)}
+                                        className="block group bg-white shadow-md rounded-lg overflow-hidden p-6 hover:shadow-xl hover:scale-[1.01] transition-all duration-300 cursor-pointer"
                                     >
                                         <article className="flex gap-6 pb-6 border-b border-gray-200 hover:bg-gray-50 rounded-lg p-4 -m-4 transition-colors">
                                             {/* Date */}
@@ -183,6 +198,11 @@ export default function NewsPage() {
                                                     <span className="px-2 py-0.5 bg-gray-100 text-gray-600 text-[10px] font-bold uppercase tracking-wider rounded">
                                                         {article.type}
                                                     </span>
+                                                    {article.link_type === 'outside' && (
+                                                        <span className="px-2 py-0.5 bg-blue-100 text-blue-800 text-[10px] font-bold uppercase tracking-wider rounded">
+                                                            External
+                                                        </span>
+                                                    )}
                                                 </div>
                                                 <h2 className="font-serif text-xl md:text-2xl mb-2 group-hover:text-accent transition-colors">
                                                     {article.title}
@@ -205,7 +225,7 @@ export default function NewsPage() {
                                                 />
                                             </div>
                                         </article>
-                                    </Link>
+                                    </div>
                                 </FadeIn>
                             ))}
                         </div>

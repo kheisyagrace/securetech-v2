@@ -14,6 +14,7 @@ import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import { researchThemes, partners, researchAreas } from "@/lib/mockData";
 import FadeIn from "@/components/animations/FadeIn";
+import NewsBanner from "@/components/home/NewsBanner";
 
 // Icon mapping
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -90,18 +91,22 @@ export default function Home() {
   return (
     <main>
       {/* Hero Section */}
-      <section className="py-24 px-6">
+      <section className="py-8 px-6">
         <FadeIn>
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl mb-6 leading-tight tracking-tight">
+          <div className="max-w-6xl mx-auto text-center">
+            <h1 className="max-w-4xl mx-auto font-serif text-5xl md:text-6xl lg:text-7xl mb-6 leading-tight tracking-tight">
               Advancing Knowledge Through Innovative Research
             </h1>
-            <p className="text-lg md:text-xl text-text-secondary mb-10 mx-auto leading-relaxed">
+
+            {/* News Banner */}
+            <NewsBanner />
+
+            <p className="max-w-4xl mx-auto text-lg md:text-xl text-text-secondary mb-10 mx-auto leading-relaxed">
               We are a multidisciplinary research center dedicated to solving the
               world&apos;s most pressing challenges through scientific excellence and
               collaborative innovation.
             </p>
-            <div className="flex items-center justify-center gap-4">
+            <div className="max-w-4xl mx-auto flex items-center justify-center gap-4">
               <Link href="/publications">
                 <Button variant="solid" className="bg-[#6e9bc5]! text-white hover:bg-[#6e9bc5]/80! hover:text-white">
                   Explore Publications
@@ -226,14 +231,11 @@ export default function Home() {
         </div>
       </section> */}
       {/* Partners Section */}
-      <section className="py-20 px-6">
+      <section className="py-20 px-6 border-t bg-surface">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <p className="text-sm text-text-tertiary uppercase tracking-wider mb-2">
-              Our Industry Partners
-            </p>
             <h2 className="font-serif text-3xl">
-              Trusted Contributors & Collaborators
+              Our Industry Partners
             </h2>
           </div>
 
@@ -271,7 +273,7 @@ export default function Home() {
       </section>
 
       {/* Call to Action */}
-      <section className="py-20 px-6 bg-surface border-t border-border">
+      <section className="py-20 px-6 border-t border-border">
         <div className="mx-auto">
           <h2 className="font-serif text-3xl md:text-4xl mb-6 text-center">
             Join Our Research Community

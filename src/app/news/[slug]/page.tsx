@@ -19,6 +19,8 @@ interface NewsEvent {
     event_date: string;
     created_at: string;
     imageUrl?: string;
+    link_type: 'inside' | 'outside';
+    external_url?: string;
 }
 
 export default function NewsDetailPage() {
@@ -36,9 +38,21 @@ export default function NewsDetailPage() {
                 );
                 if (!res.ok) throw new Error("Not found");
                 const json = await res.json();
-                setArticle(json.data);
+
+                // Check if article is external type
+                if (json.data && json.data.link_type === 'outside') {
+                    // If external, redirect to external URL or show 404
+                    if (json.data.external_url) {
+                        window.location.href = json.data.external_url;
+                    } else {
+                        setArticle(null); // Show 404
+                    }
+                } else {
+                    setArticle(json.data);
+                }
             } catch (error) {
                 console.error("Failed to fetch article:", error);
+                setArticle(null);
             } finally {
                 setLoading(false);
             }
