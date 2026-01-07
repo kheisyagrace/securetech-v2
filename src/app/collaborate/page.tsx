@@ -210,7 +210,7 @@ export default function CollaboratePage() {
                     )}
 
                     {/* Other Partnerships Grid */}
-                    {otherPartnerships.length > 0 && (
+                    {/* {otherPartnerships.length > 0 && (
                         <section className="mb-20">
                             <h2 className="font-serif text-2xl mb-6">More Partnerships</h2>
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -226,10 +226,10 @@ export default function CollaboratePage() {
                                 ))}
                             </div>
                         </section>
-                    )}
+                    )} */}
 
                     {/* Offerings/Research Areas */}
-                    {offeringsSection && (
+                    {/* {offeringsSection && (
                         <section className="mb-20">
                             <h2 className="font-serif text-3xl mb-4 text-center">{offeringsSection.title}</h2>
                             <p className="text-lg text-gray-600 text-center mb-8">{offeringsSection.subtitle}</p>
@@ -238,7 +238,7 @@ export default function CollaboratePage() {
                                 dangerouslySetInnerHTML={{ __html: offeringsSection.content }}
                             />
                         </section>
-                    )}
+                    )} */}
 
                     {/* University Partnerships */}
                     {partnerships.length > 0 && (
