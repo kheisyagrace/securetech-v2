@@ -15,7 +15,7 @@ export const researchThemes = [
     {
         id: "ipv6",
         title: "IPv6",
-        description: "Threat Modeling (TM) is a web application that helps organizations manage their security operations.",
+        description: "IPv6 is the next-generation Internet Protocol providing a vast IP address space to support global network and device growth.",
         icon: "layers",
     },
     {
