@@ -44,6 +44,7 @@ export const partners = [
     { id: 7, name: "SOFTCHECK", logo: "/images/partner-industry/logo-softscheck.svg" },
     { id: 8, name: "XYNEXIS", logo: "/images/partner-industry/logo-xynexis.png" },
     { id: 9, name: "NETCITI", logo: "/images/partner-industry/logo-netciti.png" },
+    { id: 10, name: "PT Garuda Solusi Kreatif (GSK)", logo: "/images/partner-industry/logo-gsk.png" },
 ];
 
 // Partner Gov
