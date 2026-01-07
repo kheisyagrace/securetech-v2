@@ -341,7 +341,7 @@ export default async function ResearchAreaPage({ params }: ResearchPageProps) {
                             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
                                 {area.previewCard.title}
                             </h2>
-                            <p className="text-lg text-slate-600 max-w-3xl mx-auto">
+                            <p className="text-lg text-slate-600 mx-auto">
                                 {area.previewCard.description}
                             </p>
                         </div>

@@ -613,7 +613,7 @@ level: high`
             description: "Explore our comprehensive threat intelligence platform that provides real-time insights into cyber threats, attack patterns, and security vulnerabilities.",
             url: "https://tguard.org/",
             buttonText: "Visit TGuard Platform",
-            screenshot: "/images/tguard-preview.png"
+            screenshot: "/images/tguard.png"
         }
     },
     //     {
