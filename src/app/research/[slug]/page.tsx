@@ -212,18 +212,6 @@ export default async function ResearchAreaPage({ params }: ResearchPageProps) {
                     <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-96 h-96 bg-cyan-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
 
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
-                        <div className="text-center mb-16">
-                            <span className="inline-block py-1 px-3 rounded-full bg-cyan-600/20 border border-cyan-500/50 text-cyan-400 text-sm font-bold mb-4">
-                                Regional Initiative
-                            </span>
-                            <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">
-                                Tangerang IX
-                            </h2>
-                            <p className="text-xl text-slate-300 max-w-3xl mx-auto">
-                                Building IPv6 Internet Exchange (IIX) between institutions in Tangerang to create a modern and secure national network ecosystem.
-                            </p>
-                        </div>
-
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                             {area.features.map((feature, i) => {
                                 const Icon = getIcon(feature.icon);
@@ -250,7 +238,7 @@ export default async function ResearchAreaPage({ params }: ResearchPageProps) {
                             <h2 className="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-4">
                                 Technical Implementation
                             </h2>
-                            <p className="text-slate-600 max-w-2xl mx-auto">
+                            <p className="text-slate-600 mx-auto">
                                 Pilot Project Research at SGU Cyberlab (Ruko Prominence) using Dual Stack architecture.
                             </p>
                         </div>
