@@ -84,7 +84,7 @@ export default function CollaboratePage() {
 
         try {
             const res = await fetch(
-                `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api"}/collaboration-request`,
+                `/api/collaboration-request`,
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
