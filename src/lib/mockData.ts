@@ -275,6 +275,13 @@ export interface ResearchArea {
     };
 
     timeline?: TimelineEvent[];
+
+    previewCard?: {
+        title: string;
+        description: string;
+        url: string;
+        buttonText: string;
+    };
 }
 
 export const researchAreas: ResearchArea[] = [
@@ -539,6 +546,12 @@ export const researchAreas: ResearchArea[] = [
                 ]
             },
             {
+                type: 'image',
+                src: '/images/soc-activity1.jpeg',
+                alt: 'SOC Research Activity',
+                caption: 'Security Operations Center research and training activities'
+            },
+            {
                 type: 'heading',
                 level: 2,
                 content: 'Technology Stack'
@@ -593,15 +606,222 @@ level: high`
                 content: 'Through our research, we have reduced mean time to detect (MTTD) by 65% and mean time to respond (MTTR) by 80% through intelligent automation and analyst augmentation.'
             }
         ],
-        relatedAreas: ['cyber-deception', 'threat-intelligence']
+        relatedAreas: ['cyber-deception', 'threat-intelligence'],
+        previewCard: {
+            title: "TGuard - Threat Intelligence Platform",
+            description: "Explore our comprehensive threat intelligence platform that provides real-time insights into cyber threats, attack patterns, and security vulnerabilities.",
+            url: "https://tguard.org/",
+            buttonText: "Visit TGuard Platform"
+        }
     },
+    //     {
+    //         id: "ipv6",
+    //         slug: "ipv6",
+    //         title: "IPv6 Development",
+    //         icon: "layers",
+    //         shortDescription: "Strategic collaboration between SGU and Netciti for IPv6 implementation and Tangerang Internet Exchange development.",
+    //         overview: "Indonesia targets 31% IPv6 adoption by 2030. Through our strategic partnership with Netciti, we're building the future of digital connectivity with IPv6 infrastructure, cybersecurity research, and the Tangerang Internet Exchange (Tangerang IX).",
+    //         image: "/images/ipv6.png",
+
+    //         // Stats Section
+    //         stats: [
+    //             {
+    //                 icon: "users",
+    //                 value: "229M",
+    //                 label: "Internet Users 2025",
+    //                 description: "80.66% penetration"
+    //             },
+    //             {
+    //                 icon: "alert-triangle",
+    //                 value: "18%",
+    //                 label: "Current IPv6 Adoption",
+    //                 description: "National challenge"
+    //             },
+    //             {
+    //                 icon: "target",
+    //                 value: "31%",
+    //                 label: "2030 Target",
+    //                 description: "3% annual increase"
+    //             }
+    //         ],
+
+    //         // Collaboration Section
+    //         collaboration: {
+    //             background: "Indonesia targets 31% IPv6 adoption by 2030. To address this challenge, SGU and Netciti have formed a strategic partnership. This collaboration focuses not only on infrastructure but also on developing competent Human Resources (HR) in future network technology.",
+    //             bulletPoints: [
+    //                 "Accelerate digital transformation (IoT, 5G, AI, Cloud).",
+    //                 "Cybersecurity research based on IPv6.",
+    //                 "Compliance with Kominfo Regulation No. 13/2014 & SE No. 5/2024."
+    //             ],
+    //             benefits: {
+    //                 netciti: "Ready IPv6 Infrastructure, Smart City support, and customer technology independence.",
+    //                 sgu: "Access to real infrastructure for Cyber Lab research, scientific publications, and practical training."
+    //             }
+    //         },
+
+    //         // Features Section (Tangerang IX)
+    //         features: [
+    //             {
+    //                 icon: "network",
+    //                 title: "Local Interconnection",
+    //                 description: "Faster and more efficient local traffic exchange between institutions in Tangerang without routing through international paths."
+    //             },
+    //             {
+    //                 icon: "shield-check",
+    //                 title: "Cybersecurity",
+    //                 description: "Joint research on cybersecurity policies and IPv6-based network governance at SGU Cyber Lab."
+    //             },
+    //             {
+    //                 icon: "cpu",
+    //                 title: "IoT & Smart City",
+    //                 description: "Backbone infrastructure ready to support billions of IoT devices and Tangerang Smart City initiatives."
+    //             }
+    //         ],
+
+    //         // Technical Implementation Section
+    //         technical: {
+    //             config: {
+    //                 network: "Netciti Fiber Backbone",
+    //                 location: "SGU Cyberlab (Ruko Prominence)",
+    //                 method: "Dual Stack (IPv4 & IPv6)",
+    //                 allocated: "2406:a500:c3e7:abcd::/64",
+    //                 netPrefix: "2406:a500:c3e7::/48",
+    //                 components: [
+    //                     "Cisco Router (Dual Stack)",
+    //                     "Distribution Layer Switch",
+    //                     "Monitoring Server"
+    //                 ]
+    //             },
+    //             explanations: [
+    //                 {
+    //                     icon: "layers",
+    //                     title: "Dual Stack Architecture",
+    //                     description: "Allows devices to connect to both IPv4 and IPv6 simultaneously. This ensures backward compatibility while preparing the network for the future."
+    //                 },
+    //                 {
+    //                     icon: "router",
+    //                     title: "Hardware Research",
+    //                     description: "Testing Router, Switch, and Access Point performance in handling native IPv6 traffic vs tunneling."
+    //                 },
+    //                 {
+    //                     icon: "activity",
+    //                     title: "Consumer Behavior",
+    //                     description: "Analysis of consumer data usage behavior on IPv6 networks to optimize Netciti services."
+    //                 }
+    //             ]
+    //         },
+
+    //         // Timeline Section
+    //         timeline: [
+    //             {
+    //                 year: "January 2026",
+    //                 title: "IPv6 Addressing",
+    //                 description: "IP address allocation by Netciti & SGU",
+    //                 highlight: true
+    //             },
+    //             {
+    //                 year: "February 2026",
+    //                 title: "Hardware Delivery",
+    //                 description: "Delivery of cables, switches, modems to SGU Lab"
+    //             },
+    //             {
+    //                 year: "Feb - Mar 2026",
+    //                 title: "Implementation & Configuration",
+    //                 description: "Addressing and routing setup by SGU team"
+    //             }
+    //         ],
+
+    //         // Main Content (existing research content)
+    //         content: [
+    //             {
+    //                 type: 'heading',
+    //                 level: 2,
+    //                 content: 'The IPv6 Security Challenge'
+    //             },
+    //             {
+    //                 type: 'paragraph',
+    //                 content: 'IPv6 introduces fundamental changes to network architecture that create both security opportunities and challenges. Our research focuses on understanding and mitigating risks specific to IPv6 deployments.'
+    //             },
+    //             {
+    //                 type: 'heading',
+    //                 level: 2,
+    //                 content: 'Research Domains'
+    //             },
+    //             {
+    //                 type: 'list',
+    //                 ordered: false,
+    //                 items: [
+    //                     'IPv6 address scanning and reconnaissance techniques',
+    //                     'Neighbor Discovery Protocol (NDP) security',
+    //                     'IPv6 extension header exploitation',
+    //                     'Dual-stack security vulnerabilities',
+    //                     'IPv6-specific firewall and IDS rules',
+    //                     'Transition mechanism security (6to4, Teredo, etc.)'
+    //                 ]
+    //             },
+    //             {
+    //                 type: 'heading',
+    //                 level: 2,
+    //                 content: 'Threat Landscape'
+    //             },
+    //             {
+    //                 type: 'table',
+    //                 headers: ['Threat Category', 'Risk Level', 'Mitigation Status'],
+    //                 rows: [
+    //                     ['NDP Spoofing', 'High', 'RA Guard implemented'],
+    //                     ['Extension Header Abuse', 'Medium', 'Under research'],
+    //                     ['Address Scanning', 'Low', 'Address randomization'],
+    //                     ['Tunneling Attacks', 'High', 'Protocol filtering'],
+    //                     ['Fragmentation Attacks', 'Medium', 'Rate limiting']
+    //                 ]
+    //             },
+    //             {
+    //                 type: 'heading',
+    //                 level: 2,
+    //                 content: 'IPv6 Address Analysis Tool'
+    //             },
+    //             {
+    //                 type: 'code',
+    //                 language: 'python',
+    //                 content: `import ipaddress
+
+    // def analyze_ipv6_address(addr):
+    //     """Analyze IPv6 address for security properties"""
+    //     ip = ipaddress.IPv6Address(addr)
+
+    //     properties = {
+    //         'is_private': ip.is_private,
+    //         'is_global': ip.is_global,
+    //         'is_link_local': ip.is_link_local,
+    //         'is_multicast': ip.is_multicast,
+    //         'has_privacy_extension': check_privacy_extension(ip)
+    //     }
+
+    //     return properties
+
+    // # Example usage
+    // addr = "2001:db8::1"
+    // print(analyze_ipv6_address(addr))`
+    //             },
+    //             {
+    //                 type: 'heading',
+    //                 level: 2,
+    //                 content: 'Future Directions'
+    //             },
+    //             {
+    //                 type: 'paragraph',
+    //                 content: 'We are developing automated tools for IPv6 security assessment and working with industry partners to establish best practices for secure IPv6 deployment in enterprise environments.'
+    //             }
+    //         ],
+    //         relatedAreas: ['soc', 'threat-intelligence']
+    //     },
     {
         id: "ipv6",
         slug: "ipv6",
-        title: "IPv6 Security Research & Netciti Collaboration",
+        title: "IPv6 Development",
         icon: "layers",
-        shortDescription: "Strategic collaboration between SGU and Netciti for IPv6 implementation and Tangerang Internet Exchange development.",
-        overview: "Indonesia targets 31% IPv6 adoption by 2030. Through our strategic partnership with Netciti, we're building the future of digital connectivity with IPv6 infrastructure, cybersecurity research, and the Tangerang Internet Exchange (Tangerang IX).",
+        shortDescription: "Strategic collaboration between SGU and Netciti for IPv6 infrastructure development and Tangerang Internet Exchange.",
+        overview: "Indonesia targets 31% IPv6 adoption by 2030. Through a strategic partnership with Netciti, SGU focuses on IPv6 infrastructure development, network engineering research, and the Tangerang Internet Exchange (Tangerang IX) to support future digital connectivity.",
         image: "/images/ipv6.png",
 
         // Stats Section
@@ -613,30 +833,30 @@ level: high`
                 description: "80.66% penetration"
             },
             {
-                icon: "alert-triangle",
+                icon: "activity",
                 value: "18%",
                 label: "Current IPv6 Adoption",
-                description: "National challenge"
+                description: "National progress indicator"
             },
             {
                 icon: "target",
                 value: "31%",
                 label: "2030 Target",
-                description: "3% annual increase"
+                description: "Planned national roadmap"
             }
         ],
 
         // Collaboration Section
         collaboration: {
-            background: "Indonesia targets 31% IPv6 adoption by 2030. To address this challenge, SGU and Netciti have formed a strategic partnership. This collaboration focuses not only on infrastructure but also on developing competent Human Resources (HR) in future network technology.",
+            background: "To support Indonesia’s IPv6 adoption roadmap, SGU and Netciti established a strategic collaboration focused on IPv6 infrastructure deployment, network experimentation, and human resource development in next-generation internet technologies.",
             bulletPoints: [
-                "Accelerate digital transformation (IoT, 5G, AI, Cloud).",
-                "Cybersecurity research based on IPv6.",
-                "Compliance with Kominfo Regulation No. 13/2014 & SE No. 5/2024."
+                "IPv6 infrastructure deployment and testing.",
+                "Support for digital transformation (IoT, 5G, AI, Cloud).",
+                "Human resource development in future network engineering."
             ],
             benefits: {
-                netciti: "Ready IPv6 Infrastructure, Smart City support, and customer technology independence.",
-                sgu: "Access to real infrastructure for Cyber Lab research, scientific publications, and practical training."
+                netciti: "IPv6-ready infrastructure, improved service performance, and local internet exchange optimization.",
+                sgu: "Direct access to production-grade IPv6 infrastructure for academic research, experimentation, and student training."
             }
         },
 
@@ -645,17 +865,17 @@ level: high`
             {
                 icon: "network",
                 title: "Local Interconnection",
-                description: "Faster and more efficient local traffic exchange between institutions in Tangerang without routing through international paths."
+                description: "Efficient local traffic exchange between institutions in Tangerang, reducing latency and dependency on international routing paths."
             },
             {
-                icon: "shield-check",
-                title: "Cybersecurity",
-                description: "Joint research on cybersecurity policies and IPv6-based network governance at SGU Cyber Lab."
+                icon: "layers",
+                title: "IPv6 Network Engineering",
+                description: "Hands-on development and evaluation of IPv6 routing, addressing schemes, and traffic optimization."
             },
             {
                 icon: "cpu",
-                title: "IoT & Smart City",
-                description: "Backbone infrastructure ready to support billions of IoT devices and Tangerang Smart City initiatives."
+                title: "IoT & Smart City Enablement",
+                description: "Scalable IPv6 backbone designed to support large-scale IoT deployments and Smart City initiatives."
             }
         ],
 
@@ -670,24 +890,24 @@ level: high`
                 components: [
                     "Cisco Router (Dual Stack)",
                     "Distribution Layer Switch",
-                    "Monitoring Server"
+                    "Monitoring & Analytics Server"
                 ]
             },
             explanations: [
                 {
                     icon: "layers",
                     title: "Dual Stack Architecture",
-                    description: "Allows devices to connect to both IPv4 and IPv6 simultaneously. This ensures backward compatibility while preparing the network for the future."
+                    description: "Enables simultaneous IPv4 and IPv6 connectivity, ensuring service continuity while transitioning to full IPv6 adoption."
                 },
                 {
                     icon: "router",
-                    title: "Hardware Research",
-                    description: "Testing Router, Switch, and Access Point performance in handling native IPv6 traffic vs tunneling."
+                    title: "Network Performance Evaluation",
+                    description: "Measurement of throughput, latency, and stability between IPv4 and native IPv6 implementations."
                 },
                 {
                     icon: "activity",
-                    title: "Consumer Behavior",
-                    description: "Analysis of consumer data usage behavior on IPv6 networks to optimize Netciti services."
+                    title: "Traffic & Usage Analysis",
+                    description: "Analysis of IPv6 traffic patterns to support capacity planning and service optimization."
                 }
             ]
         },
@@ -696,105 +916,101 @@ level: high`
         timeline: [
             {
                 year: "January 2026",
-                title: "IPv6 Addressing",
-                description: "IP address allocation by Netciti & SGU",
+                title: "IPv6 Address Allocation",
+                description: "IPv6 prefix allocation and planning by Netciti & SGU",
                 highlight: true
             },
             {
                 year: "February 2026",
-                title: "Hardware Delivery",
-                description: "Delivery of cables, switches, modems to SGU Lab"
+                title: "Infrastructure Deployment",
+                description: "Delivery and installation of network devices at SGU Lab"
             },
             {
-                year: "Feb - Mar 2026",
-                title: "Implementation & Configuration",
-                description: "Addressing and routing setup by SGU team"
+                year: "Feb – Mar 2026",
+                title: "Implementation & Testing",
+                description: "Dual-stack configuration, routing setup, and performance testing"
             }
         ],
 
-        // Main Content (existing research content)
+        // Main Content (Development-Focused)
         content: [
             {
-                type: 'heading',
+                type: "heading",
                 level: 2,
-                content: 'The IPv6 Security Challenge'
+                content: "IPv6 Development Overview"
             },
             {
-                type: 'paragraph',
-                content: 'IPv6 introduces fundamental changes to network architecture that create both security opportunities and challenges. Our research focuses on understanding and mitigating risks specific to IPv6 deployments.'
+                type: "paragraph",
+                content: "IPv6 development focuses on building scalable, future-proof internet infrastructure capable of supporting rapid growth in connected devices, cloud services, and digital platforms."
             },
             {
-                type: 'heading',
+                type: "heading",
                 level: 2,
-                content: 'Research Domains'
+                content: "Development Domains"
             },
             {
-                type: 'list',
+                type: "list",
                 ordered: false,
                 items: [
-                    'IPv6 address scanning and reconnaissance techniques',
-                    'Neighbor Discovery Protocol (NDP) security',
-                    'IPv6 extension header exploitation',
-                    'Dual-stack security vulnerabilities',
-                    'IPv6-specific firewall and IDS rules',
-                    'Transition mechanism security (6to4, Teredo, etc.)'
+                    "IPv6 addressing design and allocation strategies",
+                    "Dual-stack network implementation",
+                    "Routing optimization for IPv6 traffic",
+                    "Performance comparison between IPv4 and IPv6",
+                    "Support for IoT, cloud, and edge computing"
                 ]
             },
             {
-                type: 'heading',
+                type: "heading",
                 level: 2,
-                content: 'Threat Landscape'
+                content: "IPv6 Network Evaluation"
             },
             {
-                type: 'table',
-                headers: ['Threat Category', 'Risk Level', 'Mitigation Status'],
+                type: "table",
+                headers: ["Aspect", "Focus Area", "Status"],
                 rows: [
-                    ['NDP Spoofing', 'High', 'RA Guard implemented'],
-                    ['Extension Header Abuse', 'Medium', 'Under research'],
-                    ['Address Scanning', 'Low', 'Address randomization'],
-                    ['Tunneling Attacks', 'High', 'Protocol filtering'],
-                    ['Fragmentation Attacks', 'Medium', 'Rate limiting']
+                    ["Addressing Scheme", "Scalability & efficiency", "Implemented"],
+                    ["Routing Performance", "Latency & throughput", "Ongoing evaluation"],
+                    ["Dual Stack Operation", "Compatibility testing", "Stable"],
+                    ["Traffic Growth", "Usage analysis", "Under observation"]
                 ]
             },
             {
-                type: 'heading',
+                type: "heading",
                 level: 2,
-                content: 'IPv6 Address Analysis Tool'
+                content: "IPv6 Address Analysis Tool"
             },
             {
-                type: 'code',
-                language: 'python',
+                type: "code",
+                language: "python",
                 content: `import ipaddress
 
 def analyze_ipv6_address(addr):
-    """Analyze IPv6 address for security properties"""
+    """Analyze IPv6 address characteristics"""
     ip = ipaddress.IPv6Address(addr)
-    
-    properties = {
-        'is_private': ip.is_private,
-        'is_global': ip.is_global,
-        'is_link_local': ip.is_link_local,
-        'is_multicast': ip.is_multicast,
-        'has_privacy_extension': check_privacy_extension(ip)
+
+    return {
+        "is_global": ip.is_global,
+        "is_private": ip.is_private,
+        "is_link_local": ip.is_link_local,
+        "is_multicast": ip.is_multicast
     }
-    
-    return properties
 
 # Example usage
 addr = "2001:db8::1"
 print(analyze_ipv6_address(addr))`
             },
             {
-                type: 'heading',
+                type: "heading",
                 level: 2,
-                content: 'Future Directions'
+                content: "Future Development Directions"
             },
             {
-                type: 'paragraph',
-                content: 'We are developing automated tools for IPv6 security assessment and working with industry partners to establish best practices for secure IPv6 deployment in enterprise environments.'
+                type: "paragraph",
+                content: "Future work focuses on full IPv6 adoption, integration with Smart City platforms, advanced traffic analytics, and optimization of local internet exchange performance."
             }
         ],
-        relatedAreas: ['soc', 'threat-intelligence']
+
+        relatedAreas: ["network-engineering", "smart-city", "cloud-infrastructure"]
     },
     //     {
     //         id: "lms",

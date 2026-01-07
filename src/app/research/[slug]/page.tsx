@@ -329,6 +329,44 @@ export default async function ResearchAreaPage({ params }: ResearchPageProps) {
                 </div>
             </section>
 
+            {/* Preview Card Section - For research areas with external platforms */}
+            {area.previewCard && (
+                <section className="py-16 px-6 bg-gradient-to-br from-blue-50 via-white to-cyan-50">
+                    <div className="max-w-4xl mx-auto">
+                        <Card className="overflow-hidden border-2 border-blue-200 shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:-translate-y-1">
+                            <div className="bg-gradient-to-r from-blue-600 to-cyan-600 p-1"></div>
+                            <div className="p-8 md:p-12">
+                                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                                    <div className="flex-1">
+                                        <div className="inline-flex items-center px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold mb-4">
+                                            <span className="flex h-2 w-2 rounded-full bg-blue-600 mr-2 animate-pulse"></span>
+                                            Live Platform
+                                        </div>
+                                        <h3 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
+                                            {area.previewCard.title}
+                                        </h3>
+                                        <p className="text-slate-600 leading-relaxed">
+                                            {area.previewCard.description}
+                                        </p>
+                                    </div>
+                                    <div className="flex-shrink-0">
+                                        <a
+                                            href={area.previewCard.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-cyan-700 transition-all duration-300 shadow-lg hover:shadow-xl"
+                                        >
+                                            {area.previewCard.buttonText}
+                                            <ArrowRight className="w-5 h-5" />
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </Card>
+                    </div>
+                </section>
+            )}
+
             {/* Other Research Areas */}
             {otherAreas.length > 0 && (
                 <section className="py-16 px-6 bg-surface border-t border-border">
