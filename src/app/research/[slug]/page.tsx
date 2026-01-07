@@ -361,7 +361,7 @@ export default async function ResearchAreaPage({ params }: ResearchPageProps) {
                                         <div className="w-3 h-3 rounded-full bg-green-500"></div>
                                     </div>
                                     <div className="flex-1 ml-4">
-                                        <div className="bg-slate-600 rounded px-3 py-1 text-xs text-slate-300 max-w-md">
+                                        <div className="bg-slate-600 rounded px-3 py-1 text-xs text-slate-300">
                                             🔒 {area.previewCard.url}
                                         </div>
                                     </div>
