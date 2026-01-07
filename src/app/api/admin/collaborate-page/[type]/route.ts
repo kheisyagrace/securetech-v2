@@ -32,13 +32,13 @@ export async function PUT(
             updated_at = NOW()
             WHERE section_type = ?`,
             [
-                body.title,
-                body.subtitle,
-                body.content,
-                body.image_url,
-                body.button_text,
-                body.button_link,
-                body.is_published,
+                body.title || null,
+                body.subtitle || null,
+                body.content || null,
+                body.image_url || null,
+                body.button_text || null,
+                body.button_link || null,
+                body.is_published ?? true,
                 type
             ]
         );
