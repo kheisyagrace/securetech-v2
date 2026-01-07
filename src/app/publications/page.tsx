@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/select";
 import { FileText, ExternalLink, Quote, Download, FileCode } from "lucide-react";
 import FadeIn from "@/components/animations/FadeIn";
+import Pagination from "@/components/ui/Pagination";
 
 type TabType = "papers" | "patents" | "case-studies" | "awards";
 
@@ -34,6 +35,12 @@ export default function PublicationsPage() {
   const [data, setData] = useState<Publication[]>([]);
   const [loading, setLoading] = useState(true);
 
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [totalCount, setTotalCount] = useState(0);
+  const ITEMS_PER_PAGE = 12;
+
   const tabs: { id: TabType; label: string }[] = [
     { id: "papers", label: "Papers" },
     { id: "patents", label: "Patents" },
@@ -43,9 +50,17 @@ export default function PublicationsPage() {
 
   const fetchData = async () => {
     try {
-      const res = await fetch('/api/publications');
+      setLoading(true);
+      const res = await fetch(`/api/publications?page=${currentPage}&limit=${ITEMS_PER_PAGE}`);
       const json = await res.json();
-      setData(json.data || []);
+
+      if (json.success && json.data) {
+        setData(json.data.data || []);
+        if (json.data.pagination) {
+          setTotalPages(json.data.pagination.totalPages);
+          setTotalCount(json.data.pagination.total);
+        }
+      }
     } catch (error) {
       console.error("Failed to fetch publications:", error);
     } finally {
@@ -55,7 +70,9 @@ export default function PublicationsPage() {
 
   useEffect(() => {
     fetchData();
-  }, []);
+    // Scroll to top when page changes
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [currentPage]);
 
   // Ambil list tahun unik
   const years = useMemo(() => {
@@ -97,6 +114,10 @@ export default function PublicationsPage() {
       }
       return next;
     });
+  };
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
   };
 
   return (
@@ -269,6 +290,17 @@ export default function PublicationsPage() {
               {tabs.find((t) => t.id === activeTab)?.label} content will be
               displayed here.
             </p>
+          )}
+
+          {/* Pagination */}
+          {!loading && activeTab === "papers" && filteredPublications.length > 0 && (
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+              totalItems={totalCount}
+              itemsPerPage={ITEMS_PER_PAGE}
+            />
           )}
         </div>
       </div>

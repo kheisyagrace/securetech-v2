@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Calendar, User, ArrowRight } from "lucide-react";
 import FadeIn from "@/components/animations/FadeIn";
+import Pagination from "@/components/ui/Pagination";
 
 interface NewsEvent {
     id: number;
@@ -26,15 +27,37 @@ export default function NewsPage() {
     const [loading, setLoading] = useState(true);
     const [filter, setFilter] = useState<string>("all");
 
+    // Pagination state
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+    const [totalCount, setTotalCount] = useState(0);
+    const ITEMS_PER_PAGE = 10;
+
     useEffect(() => {
         const fetchNews = async () => {
             try {
-                // Only fetch published articles
-                const res = await fetch(
-                    `/api/news?status=published`
-                );
+                setLoading(true);
+                // Fetch with pagination and filters
+                const params = new URLSearchParams({
+                    status: 'published',
+                    page: currentPage.toString(),
+                    limit: ITEMS_PER_PAGE.toString()
+                });
+
+                if (filter !== 'all') {
+                    params.append('type', filter);
+                }
+
+                const res = await fetch(`/api/news?${params.toString()}`);
                 const json = await res.json();
-                setArticles(json.data || []);
+
+                if (json.success && json.data) {
+                    setArticles(json.data.data || []);
+                    if (json.data.pagination) {
+                        setTotalPages(json.data.pagination.totalPages);
+                        setTotalCount(json.data.pagination.total);
+                    }
+                }
             } catch (error) {
                 console.error("Failed to fetch news:", error);
             } finally {
@@ -43,15 +66,13 @@ export default function NewsPage() {
         };
 
         fetchNews();
-    }, []);
+        // Scroll to top when page changes
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, [currentPage, filter]);
 
-    const filteredArticles = articles.filter((a) => {
-        if (filter === "all") return true;
-        return a.type === filter;
-    });
-
-    const featuredArticle = filteredArticles.find((a) => a.is_featured);
-    const regularArticles = filteredArticles.filter((a) => !a.is_featured || a.id !== featuredArticle?.id);
+    // Backend handles filtering, so we use articles directly
+    const featuredArticle = articles.find((a) => a.is_featured);
+    const regularArticles = articles.filter((a) => !a.is_featured || a.id !== featuredArticle?.id);
 
     const types = [
         { value: "all", label: "All" },
@@ -78,6 +99,15 @@ export default function NewsPage() {
         }
     };
 
+    const handlePageChange = (page: number) => {
+        setCurrentPage(page);
+    };
+
+    const handleFilterChange = (newFilter: string) => {
+        setFilter(newFilter);
+        setCurrentPage(1); // Reset to first page when filter changes
+    };
+
     return (
         <main className="py-16 px-16">
             <div className="mx-auto space-y-6">
@@ -97,7 +127,7 @@ export default function NewsPage() {
                     {types.map((type) => (
                         <button
                             key={type.value}
-                            onClick={() => setFilter(type.value)}
+                            onClick={() => handleFilterChange(type.value)}
                             className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${filter === type.value
                                 ? "bg-accent font-bold underline"
                                 : "bg-gray-100 text-gray-600 hover:bg-gray-200"
@@ -229,6 +259,17 @@ export default function NewsPage() {
                                 </FadeIn>
                             ))}
                         </div>
+
+                        {/* Pagination */}
+                        {regularArticles.length > 0 && (
+                            <Pagination
+                                currentPage={currentPage}
+                                totalPages={totalPages}
+                                onPageChange={handlePageChange}
+                                totalItems={totalCount}
+                                itemsPerPage={ITEMS_PER_PAGE}
+                            />
+                        )}
                     </>
                 )}
             </div>

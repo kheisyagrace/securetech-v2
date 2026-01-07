@@ -1,10 +1,27 @@
+import { NextRequest } from "next/server";
 import { query } from "@/lib/db";
 import { successResponse, serverErrorResponse } from "@/lib/api-response";
 
 // GET /api/publications
-export async function GET() {
+export async function GET(request: NextRequest) {
     try {
-        const result = await query('SELECT * FROM publications ORDER BY year DESC');
+        const { searchParams } = new URL(request.url);
+        const page = parseInt(searchParams.get("page") || "1");
+        const limit = parseInt(searchParams.get("limit") || "12");
+
+        // Calculate offset
+        const offset = (page - 1) * limit;
+
+        // Get total count
+        const countResult = await query('SELECT COUNT(*) as total FROM publications');
+        const total = countResult.rows[0]?.total || 0;
+
+        // Get paginated results
+        // Note: Using string interpolation for LIMIT as MariaDB has issues with prepared statements for LIMIT
+        // offset and limit are already validated as integers via parseInt
+        const result = await query(
+            `SELECT * FROM publications ORDER BY year DESC LIMIT ${offset}, ${limit}`
+        );
 
         // Parse JSON fields - MariaDB JSON type returns objects, not strings
         const publications = result.rows.map((pub: any) => {
@@ -39,7 +56,22 @@ export async function GET() {
             };
         });
 
-        return successResponse(publications, "Publications retrieved successfully");
+        // Calculate pagination metadata
+        const totalPages = Math.ceil(total / limit);
+        const hasNext = page < totalPages;
+        const hasPrev = page > 1;
+
+        return successResponse({
+            data: publications,
+            pagination: {
+                page,
+                limit,
+                total,
+                totalPages,
+                hasNext,
+                hasPrev
+            }
+        }, "Publications retrieved successfully");
     } catch (error) {
         console.error('Publications API error:', error);
         return serverErrorResponse(error);
