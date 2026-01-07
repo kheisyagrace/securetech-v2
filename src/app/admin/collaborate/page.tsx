@@ -261,7 +261,7 @@ export default function AdminCollaboratePage() {
                     {/* Section Edit Modal */}
                     {editingSection && (
                         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm">
-                            <div className="bg-white p-8 rounded-lg shadow-xl w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+                            <div className="bg-white p-8 rounded-lg shadow-xl w-full mx-4 max-h-[90vh] overflow-y-auto">
                                 <h2 className="text-xl font-serif mb-6">
                                     Edit Section: {editingSection.section_type}
                                 </h2>
@@ -393,7 +393,7 @@ export default function AdminCollaboratePage() {
             {/* Partnership Modal */}
             {partnershipModal && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm">
-                    <div className="bg-white p-8 rounded-lg shadow-xl w-full max-w-lg mx-4">
+                    <div className="bg-white p-8 rounded-lg shadow-xl w-full mx-4">
                         <h2 className="text-xl font-serif mb-6">
                             {editingPartnership ? "Edit Partnership" : "New Partnership"}
                         </h2>
