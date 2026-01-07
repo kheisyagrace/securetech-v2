@@ -243,7 +243,7 @@ export default function PublicationsPage() {
                     {pub.journal_url && (
                       <a href={pub.journal_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-accent hover:text-accent/80 transition-colors font-medium">
                         <ExternalLink size={16} />
-                        Visit Journal
+                        Visit Publisher Site
                       </a>
                     )}
 
