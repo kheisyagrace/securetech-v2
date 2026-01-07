@@ -139,19 +139,10 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {researchThemes.map((theme, index) => {
               const Icon = iconMap[theme.icon];
-              const handleClick = () => {
-                const researchSection = document.getElementById('research');
-                if (researchSection) {
-                  researchSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-              };
 
               return (
                 <FadeIn key={theme.id} delay={index * 100} direction="up">
-                  <div
-                    className="cursor-pointer group"
-                    onClick={handleClick}
-                  >
+                  <Link href={`/research/${theme.id}`} className="group">
                     <Card
                       className="
                         p-6 h-full
@@ -161,6 +152,7 @@ export default function Home() {
                         hover:scale-[1.03]
                         transition-transform transition-shadow transition-colors
                         duration-500 ease-out
+                        cursor-pointer
                       "
                     >
                       <div
@@ -183,7 +175,7 @@ export default function Home() {
                         {theme.description}
                       </p>
                     </Card>
-                  </div>
+                  </Link>
                 </FadeIn>
 
               );
