@@ -281,6 +281,7 @@ export interface ResearchArea {
         description: string;
         url: string;
         buttonText: string;
+        screenshot?: string;
     };
 }
 
@@ -611,7 +612,8 @@ level: high`
             title: "TGuard - Threat Intelligence Platform",
             description: "Explore our comprehensive threat intelligence platform that provides real-time insights into cyber threats, attack patterns, and security vulnerabilities.",
             url: "https://tguard.org/",
-            buttonText: "Visit TGuard Platform"
+            buttonText: "Visit TGuard Platform",
+            screenshot: "/images/tguard-preview.png"
         }
     },
     //     {

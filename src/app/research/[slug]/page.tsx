@@ -331,38 +331,73 @@ export default async function ResearchAreaPage({ params }: ResearchPageProps) {
 
             {/* Preview Card Section - For research areas with external platforms */}
             {area.previewCard && (
-                <section className="py-16 px-6 bg-gradient-to-br from-blue-50 via-white to-cyan-50">
-                    <div className="max-w-4xl mx-auto">
-                        <Card className="overflow-hidden border-2 border-blue-200 shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:-translate-y-1">
-                            <div className="bg-gradient-to-r from-blue-600 to-cyan-600 p-1"></div>
-                            <div className="p-8 md:p-12">
-                                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                                    <div className="flex-1">
-                                        <div className="inline-flex items-center px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold mb-4">
-                                            <span className="flex h-2 w-2 rounded-full bg-blue-600 mr-2 animate-pulse"></span>
-                                            Live Platform
-                                        </div>
-                                        <h3 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
-                                            {area.previewCard.title}
-                                        </h3>
-                                        <p className="text-slate-600 leading-relaxed">
-                                            {area.previewCard.description}
-                                        </p>
+                <section className="py-20 px-6 bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50">
+                    <div className="max-w-6xl mx-auto">
+                        <div className="text-center mb-12">
+                            <div className="inline-flex items-center px-4 py-2 rounded-full bg-blue-100 text-blue-700 text-sm font-semibold mb-4">
+                                <span className="flex h-2 w-2 rounded-full bg-blue-600 mr-2 animate-pulse"></span>
+                                Live Platform
+                            </div>
+                            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+                                {area.previewCard.title}
+                            </h2>
+                            <p className="text-lg text-slate-600 max-w-3xl mx-auto">
+                                {area.previewCard.description}
+                            </p>
+                        </div>
+
+                        <a
+                            href={area.previewCard.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block group"
+                        >
+                            <Card className="overflow-hidden border-2 border-slate-200 shadow-2xl hover:shadow-3xl transition-all duration-500 transform hover:-translate-y-2 hover:border-blue-400">
+                                {/* Browser Chrome */}
+                                <div className="bg-gradient-to-r from-slate-800 to-slate-700 px-4 py-3 flex items-center gap-2">
+                                    <div className="flex gap-2">
+                                        <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                                        <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                        <div className="w-3 h-3 rounded-full bg-green-500"></div>
                                     </div>
-                                    <div className="flex-shrink-0">
-                                        <a
-                                            href={area.previewCard.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-cyan-700 transition-all duration-300 shadow-lg hover:shadow-xl"
-                                        >
-                                            {area.previewCard.buttonText}
-                                            <ArrowRight className="w-5 h-5" />
-                                        </a>
+                                    <div className="flex-1 ml-4">
+                                        <div className="bg-slate-600 rounded px-3 py-1 text-xs text-slate-300 max-w-md">
+                                            🔒 {area.previewCard.url}
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </Card>
+
+                                {/* Screenshot Preview */}
+                                {area.previewCard.screenshot && (
+                                    <div className="relative bg-slate-900 overflow-hidden">
+                                        <div className="relative w-full aspect-[16/10]">
+                                            <Image
+                                                src={area.previewCard.screenshot}
+                                                alt={area.previewCard.title}
+                                                fill
+                                                className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                                            />
+                                        </div>
+                                        {/* Overlay on hover */}
+                                        <div className="absolute inset-0 bg-gradient-to-t from-blue-600/90 via-blue-600/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                                            <div className="text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                                                <div className="inline-flex items-center gap-3 px-8 py-4 bg-white text-blue-600 font-bold rounded-lg shadow-xl">
+                                                    {area.previewCard.buttonText}
+                                                    <ArrowRight className="w-6 h-6" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+                            </Card>
+                        </a>
+
+                        {/* Additional Info */}
+                        <div className="text-center mt-8">
+                            <p className="text-sm text-slate-500">
+                                Click to explore the platform in a new tab
+                            </p>
+                        </div>
                     </div>
                 </section>
             )}
