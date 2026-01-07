@@ -233,6 +233,47 @@ export interface ResearchArea {
     image: string;
     content: ContentSection[];
     relatedAreas?: string[]; // slugs of related research areas
+
+    // Optional fields for special pages like IPv6
+    stats?: {
+        icon: string;
+        value: string;
+        label: string;
+        description?: string;
+    }[];
+
+    collaboration?: {
+        background: string;
+        bulletPoints: string[];
+        benefits: {
+            netciti: string;
+            sgu: string;
+        };
+    };
+
+    features?: {
+        icon: string;
+        title: string;
+        description: string;
+    }[];
+
+    technical?: {
+        config: {
+            network: string;
+            location: string;
+            method: string;
+            allocated: string;
+            netPrefix: string;
+            components: string[];
+        };
+        explanations: {
+            icon: string;
+            title: string;
+            description: string;
+        }[];
+    };
+
+    timeline?: TimelineEvent[];
 }
 
 export const researchAreas: ResearchArea[] = [
@@ -556,11 +597,121 @@ level: high`
     {
         id: "ipv6",
         slug: "ipv6",
-        title: "IPv6 Security Research",
+        title: "IPv6 Security Research & Netciti Collaboration",
         icon: "layers",
-        shortDescription: "Exploring security implications and threat modeling for next-generation internet protocol infrastructure.",
-        overview: "As the world transitions to IPv6, our research addresses unique security challenges and opportunities presented by the new protocol, from address space management to novel attack vectors.",
+        shortDescription: "Strategic collaboration between SGU and Netciti for IPv6 implementation and Tangerang Internet Exchange development.",
+        overview: "Indonesia targets 31% IPv6 adoption by 2030. Through our strategic partnership with Netciti, we're building the future of digital connectivity with IPv6 infrastructure, cybersecurity research, and the Tangerang Internet Exchange (Tangerang IX).",
         image: "/images/ipv6.png",
+
+        // Stats Section
+        stats: [
+            {
+                icon: "users",
+                value: "229M",
+                label: "Internet Users 2025",
+                description: "80.66% penetration"
+            },
+            {
+                icon: "alert-triangle",
+                value: "18%",
+                label: "Current IPv6 Adoption",
+                description: "National challenge"
+            },
+            {
+                icon: "target",
+                value: "31%",
+                label: "2030 Target",
+                description: "3% annual increase"
+            }
+        ],
+
+        // Collaboration Section
+        collaboration: {
+            background: "Indonesia targets 31% IPv6 adoption by 2030. To address this challenge, SGU and Netciti have formed a strategic partnership. This collaboration focuses not only on infrastructure but also on developing competent Human Resources (HR) in future network technology.",
+            bulletPoints: [
+                "Accelerate digital transformation (IoT, 5G, AI, Cloud).",
+                "Cybersecurity research based on IPv6.",
+                "Compliance with Kominfo Regulation No. 13/2014 & SE No. 5/2024."
+            ],
+            benefits: {
+                netciti: "Ready IPv6 Infrastructure, Smart City support, and customer technology independence.",
+                sgu: "Access to real infrastructure for Cyber Lab research, scientific publications, and practical training."
+            }
+        },
+
+        // Features Section (Tangerang IX)
+        features: [
+            {
+                icon: "network",
+                title: "Local Interconnection",
+                description: "Faster and more efficient local traffic exchange between institutions in Tangerang without routing through international paths."
+            },
+            {
+                icon: "shield-check",
+                title: "Cybersecurity",
+                description: "Joint research on cybersecurity policies and IPv6-based network governance at SGU Cyber Lab."
+            },
+            {
+                icon: "cpu",
+                title: "IoT & Smart City",
+                description: "Backbone infrastructure ready to support billions of IoT devices and Tangerang Smart City initiatives."
+            }
+        ],
+
+        // Technical Implementation Section
+        technical: {
+            config: {
+                network: "Netciti Fiber Backbone",
+                location: "SGU Cyberlab (Ruko Prominence)",
+                method: "Dual Stack (IPv4 & IPv6)",
+                allocated: "2406:a500:c3e7:abcd::/64",
+                netPrefix: "2406:a500:c3e7::/48",
+                components: [
+                    "Cisco Router (Dual Stack)",
+                    "Distribution Layer Switch",
+                    "Monitoring Server"
+                ]
+            },
+            explanations: [
+                {
+                    icon: "layers",
+                    title: "Dual Stack Architecture",
+                    description: "Allows devices to connect to both IPv4 and IPv6 simultaneously. This ensures backward compatibility while preparing the network for the future."
+                },
+                {
+                    icon: "router",
+                    title: "Hardware Research",
+                    description: "Testing Router, Switch, and Access Point performance in handling native IPv6 traffic vs tunneling."
+                },
+                {
+                    icon: "activity",
+                    title: "Consumer Behavior",
+                    description: "Analysis of consumer data usage behavior on IPv6 networks to optimize Netciti services."
+                }
+            ]
+        },
+
+        // Timeline Section
+        timeline: [
+            {
+                year: "January 2026",
+                title: "IPv6 Addressing",
+                description: "IP address allocation by Netciti & SGU",
+                highlight: true
+            },
+            {
+                year: "February 2026",
+                title: "Hardware Delivery",
+                description: "Delivery of cables, switches, modems to SGU Lab"
+            },
+            {
+                year: "Feb - Mar 2026",
+                title: "Implementation & Configuration",
+                description: "Addressing and routing setup by SGU team"
+            }
+        ],
+
+        // Main Content (existing research content)
         content: [
             {
                 type: 'heading',

@@ -3,7 +3,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { researchAreas } from "@/lib/mockData";
+import { getIcon } from "@/lib/iconMap";
 import RichContent from "@/components/research/RichContent";
+import Timeline from "@/components/research/Timeline";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 
@@ -46,7 +48,6 @@ export default async function ResearchAreaPage({ params }: ResearchPageProps) {
     }
 
     // Get other research areas (all except current)
-    const currentIndex = researchAreas.findIndex((a) => a.slug === slug);
     const otherAreas = researchAreas.filter((a) => a.slug !== slug);
 
 
@@ -77,6 +78,12 @@ export default async function ResearchAreaPage({ params }: ResearchPageProps) {
                 ></div>
 
                 <div className="max-w-5xl mx-auto relative z-10">
+                    {area.slug === 'ipv6' && (
+                        <div className="inline-flex items-center px-4 py-2 rounded-full bg-cyan-600/10 border border-cyan-500/20 text-cyan-700 text-sm font-semibold mb-6">
+                            <span className="flex h-2 w-2 rounded-full bg-cyan-600 mr-2 animate-pulse"></span>
+                            Tangerang, January 2026
+                        </div>
+                    )}
                     <h1 className="font-serif text-4xl md:text-5xl font-semibold text-gray-900 mb-6">
                         {area.title}
                     </h1>
@@ -86,6 +93,31 @@ export default async function ResearchAreaPage({ params }: ResearchPageProps) {
                     <div className="h-px w-24 bg-gray-300" />
                 </div>
             </section>
+
+            {/* Stats Section - Only for IPv6 */}
+            {area.stats && (
+                <section className="py-12 px-6 bg-white -mt-8 relative z-20">
+                    <div className="max-w-5xl mx-auto">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            {area.stats.map((stat, i) => {
+                                const Icon = getIcon(stat.icon);
+                                return (
+                                    <Card key={i} className="p-6 text-center hover:shadow-2xl transition-shadow duration-300 border-slate-100">
+                                        <div className="inline-flex p-3 rounded-full bg-blue-50 text-blue-600 mb-4">
+                                            <Icon className="w-6 h-6" />
+                                        </div>
+                                        <h3 className="text-4xl font-bold text-slate-900 mb-1">{stat.value}</h3>
+                                        <p className="text-slate-600 font-medium">{stat.label}</p>
+                                        {stat.description && (
+                                            <p className="text-xs text-slate-400 mt-2">{stat.description}</p>
+                                        )}
+                                    </Card>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </section>
+            )}
 
             {/* Hero Image */}
             <section className="px-6 py-12 bg-[#eaf2f8]">
@@ -103,6 +135,204 @@ export default async function ResearchAreaPage({ params }: ResearchPageProps) {
                     </div>
                 </div>
             </section>
+
+            {/* Collaboration Section - Only for IPv6 */}
+            {area.collaboration && (
+                <section className="py-20 px-6 bg-slate-50">
+                    <div className="max-w-7xl mx-auto">
+                        <div className="flex flex-col lg:flex-row items-center gap-12">
+                            <div className="lg:w-1/2">
+                                <h2 className="text-sm font-bold text-cyan-700 tracking-wide uppercase mb-2">
+                                    Background
+                                </h2>
+                                <h3 className="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-6">
+                                    Industry & Academic Synergy
+                                </h3>
+                                <p className="text-slate-600 mb-6 leading-relaxed">
+                                    {area.collaboration.background}
+                                </p>
+                                <ul className="space-y-4">
+                                    {area.collaboration.bulletPoints.map((point, i) => {
+                                        const CheckIcon = getIcon('check');
+                                        return (
+                                            <li key={i} className="flex items-start">
+                                                <div className="flex-shrink-0 h-6 w-6 rounded-full bg-cyan-600/20 flex items-center justify-center mt-1">
+                                                    <CheckIcon className="w-4 h-4 text-cyan-700" />
+                                                </div>
+                                                <span className="ml-3 text-slate-700">{point}</span>
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+                            </div>
+                            <div className="lg:w-1/2">
+                                <Card className="overflow-hidden border-slate-100 shadow-xl">
+                                    <div className="p-1 bg-gradient-to-r from-blue-600 to-cyan-600"></div>
+                                    <div className="p-8">
+                                        <h4 className="text-xl font-bold text-slate-800 mb-4">
+                                            Collaboration Benefits
+                                        </h4>
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                            <div>
+                                                <div className="flex items-center gap-2 mb-2">
+                                                    <div className="h-8 w-8 bg-cyan-600 rounded flex items-center justify-center text-white font-bold text-xs">
+                                                        NC
+                                                    </div>
+                                                    <span className="font-bold text-slate-700">Netciti</span>
+                                                </div>
+                                                <p className="text-sm text-slate-600">
+                                                    {area.collaboration.benefits.netciti}
+                                                </p>
+                                            </div>
+                                            <div>
+                                                <div className="flex items-center gap-2 mb-2">
+                                                    <div className="h-8 w-8 bg-blue-600 rounded flex items-center justify-center text-white font-bold text-xs">
+                                                        SGU
+                                                    </div>
+                                                    <span className="font-bold text-slate-700">SGU</span>
+                                                </div>
+                                                <p className="text-sm text-slate-600">
+                                                    {area.collaboration.benefits.sgu}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </Card>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            )}
+
+            {/* Features Section (Tangerang IX) - Only for IPv6 */}
+            {area.features && (
+                <section className="py-20 bg-slate-900 text-white relative overflow-hidden">
+                    {/* Decorative blobs */}
+                    <div className="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+                    <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-96 h-96 bg-cyan-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+
+                    <div className="max-w-7xl mx-auto px-6 relative z-10">
+                        <div className="text-center mb-16">
+                            <span className="inline-block py-1 px-3 rounded-full bg-cyan-600/20 border border-cyan-500/50 text-cyan-400 text-sm font-bold mb-4">
+                                Regional Initiative
+                            </span>
+                            <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">
+                                Tangerang IX
+                            </h2>
+                            <p className="text-xl text-slate-300 max-w-3xl mx-auto">
+                                Building IPv6 Internet Exchange (IIX) between institutions in Tangerang to create a modern and secure national network ecosystem.
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            {area.features.map((feature, i) => {
+                                const Icon = getIcon(feature.icon);
+                                return (
+                                    <Card key={i} className="bg-slate-800/50 backdrop-blur border-slate-700 p-8 hover:border-cyan-500/50 transition duration-300 group">
+                                        <div className="bg-slate-700 p-4 rounded-xl inline-block mb-6 group-hover:bg-blue-600 transition">
+                                            <Icon className="w-8 h-8 text-white" />
+                                        </div>
+                                        <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
+                                        <p className="text-slate-400">{feature.description}</p>
+                                    </Card>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </section>
+            )}
+
+            {/* Technical Implementation Section - Only for IPv6 */}
+            {area.technical && (
+                <section className="py-20 bg-white">
+                    <div className="max-w-7xl mx-auto px-6">
+                        <div className="text-center mb-16">
+                            <h2 className="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-4">
+                                Technical Implementation
+                            </h2>
+                            <p className="text-slate-600 max-w-2xl mx-auto">
+                                Pilot Project Research at SGU Cyberlab (Ruko Prominence) using Dual Stack architecture.
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                            {/* Left: Terminal config */}
+                            <div className="bg-slate-900 rounded-lg shadow-2xl overflow-hidden font-mono text-sm">
+                                <div className="bg-slate-800 px-4 py-2 flex items-center gap-2 border-b border-slate-700">
+                                    <div className="flex gap-1.5">
+                                        <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                                        <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                        <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                                    </div>
+                                    <span className="text-slate-400 ml-2">config_ipv6.json</span>
+                                </div>
+                                <div className="p-6 text-slate-300 space-y-2">
+                                    <div className="flex">
+                                        <span className="text-purple-400 w-24">Network:</span>
+                                        <span className="text-green-400">{area.technical.config.network}</span>
+                                    </div>
+                                    <div className="flex">
+                                        <span className="text-purple-400 w-24">Location:</span>
+                                        <span>{area.technical.config.location}</span>
+                                    </div>
+                                    <div className="flex">
+                                        <span className="text-purple-400 w-24">Method:</span>
+                                        <span className="text-yellow-300">{area.technical.config.method}</span>
+                                    </div>
+                                    <div className="flex flex-col sm:flex-row">
+                                        <span className="text-purple-400 w-24">Allocated:</span>
+                                        <span className="text-blue-400 font-bold bg-blue-900/30 px-1 rounded">
+                                            {area.technical.config.allocated}
+                                        </span>
+                                    </div>
+                                    <div className="flex flex-col sm:flex-row">
+                                        <span className="text-purple-400 w-24">Net Prefix:</span>
+                                        <span className="text-slate-500">{area.technical.config.netPrefix}</span>
+                                    </div>
+                                    <div className="mt-4 border-t border-slate-700 pt-4">
+                                        <span className="text-slate-500"># Components</span><br />
+                                        {area.technical.config.components.map((comp, i) => (
+                                            <span key={i} className="text-white">- {comp}<br /></span>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Right: Explanations */}
+                            <div className="space-y-6">
+                                {area.technical.explanations.map((exp, i) => {
+                                    const Icon = getIcon(exp.icon);
+                                    return (
+                                        <div key={i} className="flex gap-4">
+                                            <div className="flex-shrink-0 mt-1">
+                                                <Icon className="w-8 h-8 text-blue-600" />
+                                            </div>
+                                            <div>
+                                                <h4 className="text-xl font-bold text-slate-900">{exp.title}</h4>
+                                                <p className="text-slate-600">{exp.description}</p>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            )}
+
+            {/* Timeline Section - For IPv6 or any research with timeline */}
+            {area.timeline && (
+                <section className="py-20 bg-slate-50">
+                    <div className="max-w-4xl mx-auto px-6">
+                        <div className="text-center mb-12">
+                            <h2 className="text-3xl font-display font-bold text-slate-900">
+                                Implementation Timeline 2026
+                            </h2>
+                        </div>
+                        <Timeline events={area.timeline} />
+                    </div>
+                </section>
+            )}
 
             {/* Main Content */}
             <section className="py-16 px-6">
