@@ -553,7 +553,7 @@ level: high`
         icon: "layers",
         shortDescription: "Exploring security implications and threat modeling for next-generation internet protocol infrastructure.",
         overview: "As the world transitions to IPv6, our research addresses unique security challenges and opportunities presented by the new protocol, from address space management to novel attack vectors.",
-        image: "/images/honeypot2.png",
+        image: "/images/ipv6.png",
         content: [
             {
                 type: 'heading',
