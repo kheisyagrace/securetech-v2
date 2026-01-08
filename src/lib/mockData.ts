@@ -565,12 +565,18 @@ export const researchAreas: ResearchArea[] = [
                 type: 'table',
                 headers: ['Technology', 'Purpose', 'Status'],
                 rows: [
-                    ['SIEM Integration', 'Log aggregation & analysis', 'Production'],
+                    ['SIEM Integration', 'Log aggregation &amp; analysis', 'Production'],
                     ['ML-based Anomaly Detection', 'Behavioral analytics', 'Active Research'],
                     ['Automated Playbooks', 'Incident response automation', 'Production'],
                     ['Threat Intelligence Platform', 'IOC management', 'Production'],
                     ['Security Data Lake', 'Long-term forensics', 'Development']
                 ]
+            },
+            {
+                type: 'image',
+                src: '/images/soc-pillars.png',
+                alt: 'SOC Research Pillars',
+                caption: 'Core pillars of our Security Operations Center research program'
             },
             {
                 type: 'heading',
