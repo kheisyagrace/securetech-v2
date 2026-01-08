@@ -262,7 +262,9 @@ export default function CollaboratePage() {
                                             <div className="relative h-16 w-full mb-4">
                                                 {partner.logo_url ? (
                                                     <Image
-                                                        src={partner.logo_url}
+                                                        src={partner.logo_url.startsWith('/uploads/')
+                                                            ? `/api${partner.logo_url}`
+                                                            : partner.logo_url}
                                                         alt={partner.university_name}
                                                         fill
                                                         className="object-contain"
