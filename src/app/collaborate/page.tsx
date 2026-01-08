@@ -241,14 +241,14 @@ export default function CollaboratePage() {
                     )} */}
 
                     {/* University Partnerships */}
-                    {partnerships.length > 0 && (
+                    {otherPartnerships.length > 0 && (
                         <section className="mb-20">
                             <h2 className="font-serif text-3xl mb-12 text-center">
                                 Our University Partners
                             </h2>
 
                             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-8">
-                                {partnerships.map((partner) => (
+                                {otherPartnerships.map((partner) => (
                                     <FadeIn key={partner.id}>
                                         <div className="
                                             group

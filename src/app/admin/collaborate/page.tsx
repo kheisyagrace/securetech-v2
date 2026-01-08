@@ -185,11 +185,11 @@ export default function AdminCollaboratePage() {
             formData.append('file', logoFile);
             formData.append('type', 'partnerships');
 
-            const uploadResult = await api.post<{ url: string }>('/admin/upload', formData);
+            const uploadResult = await api.postForm<{ url: string }>('/admin/upload', formData);
             if (uploadResult.success && uploadResult.data) {
                 logoUrl = uploadResult.data.url;
             } else {
-                toast.error("Failed to upload logo");
+                toast.error(uploadResult.error || "Failed to upload logo");
                 return;
             }
         }
