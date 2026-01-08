@@ -223,12 +223,12 @@ a:hover {
 /* Selection */
 ::selection {
   background: var(--accent);
-  color: var(--surface);
+  color: var(--text-primary) !important;
 }
 
 ::-moz-selection {
   background: var(--accent);
-  color: var(--surface);
+  color: var(--text-primary) !important;
 }
 
 .dark {
