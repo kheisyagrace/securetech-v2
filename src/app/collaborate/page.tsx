@@ -162,8 +162,19 @@ export default function CollaboratePage() {
                                             className="bg-white rounded-xl shadow-lg p-8 hover:shadow-2xl hover:scale-105 transition-all duration-300 border border-gray-100"
                                         >
                                             <div className="flex items-center gap-4 mb-4">
-                                                <div className="w-16 h-16 bg-linear-to-br from-accent/20 to-accent/10 rounded-full flex items-center justify-center">
-                                                    <Building2 className="w-8 h-8" />
+                                                <div className="relative w-16 h-16 bg-gradient-to-br from-accent/20 to-accent/10 rounded-full flex items-center justify-center overflow-hidden">
+                                                    {partner.logo_url ? (
+                                                        <Image
+                                                            src={partner.logo_url.startsWith('/uploads/')
+                                                                ? `/api${partner.logo_url}`
+                                                                : partner.logo_url}
+                                                            alt={partner.university_name}
+                                                            fill
+                                                            className="object-contain p-2"
+                                                        />
+                                                    ) : (
+                                                        <Building2 className="w-8 h-8" />
+                                                    )}
                                                 </div>
                                                 <div>
                                                     <h3 className="font-semibold text-lg">{partner.university_name}</h3>
