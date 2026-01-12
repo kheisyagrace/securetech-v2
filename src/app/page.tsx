@@ -96,7 +96,7 @@ export default function Home() {
         <FadeIn>
           <div className="max-w-6xl mx-auto text-center">
             <h1 className="max-w-4xl mx-auto font-serif text-5xl md:text-6xl lg:text-7xl mb-6 leading-tight tracking-tight">
-              Advancing Knowledge Through Innovative Research
+              SGU Cybersecurity Research Center of Excellence
             </h1>
 
             {/* News Banner */}
