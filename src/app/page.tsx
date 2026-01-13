@@ -95,6 +95,17 @@ export default function Home() {
       <section className="py-8 px-6">
         <FadeIn>
           <div className="max-w-6xl mx-auto text-center">
+            {/* Main Logo */}
+            <div className="mb-8 flex justify-center">
+              <Image
+                src="/securetech_logo.webp"
+                alt="SecureTech Logo"
+                width={120}
+                height={120}
+                className="object-contain"
+              />
+            </div>
+
             <h1 className="max-w-4xl mx-auto font-serif text-5xl md:text-6xl lg:text-7xl mb-6 leading-tight tracking-tight">
               SGU Cybersecurity Research <br />
               Center of Excellence
