@@ -128,7 +128,7 @@ export default function AdminUsersPage() {
 
             {openModal && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm">
-                    <div className="bg-white p-8 rounded-lg shadow-xl w-full max-w-md mx-4">
+                    <div className="bg-white p-8 rounded-lg shadow-xl w-full mx-4">
                         <h2 className="text-xl font-serif mb-6">{editingItem ? "Edit User" : "New User"}</h2>
                         <form onSubmit={handleSubmit} className="space-y-4">
                             <div>
