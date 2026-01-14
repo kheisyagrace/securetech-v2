@@ -1,4 +1,6 @@
 import { NextRequest } from "next/server";
+import { cookies } from "next/headers";
+
 import { query } from "@/lib/db";
 import { verifyPassword, generateAccessToken, generateRefreshToken } from "@/lib/auth";
 import { successResponse, errorResponse, serverErrorResponse } from "@/lib/api-response";
@@ -36,6 +38,16 @@ export async function POST(request: NextRequest) {
         const payload = { userId: user.id, email: user.email, role: user.role };
         const accessToken = generateAccessToken(payload);
         const refreshToken = generateRefreshToken(payload);
+
+        // Set access_token cookie
+        const cookieStore = await cookies();
+        cookieStore.set("access_token", accessToken, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "strict",
+            path: "/",
+            maxAge: 60 * 60 * 24, // 24 hours
+        });
 
         return successResponse({
             access_token: accessToken,

@@ -71,12 +71,10 @@ export default function AdminUsersPage() {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        // For creating new users, use registration endpoint
-        // For editing, we'd need an admin update user endpoint
-        if (!editingItem) {
-            try {
+        try {
+            if (!editingItem) {
+                // Create user
                 const result = await api.post('/auth/register', formData);
-
                 if (result.success) {
                     setOpenModal(false);
                     toast.success("User created successfully");
@@ -84,12 +82,26 @@ export default function AdminUsersPage() {
                 } else {
                     toast.error(result.error || "Failed to create user");
                 }
-            } catch (error: any) {
-                toast.error(error.message || "Failed to create user");
+            } else {
+                // Update user
+                // Only send password if it's set
+                const updateData = { ...formData };
+                if (!updateData.password) {
+                    delete (updateData as any).password;
+                }
+
+                const result = await api.put(`/users/${editingItem.id}`, updateData);
+
+                if (result.success) {
+                    setOpenModal(false);
+                    toast.success("User updated successfully");
+                    fetchData();
+                } else {
+                    toast.error(result.error || "Failed to update user");
+                }
             }
-        } else {
-            // Edit existing user - would need admin endpoint
-            toast.info("User editing requires admin API endpoint");
+        } catch (error: any) {
+            toast.error(error.message || "Operation failed");
         }
     };
 
@@ -150,19 +162,19 @@ export default function AdminUsersPage() {
                                     required
                                 />
                             </div>
-                            {!editingItem && (
-                                <div>
-                                    <label className="block text-sm font-medium mb-1">Password</label>
-                                    <input
-                                        type="password"
-                                        value={formData.password}
-                                        onChange={e => setFormData({ ...formData, password: e.target.value })}
-                                        className="w-full border p-2 rounded"
-                                        required={!editingItem}
-                                        minLength={6}
-                                    />
-                                </div>
-                            )}
+                            <div>
+                                <label className="block text-sm font-medium mb-1">
+                                    Password {editingItem && <span className="text-gray-500 font-normal">(Leave blank to keep current)</span>}
+                                </label>
+                                <input
+                                    type="password"
+                                    value={formData.password}
+                                    onChange={e => setFormData({ ...formData, password: e.target.value })}
+                                    className="w-full border p-2 rounded"
+                                    required={!editingItem}
+                                    minLength={6}
+                                />
+                            </div>
                             <div>
                                 <label className="block text-sm font-medium mb-1">Role</label>
                                 <select
