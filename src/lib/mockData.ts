@@ -421,7 +421,7 @@ export const researchAreas: ResearchArea[] = [
             },
             {
                 type: "image",
-                src: "/images/honeypot.png",
+                src: "/images/honeypot4.png",
                 alt: "Honeypot Architecture",
                 caption: "Honeypot architecture for threat intelligence collection"
             },
@@ -1142,80 +1142,80 @@ export const researchAreas: ResearchArea[] = [
 
         // Main Content (Development-Focused)
         content: [
-            {
-                type: "heading",
-                level: 2,
-                content: "IPv6 Development Overview"
-            },
-            {
-                type: "paragraph",
-                content: "IPv6 development focuses on building scalable, future-proof internet infrastructure capable of supporting rapid growth in connected devices, cloud services, and digital platforms."
-            },
-            {
-                type: "heading",
-                level: 2,
-                content: "Development Domains"
-            },
-            {
-                type: "list",
-                ordered: false,
-                items: [
-                    "IPv6 addressing design and allocation strategies",
-                    "Dual-stack network implementation",
-                    "Routing optimization for IPv6 traffic",
-                    "Performance comparison between IPv4 and IPv6",
-                    "Support for IoT, cloud, and edge computing"
-                ]
-            },
-            {
-                type: "heading",
-                level: 2,
-                content: "IPv6 Network Evaluation"
-            },
-            {
-                type: "table",
-                headers: ["Aspect", "Focus Area", "Status"],
-                rows: [
-                    ["Addressing Scheme", "Scalability & efficiency", "Implemented"],
-                    ["Routing Performance", "Latency & throughput", "Ongoing evaluation"],
-                    ["Dual Stack Operation", "Compatibility testing", "Stable"],
-                    ["Traffic Growth", "Usage analysis", "Under observation"]
-                ]
-            },
-            {
-                type: "heading",
-                level: 2,
-                content: "IPv6 Address Analysis Tool"
-            },
-            {
-                type: "code",
-                language: "python",
-                content: `import ipaddress
+            //             {
+            //                 type: "heading",
+            //                 level: 2,
+            //                 content: "IPv6 Development Overview"
+            //             },
+            //             {
+            //                 type: "paragraph",
+            //                 content: "IPv6 development focuses on building scalable, future-proof internet infrastructure capable of supporting rapid growth in connected devices, cloud services, and digital platforms."
+            //             },
+            //             {
+            //                 type: "heading",
+            //                 level: 2,
+            //                 content: "Development Domains"
+            //             },
+            //             {
+            //                 type: "list",
+            //                 ordered: false,
+            //                 items: [
+            //                     "IPv6 addressing design and allocation strategies",
+            //                     "Dual-stack network implementation",
+            //                     "Routing optimization for IPv6 traffic",
+            //                     "Performance comparison between IPv4 and IPv6",
+            //                     "Support for IoT, cloud, and edge computing"
+            //                 ]
+            //             },
+            //             {
+            //                 type: "heading",
+            //                 level: 2,
+            //                 content: "IPv6 Network Evaluation"
+            //             },
+            //             {
+            //                 type: "table",
+            //                 headers: ["Aspect", "Focus Area", "Status"],
+            //                 rows: [
+            //                     ["Addressing Scheme", "Scalability & efficiency", "Implemented"],
+            //                     ["Routing Performance", "Latency & throughput", "Ongoing evaluation"],
+            //                     ["Dual Stack Operation", "Compatibility testing", "Stable"],
+            //                     ["Traffic Growth", "Usage analysis", "Under observation"]
+            //                 ]
+            //             },
+            //             {
+            //                 type: "heading",
+            //                 level: 2,
+            //                 content: "IPv6 Address Analysis Tool"
+            //             },
+            //             {
+            //                 type: "code",
+            //                 language: "python",
+            //                 content: `import ipaddress
 
-def analyze_ipv6_address(addr):
-    """Analyze IPv6 address characteristics"""
-    ip = ipaddress.IPv6Address(addr)
+            // def analyze_ipv6_address(addr):
+            //     """Analyze IPv6 address characteristics"""
+            //     ip = ipaddress.IPv6Address(addr)
 
-    return {
-        "is_global": ip.is_global,
-        "is_private": ip.is_private,
-        "is_link_local": ip.is_link_local,
-        "is_multicast": ip.is_multicast
-    }
+            //     return {
+            //         "is_global": ip.is_global,
+            //         "is_private": ip.is_private,
+            //         "is_link_local": ip.is_link_local,
+            //         "is_multicast": ip.is_multicast
+            //     }
 
-# Example usage
-addr = "2001:db8::1"
-print(analyze_ipv6_address(addr))`
-            },
-            {
-                type: "heading",
-                level: 2,
-                content: "Future Development Directions"
-            },
-            {
-                type: "paragraph",
-                content: "Future work focuses on full IPv6 adoption, integration with Smart City platforms, advanced traffic analytics, and optimization of local internet exchange performance."
-            }
+            // # Example usage
+            // addr = "2001:db8::1"
+            // print(analyze_ipv6_address(addr))`
+            //             },
+            //             {
+            //                 type: "heading",
+            //                 level: 2,
+            //                 content: "Future Development Directions"
+            //             },
+            //             {
+            //                 type: "paragraph",
+            //                 content: "Future work focuses on full IPv6 adoption, integration with Smart City platforms, advanced traffic analytics, and optimization of local internet exchange performance."
+            //             }
         ],
 
         relatedAreas: ["network-engineering", "smart-city", "cloud-infrastructure"]
