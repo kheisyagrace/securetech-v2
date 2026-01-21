@@ -631,7 +631,7 @@ export const researchAreas: ResearchArea[] = [
         icon: "monitorSmartphone",
         shortDescription: "Transforming the Security Operations Center into a measurable, governable, and resilient cyber-defense system with national and sectoral impact.",
         overview: "The Security Operations Center (SOC) Research Center of Excellence focuses on advancing rigorous, ethical, and operationally validated SOC research. Our work aims to transform SOCs from reactive alert-handling units into resilient, intelligence-driven, and governable cyber-defense systems that influence industry practice, standards, and policy.",
-        image: "/images/soc3.png",
+        image: "/images/soc3.jpg",
         content: [
             {
                 type: "heading",
@@ -688,7 +688,7 @@ export const researchAreas: ResearchArea[] = [
 
             {
                 type: "image",
-                src: "/images/soc-pillars2.png",
+                src: "/images/soc-pillars2.jpg",
                 alt: "SOC Research Pillars",
                 caption: "Comprehensive research pillars defining the scope of the Security Operations Center Center of Excellence"
             },
