@@ -408,7 +408,7 @@ export const researchAreas: ResearchArea[] = [
         icon: "bug",
         shortDescription: "Advancing cyber deception through innovative honeypot research to detect and analyze evolving cyber threats.",
         overview: "Cyber Deception (Honeypot) research in Indonesia has evolved progressively through collaboration among academia, government, communities, and industry. This initiative focuses on the systematic collection, analysis, and sharing of cyberattack data to strengthen national and regional cybersecurity resilience.",
-        image: "/images/honeypot.png",
+        image: "/images/honeypot3.png",
         content: [
             {
                 type: "heading",
