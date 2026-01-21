@@ -673,7 +673,7 @@ export const researchAreas: ResearchArea[] = [
             },
             {
                 type: "list",
-                ordered: true,
+                ordered: false,
                 items: [
                     "SOC Foundations: Next-Generation SOC (NG-SOC) reference architectures, socio-technical aspects, and SOC Resilience System",
                     "Detection Engineering: Detection lifecycle models, behavior-based and intent-based detection, feature engineering, false-positive reduction, alert quality metrics, and MITRE ATT&CK–aligned detection coverage analysis",
