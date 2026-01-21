@@ -34,12 +34,14 @@ export default function RichContent({ sections }: RichContentProps) {
 
                     {section.type === "image" && section.src && (
                         <figure className="my-8">
-                            <div className="relative w-full h-96 rounded-xl overflow-hidden border border-gray-200 shadow-sm">
+                            <div className="w-full rounded-xl overflow-hidden border border-gray-200 shadow-sm">
                                 <Image
                                     src={section.src}
                                     alt={section.alt || ""}
-                                    fill
-                                    className="object-contain"
+                                    width={0}
+                                    height={0}
+                                    sizes="100vw"
+                                    className="w-full h-auto"
                                 />
                             </div>
                             {section.caption && (

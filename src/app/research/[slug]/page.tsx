@@ -122,13 +122,15 @@ export default async function ResearchAreaPage({ params }: ResearchPageProps) {
             {/* Hero Image */}
             <section className="px-6 py-12 bg-[#eaf2f8]">
                 <div className="max-w-5xl mx-auto">
-                    <div className="relative w-full h-96 rounded-2xl overflow-hidden shadow-xl border border-black/5 bg-[#6e9bc5] p-8">
-                        <div className="relative w-full h-full rounded-xl overflow-hidden">
+                    <div className="w-full rounded-2xl overflow-hidden shadow-xl border border-black/5 bg-[#6e9bc5] p-8">
+                        <div className="w-full rounded-xl overflow-hidden">
                             <Image
                                 src={area.image}
                                 alt={area.title}
-                                fill
-                                className="object-contain"
+                                width={0}
+                                height={0}
+                                sizes="100vw"
+                                className="w-full h-auto"
                                 priority
                             />
                         </div>
@@ -370,12 +372,14 @@ export default async function ResearchAreaPage({ params }: ResearchPageProps) {
                                 {/* Screenshot Preview */}
                                 {area.previewCard.screenshot && (
                                     <div className="relative bg-slate-900 overflow-hidden">
-                                        <div className="relative w-full aspect-[16/10]">
+                                        <div className="w-full">
                                             <Image
                                                 src={area.previewCard.screenshot}
                                                 alt={area.previewCard.title}
-                                                fill
-                                                className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                                                width={0}
+                                                height={0}
+                                                sizes="100vw"
+                                                className="w-full h-auto object-top transition-transform duration-700 group-hover:scale-105"
                                             />
                                         </div>
                                         {/* Overlay on hover */}
