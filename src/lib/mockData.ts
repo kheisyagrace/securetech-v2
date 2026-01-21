@@ -514,113 +514,311 @@ export const researchAreas: ResearchArea[] = [
         ],
         relatedAreas: ["soc", "threat-intelligence"]
     },
+    //     {
+    //         id: "soc",
+    //         slug: "soc",
+    //         title: "Security Operations Center",
+    //         icon: "monitorSmartphone",
+    //         shortDescription: "Pioneering SOC research in advanced threat detection, incident response, and proactive security operations.",
+    //         overview: "Our SOC research program develops cutting-edge methodologies and tools for modern security operations, focusing on automation, threat hunting, and incident response optimization.",
+    //         image: "/images/soc.png",
+    //         content: [
+    //             {
+    //                 type: 'heading',
+    //                 level: 2,
+    //                 content: 'SOC Evolution'
+    //             },
+    //             {
+    //                 type: 'paragraph',
+    //                 content: 'Modern Security Operations Centers face unprecedented challenges with the volume and sophistication of cyber threats. Our research aims to transform traditional reactive SOCs into proactive, intelligence-driven security hubs.'
+    //             },
+    //             {
+    //                 type: 'heading',
+    //                 level: 2,
+    //                 content: 'Research Pillars'
+    //             },
+    //             {
+    //                 type: 'list',
+    //                 ordered: true,
+    //                 items: [
+    //                     'Automated threat detection and correlation',
+    //                     'AI-powered incident triage and prioritization',
+    //                     'Security orchestration and automated response (SOAR)',
+    //                     'Threat hunting methodologies and frameworks',
+    //                     'SOC analyst training and skill development'
+    //                 ]
+    //             },
+    //             {
+    //                 type: 'image',
+    //                 src: '/images/soc-activity1.jpeg',
+    //                 alt: 'SOC Research Activity',
+    //                 caption: 'Security Operations Center research and training activities'
+    //             },
+    //             {
+    //                 type: 'heading',
+    //                 level: 2,
+    //                 content: 'Technology Stack'
+    //             },
+    //             {
+    //                 type: 'paragraph',
+    //                 content: 'Our SOC research leverages state-of-the-art technologies to build next-generation security operations capabilities:'
+    //             },
+    //             {
+    //                 type: 'table',
+    //                 headers: ['Technology', 'Purpose', 'Status'],
+    //                 rows: [
+    //                     ['SIEM Integration', 'Log aggregation &amp; analysis', 'Production'],
+    //                     ['ML-based Anomaly Detection', 'Behavioral analytics', 'Active Research'],
+    //                     ['Automated Playbooks', 'Incident response automation', 'Production'],
+    //                     ['Threat Intelligence Platform', 'IOC management', 'Production'],
+    //                     ['Security Data Lake', 'Long-term forensics', 'Development']
+    //                 ]
+    //             },
+    //             {
+    //                 type: 'image',
+    //                 src: '/images/soc-pillars.png',
+    //                 alt: 'SOC Research Pillars',
+    //                 caption: 'Core pillars of our Security Operations Center research program'
+    //             },
+    //             {
+    //                 type: 'heading',
+    //                 level: 2,
+    //                 content: 'Sample Detection Rule'
+    //             },
+    //             {
+    //                 type: 'code',
+    //                 language: 'yaml',
+    //                 content: `title: Suspicious PowerShell Execution
+    // description: Detects encoded PowerShell commands
+    // status: experimental
+    // logsource:
+    //   category: process_creation
+    //   product: windows
+    // detection:
+    //   selection:
+    //     CommandLine|contains:
+    //       - '-enc'
+    //       - '-encodedcommand'
+    //       - 'FromBase64String'
+    //   condition: selection
+    // falsepositives:
+    //   - Legitimate admin scripts
+    // level: high`
+    //             },
+    //             {
+    //                 type: 'heading',
+    //                 level: 2,
+    //                 content: 'Operational Excellence'
+    //             },
+    //             {
+    //                 type: 'paragraph',
+    //                 content: 'Through our research, we have reduced mean time to detect (MTTD) by 65% and mean time to respond (MTTR) by 80% through intelligent automation and analyst augmentation.'
+    //             }
+    //         ],
+    //         relatedAreas: ['cyber-deception', 'threat-intelligence'],
+    //         previewCard: {
+    //             title: "TGuard - Threat Intelligence Platform",
+    //             description: "Explore our comprehensive threat intelligence platform that provides real-time insights into cyber threats, attack patterns, and security vulnerabilities.",
+    //             url: "https://tguard.org/",
+    //             buttonText: "Visit TGuard Platform",
+    //             screenshot: "/images/tguard.png"
+    //         }
+    //     },
     {
         id: "soc",
         slug: "soc",
         title: "Security Operations Center",
         icon: "monitorSmartphone",
-        shortDescription: "Pioneering SOC research in advanced threat detection, incident response, and proactive security operations.",
-        overview: "Our SOC research program develops cutting-edge methodologies and tools for modern security operations, focusing on automation, threat hunting, and incident response optimization.",
+        shortDescription: "Transforming the Security Operations Center into a measurable, governable, and resilient cyber-defense system with national and sectoral impact.",
+        overview: "The Security Operations Center (SOC) Research Center of Excellence focuses on advancing rigorous, ethical, and operationally validated SOC research. Our work aims to transform SOCs from reactive alert-handling units into resilient, intelligence-driven, and governable cyber-defense systems that influence industry practice, standards, and policy.",
         image: "/images/soc.png",
         content: [
             {
-                type: 'heading',
+                type: "heading",
                 level: 2,
-                content: 'SOC Evolution'
+                content: "Mission"
             },
             {
-                type: 'paragraph',
-                content: 'Modern Security Operations Centers face unprecedented challenges with the volume and sophistication of cyber threats. Our research aims to transform traditional reactive SOCs into proactive, intelligence-driven security hubs.'
+                type: "paragraph",
+                content: "Our mission is to transform the Security Operations Center from a reactive alert-handling function into a measurable, governable, and resilient cyber-defense system with national and sectoral impact."
             },
+
             {
-                type: 'heading',
+                type: "heading",
                 level: 2,
-                content: 'Research Pillars'
+                content: "Research Objectives"
             },
             {
-                type: 'list',
+                type: "list",
+                ordered: false,
+                items: [
+                    "Establish authoritative SOC reference models and metrics",
+                    "Produce peer-reviewed and reproducible research",
+                    "Influence industry practice, standards, and policy",
+                    "Transition selected research outputs into operational deployments"
+                ]
+            },
+
+            {
+                type: "image",
+                src: "/images/soc-activity1.jpeg",
+                alt: "SOC Research Activity",
+                caption: "Security Operations Center research, experimentation, and analyst capability development activities"
+            },
+
+            {
+                type: "heading",
+                level: 2,
+                content: "Research Pillars"
+            },
+            {
+                type: "list",
                 ordered: true,
                 items: [
-                    'Automated threat detection and correlation',
-                    'AI-powered incident triage and prioritization',
-                    'Security orchestration and automated response (SOAR)',
-                    'Threat hunting methodologies and frameworks',
-                    'SOC analyst training and skill development'
+                    "SOC Foundations: Next-Generation SOC (NG-SOC) reference architectures, socio-technical aspects, and SOC Resilience System",
+                    "Detection Engineering: Detection lifecycle models, behavior-based and intent-based detection, feature engineering, false-positive reduction, alert quality metrics, and MITRE ATT&CK–aligned detection coverage analysis",
+                    "AI-Augmented SOC Operations: Explainable AI (XAI) for SOC decision-making, trust calibration between analysts and AI systems, drift, bias, and adversarial machine learning in security analytics, LLM-assisted triage, investigation, and reporting, and safety and governance of autonomous SOC functions",
+                    "SOC Automation and Orchestration: SOAR design patterns and anti-patterns, human-in-the-loop versus human-on-the-loop operational models, playbook correctness, verification, and rollback, automation risk modeling and blast-radius analysis, and measurement of automation ROI and operational risk",
+                    "Incident Response–Related Research: SOC–IR convergence models, memory, fileless, and living-off-the-land forensics, cloud, container, and SaaS incident response, cross-domain evidence correlation, and post-incident learning and institutional memory",
+                    "Threat Intelligence: Cyber Threat Intelligence (CTI) metrics, intelligence-to-detection pipelines, sectoral threat modelling, intelligence fusion across open, commercial, and classified-safe sources, and collaborative and federated SOC intelligence sharing",
+                    "SOC Maturity Models: SOC performance metrics, detection models, SOC maturity and capability assessment frameworks, cross-sector and cross-national benchmarking, and continuous improvement and learning loops",
+                    "Governance: Privacy-preserving security monitoring, cross-border data sharing and data sovereignty constraints, SOC auditability and transparency, responsible vulnerability and incident disclosure, and national and regional SOC governance models"
+                ]
+            },
+
+            {
+                type: "image",
+                src: "/images/soc-pillars.png",
+                alt: "SOC Research Pillars",
+                caption: "Comprehensive research pillars defining the scope of the Security Operations Center Center of Excellence"
+            },
+
+            {
+                type: "heading",
+                level: 2,
+                content: "Research Team"
+            },
+            {
+                type: "paragraph",
+                content: "The SOC Research Center of Excellence is supported by dedicated research leaders and team members with expertise spanning detection engineering, incident response, threat intelligence, automation, governance, and applied cybersecurity research."
+            },
+
+            {
+                type: "heading",
+                level: 2,
+                content: "Strategic Partners"
+            },
+            {
+                type: "list",
+                ordered: false,
+                items: [
+                    "Arctic Security",
+                    "Stellar Cyber",
+                    "Positive Technologies"
+                ]
+            },
+
+            {
+                type: "heading",
+                level: 2,
+                content: "Ethics, Responsible Disclosure, and Research Integrity"
+            },
+            {
+                type: "paragraph",
+                content: "The Research Center of Excellence is committed to conducting cybersecurity and Security Operations Center research in a manner that upholds the highest standards of ethical conduct, responsible disclosure, and scientific integrity. Advancing cyber defense capabilities must not compromise individual rights, organizational trust, or societal well-being."
+            },
+
+            {
+                type: "heading",
+                level: 2,
+                content: "Ethical Research Conduct"
+            },
+            {
+                type: "list",
+                ordered: false,
+                items: [
+                    "Respect for privacy, confidentiality, and data protection",
+                    "Proportionality in security monitoring and experimentation",
+                    "Minimization of potential harm to systems, organizations, and users",
+                    "Transparency in research objectives, methods, and limitations"
                 ]
             },
             {
-                type: 'image',
-                src: '/images/soc-activity1.jpeg',
-                alt: 'SOC Research Activity',
-                caption: 'Security Operations Center research and training activities'
+                type: "paragraph",
+                content: "Research involving sensitive data, live systems, or human participants is subject to appropriate ethical review and risk assessment prior to execution, in accordance with applicable laws, regulations, and recognized ethical frameworks."
             },
+
             {
-                type: 'heading',
+                type: "heading",
                 level: 2,
-                content: 'Technology Stack'
+                content: "Responsible Vulnerability and Incident Disclosure"
             },
             {
-                type: 'paragraph',
-                content: 'Our SOC research leverages state-of-the-art technologies to build next-generation security operations capabilities:'
-            },
-            {
-                type: 'table',
-                headers: ['Technology', 'Purpose', 'Status'],
-                rows: [
-                    ['SIEM Integration', 'Log aggregation &amp; analysis', 'Production'],
-                    ['ML-based Anomaly Detection', 'Behavioral analytics', 'Active Research'],
-                    ['Automated Playbooks', 'Incident response automation', 'Production'],
-                    ['Threat Intelligence Platform', 'IOC management', 'Production'],
-                    ['Security Data Lake', 'Long-term forensics', 'Development']
+                type: "list",
+                ordered: false,
+                items: [
+                    "Coordinated disclosure with affected stakeholders",
+                    "Timely notification balanced against the need to prevent exploitation",
+                    "Avoidance of public disclosure that could enable harm before mitigation",
+                    "Collaboration with vendors, operators, and authorities where appropriate"
                 ]
             },
             {
-                type: 'image',
-                src: '/images/soc-pillars.png',
-                alt: 'SOC Research Pillars',
-                caption: 'Core pillars of our Security Operations Center research program'
+                type: "paragraph",
+                content: "The Center’s goal is to strengthen security ecosystems through constructive engagement rather than adversarial exposure."
             },
+
             {
-                type: 'heading',
+                type: "heading",
                 level: 2,
-                content: 'Sample Detection Rule'
+                content: "Research Integrity and Scientific Rigor"
             },
             {
-                type: 'code',
-                language: 'yaml',
-                content: `title: Suspicious PowerShell Execution
-description: Detects encoded PowerShell commands
-status: experimental
-logsource:
-  category: process_creation
-  product: windows
-detection:
-  selection:
-    CommandLine|contains:
-      - '-enc'
-      - '-encodedcommand'
-      - 'FromBase64String'
-  condition: selection
-falsepositives:
-  - Legitimate admin scripts
-level: high`
+                type: "list",
+                ordered: false,
+                items: [
+                    "Accurate representation of methods, data, and results",
+                    "Clear disclosure of assumptions, limitations, and uncertainties",
+                    "Avoidance of conflicts of interest and undue external influence",
+                    "Proper attribution of intellectual contributions and sources"
+                ]
             },
             {
-                type: 'heading',
+                type: "paragraph",
+                content: "Where feasible, the Center supports reproducible research practices, including the publication of datasets, methodologies, and evaluation frameworks, while respecting legal, ethical, and security constraints."
+            },
+
+            {
+                type: "heading",
                 level: 2,
-                content: 'Operational Excellence'
+                content: "Dual-Use Awareness"
             },
             {
-                type: 'paragraph',
-                content: 'Through our research, we have reduced mean time to detect (MTTD) by 65% and mean time to respond (MTTR) by 80% through intelligent automation and analyst augmentation.'
+                type: "paragraph",
+                content: "Given the dual-use nature of cybersecurity research, the Center exercises heightened caution in the dissemination of techniques, tools, and findings that could be misused. Publication and release decisions are informed by structured risk assessments balancing scientific value against potential misuse."
+            },
+
+            {
+                type: "heading",
+                level: 2,
+                content: "Accountability and Continuous Improvement"
+            },
+            {
+                type: "paragraph",
+                content: "Ethical responsibility is treated as an ongoing obligation. The Center regularly reviews its policies and practices to adapt to evolving legal, technological, and societal expectations, and remains accountable to its partners, funders, and the broader community."
             }
         ],
-        relatedAreas: ['cyber-deception', 'threat-intelligence'],
+        relatedAreas: [
+            "threat-intelligence",
+            "incident-response",
+            "security-governance",
+            "ai-security"
+        ],
         previewCard: {
-            title: "TGuard - Threat Intelligence Platform",
-            description: "Explore our comprehensive threat intelligence platform that provides real-time insights into cyber threats, attack patterns, and security vulnerabilities.",
+            title: "TGuard – Threat Intelligence Platform",
+            description: "A threat intelligence platform supporting intelligence-to-detection pipelines, CTI metrics, collaborative analysis, and operational SOC intelligence sharing.",
             url: "https://tguard.org/",
-            buttonText: "Visit TGuard Platform",
+            buttonText: "Explore TGuard Platform",
             screenshot: "/images/tguard.png"
         }
     },
