@@ -421,7 +421,7 @@ export const researchAreas: ResearchArea[] = [
             },
             {
                 type: "image",
-                src: "/images/honeypot4.png",
+                src: "/images/honeypot4.webp",
                 alt: "Honeypot Architecture",
                 caption: "Honeypot architecture for threat intelligence collection"
             },
