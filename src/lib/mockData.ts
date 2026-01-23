@@ -1496,27 +1496,33 @@ export const researchAreas: ResearchArea[] = [
                 type: 'paragraph',
                 content: 'We have developed an open-source threat intelligence platform that aggregates data from multiple sources, performs automated enrichment, and provides APIs for integration with security tools.'
             },
+            //             {
+            //                 type: 'code',
+            //                 language: 'python',
+            //                 content: `from threat_intel import ThreatIntelligence
+
+            // # Initialize threat intelligence client
+            // ti = ThreatIntelligence(api_key="your_key")
+
+            // # Enrich an indicator
+            // ioc = "192.0.2.1"
+            // enriched = ti.enrich_ip(ioc)
+
+            // print(f"Reputation: {enriched.reputation}")
+            // print(f"Associated Malware: {enriched.malware_families}")
+            // print(f"First Seen: {enriched.first_seen}")
+            // print(f"Threat Actors: {enriched.threat_actors}")
+
+            // # Check if IOC is in active campaigns
+            // if enriched.in_active_campaign:
+            //     print(f"⚠️ Active in: {enriched.campaign_name}")
+            //     ti.create_alert(ioc, priority="high")`
+            //             },
             {
-                type: 'code',
-                language: 'python',
-                content: `from threat_intel import ThreatIntelligence
-
-# Initialize threat intelligence client
-ti = ThreatIntelligence(api_key="your_key")
-
-# Enrich an indicator
-ioc = "192.0.2.1"
-enriched = ti.enrich_ip(ioc)
-
-print(f"Reputation: {enriched.reputation}")
-print(f"Associated Malware: {enriched.malware_families}")
-print(f"First Seen: {enriched.first_seen}")
-print(f"Threat Actors: {enriched.threat_actors}")
-
-# Check if IOC is in active campaigns
-if enriched.in_active_campaign:
-    print(f"⚠️ Active in: {enriched.campaign_name}")
-    ti.create_alert(ioc, priority="high")`
+                type: "image",
+                src: "/images/cti-pillars.webp",
+                alt: "Threat Intelligence Research Pillars",
+                caption: "Comprehensive research pillars defining the scope of the Threat Intelligence"
             },
             {
                 type: 'heading',
