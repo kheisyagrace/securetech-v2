@@ -1443,7 +1443,7 @@ export const researchAreas: ResearchArea[] = [
         icon: "dna",
         shortDescription: "Advanced threat intelligence gathering, analysis, and dissemination for proactive cyber defense.",
         overview: "Our threat intelligence research develops methodologies and tools for collecting, analyzing, and operationalizing threat data to enable proactive defense and informed security decision-making.",
-        image: "/images/threat-intelligence.png",
+        image: "/images/cti.webp",
         content: [
             {
                 type: 'heading',
