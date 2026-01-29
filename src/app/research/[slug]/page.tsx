@@ -454,7 +454,7 @@ export default async function ResearchAreaPage({ params }: ResearchPageProps) {
                                 <ArrowRight className="ml-2 w-4 h-4" />
                             </Button>
                         </Link>
-                        <Link href="/people">
+                        <Link href="/about">
                             <Button variant="outline">Meet Our Team</Button>
                         </Link>
                     </div>

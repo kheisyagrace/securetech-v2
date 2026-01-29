@@ -339,7 +339,7 @@ export default function Home() {
             collaborators who share our passion for advancing knowledge.
           </p>
           <div className="flex items-center justify-center gap-4">
-            <Link href="/people">
+            <Link href="/about">
               <Button variant="outline">Meet Our Team</Button>
             </Link>
             <Link href="/collaborate">
