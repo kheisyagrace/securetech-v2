@@ -53,17 +53,28 @@ const benefits = [
 ];
 
 const requirements = [
-    "Mahasiswa aktif S1/S2 jurusan Teknik Informatika, Sistem Informasi, atau bidang terkait",
-    "Memiliki ketertarikan di bidang cybersecurity, network security, atau digital forensics",
-    "Mampu bekerja dalam tim dan memiliki kemampuan komunikasi yang baik",
-    "Bersedia menjalankan program magang secara penuh sesuai durasi yang ditentukan",
-    "Memiliki dasar pemrograman dan pemahaman tentang jaringan komputer",
+    "Mahasiswa aktif Program Studi Teknik Komputer atau Teknik Informatika",
+    "Minimal Semester 3 dan maksimal Semester 7",
+    "IPK minimal 3.0",
+    "Telah mengambil mata kuliah Jaringan Komputer",
+    "Memperoleh rekomendasi dari dosen pembimbing akademik / dosen kampus",
+];
+
+const bonusCriteria = [
+    "Aktif atau pernah terlibat dalam komunitas, kegiatan, atau pelatihan keamanan siber",
+    "Memiliki ketertarikan pada bidang SOC, network security, monitoring, atau incident response",
+];
+
+const fasilitas = [
+    "Peserta magang akan memperoleh uang saku selama periode magang",
+    "Pengalaman kerja langsung di lingkungan Security Operations Center SGU",
+    "Kesempatan memperkuat kompetensi teknis dan portofolio profesional di bidang keamanan siber",
 ];
 
 const programDetails = [
     { icon: Calendar, label: "Durasi", value: "3 - 6 Bulan" },
-    { icon: MapPin, label: "Lokasi", value: "SGU Campus, BSD City, Tangerang" },
-    { icon: Users, label: "Kuota", value: "5 - 10 Peserta per Batch" },
+    { icon: MapPin, label: "Lokasi", value: "SGU Campus dan Lab Cyber Security, Tangerang" },
+    { icon: Users, label: "Kuota", value: "1-3 Peserta per Batch" },
     { icon: BookOpen, label: "Bidang", value: "Cybersecurity Research & SOC Operations" },
 ];
 
@@ -87,21 +98,25 @@ export default function MagangPage() {
                     <h1 className="font-serif text-4xl md:text-6xl text-white! leading-tight mb-4">
                         Program Magang<br />Cybersecurity
                     </h1>
-                    <p className="text-lg md:text-xl text-white/80">
+                    <p className="text-lg md:text-xl text-white/80! bg-[#061826]/40 p-4 rounded-xl">
                         Bangun karier di dunia keamanan siber bersama SecureTech Research Center.
                         Dapatkan pengalaman riset nyata dan bimbingan dari para ahli.
                     </p>
-                    <div className="mt-8 w-full max-w-3xl mx-auto">
-                        <Image
-                            src="/images/ipv6.png"
-                            alt="Program Magang"
-                            width={900}
-                            height={500}
-                            className="rounded-xl shadow-lg w-full h-auto"
-                        />
-                    </div>
                 </div>
             </section>
+
+            {/* Image below hero */}
+            <div className="flex justify-center px-6 -mt-8 relative z-10">
+                <div className="w-1/4">
+                    <Image
+                        src="/images/ipv6.png"
+                        alt="Program Magang"
+                        width={900}
+                        height={500}
+                        className="rounded-xl shadow-lg w-full h-auto"
+                    />
+                </div>
+            </div>
 
             {/* Program Overview */}
             <section className="py-16 px-6">
@@ -166,13 +181,14 @@ export default function MagangPage() {
             {/* Requirements */}
             <section className="py-16 px-6">
                 <div className="max-w-5xl mx-auto">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                        {/* Left Column: Requirements + Bonus */}
                         <div>
                             <h2 className="font-serif text-3xl md:text-4xl mb-4">Persyaratan</h2>
-                            <p className="text-text-secondary mb-8">
-                                Pastikan kamu memenuhi persyaratan berikut untuk mendaftar program magang.
+                            <p className="text-text-secondary mb-6">
+                                Pendaftar harus memenuhi kriteria berikut:
                             </p>
-                            <ul className="space-y-4">
+                            <ul className="space-y-4 mb-10">
                                 {requirements.map((req, i) => (
                                     <li key={i} className="flex items-start gap-3">
                                         <CheckCircle2 className="w-5 h-5 text-[#6e9bc5] flex-shrink-0 mt-0.5" strokeWidth={1.5} />
@@ -180,34 +196,82 @@ export default function MagangPage() {
                                     </li>
                                 ))}
                             </ul>
+
+                            <h3 className="font-serif text-xl mb-3">Kriteria Tambahan (Nilai Plus)</h3>
+                            <p className="text-text-secondary text-sm mb-4">
+                                Kandidat akan lebih dipertimbangkan apabila:
+                            </p>
+                            <ul className="space-y-3">
+                                {bonusCriteria.map((item, i) => (
+                                    <li key={i} className="flex items-start gap-3">
+                                        <Award className="w-5 h-5 text-[#ff9644] flex-shrink-0 mt-0.5" strokeWidth={1.5} />
+                                        <span className="text-sm text-text-secondary leading-relaxed">{item}</span>
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
-                        <div className="bg-[#0e3a5c] rounded-2xl p-8 text-white">
-                            <h3 className="font-serif text-2xl mb-4 text-white!">Timeline Pendaftaran</h3>
-                            <div className="space-y-6">
-                                <div className="flex items-start gap-4">
-                                    <div className="w-8 h-8 rounded-full bg-[#ff9644] flex items-center justify-center flex-shrink-0 text-sm font-bold">1</div>
-                                    <div>
-                                        <p className="font-medium text-white!">Pendaftaran Online</p>
-                                        <p className="text-sm text-white/70!">Isi formulir pendaftaran dan upload dokumen yang diperlukan</p>
+
+                        {/* Right Column: Fasilitas + Timeline */}
+                        <div className="space-y-8">
+                            {/* Fasilitas */}
+                            <div className="bg-[#eaf2f8] rounded-2xl p-8 border border-[#6e9bc5]/20">
+                                <h3 className="font-serif text-2xl mb-6">Fasilitas</h3>
+                                <ul className="space-y-4">
+                                    {fasilitas.map((item, i) => (
+                                        <li key={i} className="flex items-start gap-3">
+                                            <CheckCircle2 className="w-5 h-5 text-[#0e3a5c] flex-shrink-0 mt-0.5" strokeWidth={1.5} />
+                                            <span className="text-sm text-text-primary leading-relaxed">{item}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+
+                            {/* Timeline */}
+                            <div className="bg-[#0e3a5c] rounded-2xl p-8 text-white">
+                                <h3 className="font-serif text-2xl mb-4 text-white!">Timeline Pendaftaran</h3>
+                                <div className="space-y-6">
+                                    <div className="flex items-start gap-4">
+                                        <div className="w-8 h-8 rounded-full bg-[#ff9644] flex items-center justify-center flex-shrink-0 text-sm font-bold">1</div>
+                                        <div>
+                                            <p className="font-medium text-white!">Pendaftaran Online</p>
+                                            <p className="text-sm text-white/70!">Isi formulir pendaftaran dan upload dokumen yang diperlukan</p>
+                                        </div>
                                     </div>
-                                </div>
-                                <div className="flex items-start gap-4">
-                                    <div className="w-8 h-8 rounded-full bg-[#ff9644] flex items-center justify-center flex-shrink-0 text-sm font-bold">2</div>
-                                    <div>
-                                        <p className="font-medium text-white!">Seleksi & Interview</p>
-                                        <p className="text-sm text-white/70!">Tim kami akan meninjau aplikasi dan melakukan wawancara</p>
+                                    <div className="flex items-start gap-4">
+                                        <div className="w-8 h-8 rounded-full bg-[#ff9644] flex items-center justify-center flex-shrink-0 text-sm font-bold">2</div>
+                                        <div>
+                                            <p className="font-medium text-white!">Seleksi &amp; Interview</p>
+                                            <p className="text-sm text-white/70!">Tim kami akan meninjau aplikasi dan melakukan wawancara</p>
+                                        </div>
                                     </div>
-                                </div>
-                                <div className="flex items-start gap-4">
-                                    <div className="w-8 h-8 rounded-full bg-[#ff9644] flex items-center justify-center flex-shrink-0 text-sm font-bold">3</div>
-                                    <div>
-                                        <p className="font-medium text-white!">Onboarding</p>
-                                        <p className="text-sm text-white/70!">Mulai program magang dengan orientasi dan penugasan proyek</p>
+                                    <div className="flex items-start gap-4">
+                                        <div className="w-8 h-8 rounded-full bg-[#ff9644] flex items-center justify-center flex-shrink-0 text-sm font-bold">3</div>
+                                        <div>
+                                            <p className="font-medium text-white!">Onboarding</p>
+                                            <p className="text-sm text-white/70!">Mulai program magang dengan orientasi dan penugasan proyek</p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            {/* Location */}
+            <section className="py-16 px-6 bg-white border-y border-border">
+                <div className="max-w-5xl mx-auto text-center">
+                    <MapPin className="w-8 h-8 mx-auto mb-4 text-[#6e9bc5]" strokeWidth={1.5} />
+                    <h2 className="font-serif text-3xl md:text-4xl mb-4">Jadwal</h2>
+                    <p className="text-text-tertiary text-sm">
+                        Februari – Agustus 2026
+                    </p>
+                    <p className="text-text-tertiary text-sm">
+                        Atau
+                    </p>
+                    <p className="text-text-tertiary text-sm">
+                        Agustus 2026 – Februari 2027
+                    </p>
                 </div>
             </section>
 

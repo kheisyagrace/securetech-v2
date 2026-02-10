@@ -1,6 +1,6 @@
 CREATE TABLE IF NOT EXISTS announcements (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    title VARCHAR(255) NOT NULL DEFAULT '📢 Pengumuman',
+    title VARCHAR(255) NOT NULL DEFAULT 'Pengumuman',
     text TEXT NOT NULL,
     link_url VARCHAR(500) DEFAULT NULL,
     link_label VARCHAR(100) DEFAULT 'Lihat selengkapnya',
