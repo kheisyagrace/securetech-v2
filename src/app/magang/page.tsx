@@ -298,7 +298,7 @@ export default function MagangPage() {
                         Daftar sekarang dan mulai perjalanan riset kamu!
                     </p>
                     <div className="flex items-center justify-center gap-4 flex-wrap">
-                        <Link href="/collaborate">
+                        <Link href="https://form.jotform.com/260401965940457">
                             <button className="inline-flex items-center gap-2 rounded-lg bg-[#0e3a5c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0e3a5c]/90 hover:scale-105 transition-all duration-300">
                                 Daftar Magang
                                 <ArrowRight size={16} />
