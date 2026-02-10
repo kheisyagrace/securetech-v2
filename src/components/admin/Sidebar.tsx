@@ -11,6 +11,7 @@ import {
     FileText,
     UserCog,
     Handshake,
+    Megaphone,
     LogOut,
 } from "lucide-react";
 
@@ -18,6 +19,7 @@ const menuItems = [
     { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
     { href: "/admin/hero", label: "Hero & Mission", icon: Globe },
     { href: "/admin/news", label: "News & Events", icon: Newspaper },
+    { href: "/admin/announcements", label: "Announcements", icon: Megaphone },
     { href: "/admin/research-themes", label: "Research Themes", icon: FlaskConical },
     { href: "/admin/team", label: "Team & Leadership", icon: Users },
     { href: "/admin/publications", label: "Publications", icon: FileText },
