@@ -166,7 +166,7 @@ export default function CategoryPage({ params }: { params: Promise<{ slug: strin
                         <FadeIn>
                             <div className="text-center mb-16">
                                 <h2 className="font-serif text-3xl md:text-4xl text-text-primary mb-4">Meet Our Experts</h2>
-                                <p className="text-text-secondary max-w-2xl mx-auto">
+                                <p className="text-text-secondary mx-auto">
                                     Learn directly from industry professionals and experienced practitioners who bring real-world knowledge to our {category.name} programs.
                                 </p>
                             </div>

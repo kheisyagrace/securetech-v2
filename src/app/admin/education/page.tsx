@@ -171,7 +171,7 @@ export default function AdminEducationPage() {
 
             {openModal && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm overflow-y-auto pt-10 pb-10">
-                    <div className="bg-white p-8 rounded-lg shadow-xl w-full max-w-2xl my-auto">
+                    <div className="bg-white p-8 rounded-lg shadow-xl w-full my-auto">
                         <h2 className="text-xl font-serif mb-6">{editingItem ? "Edit Program" : "New Program"}</h2>
                         <form onSubmit={handleSubmit} className="space-y-4">
                             <div className="grid grid-cols-2 gap-4">
