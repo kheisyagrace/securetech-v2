@@ -18,7 +18,9 @@ import {
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
+  { href: "/education", label: "Education" },
   { href: "/publications", label: "Publications" },
+  { href: "/services", label: "Services" },
   { href: "/news", label: "News" },
   { href: "/collaborate", label: "Collaborate" },
 ];

@@ -13,6 +13,9 @@ import {
     Handshake,
     Megaphone,
     LogOut,
+    Briefcase,
+    GraduationCap,
+    Tags,
 } from "lucide-react";
 
 const menuItems = [
@@ -23,6 +26,10 @@ const menuItems = [
     { href: "/admin/research-themes", label: "Research Themes", icon: FlaskConical },
     { href: "/admin/team", label: "Team & Leadership", icon: Users },
     { href: "/admin/publications", label: "Publications", icon: FileText },
+    { href: "/admin/categories", label: "Service Categories", icon: Tags },
+    { href: "/admin/services", label: "Services", icon: Briefcase },
+    { href: "/admin/service-experts", label: "Service Experts", icon: UserCog },
+    { href: "/admin/education", label: "Education & Training", icon: GraduationCap },
     { href: "/admin/collaborate", label: "Collaborate Page", icon: Handshake },
     { href: "/admin/users", label: "User Management", icon: UserCog },
 ];
