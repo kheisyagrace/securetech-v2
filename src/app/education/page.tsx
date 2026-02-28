@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from "react";
 import FadeIn from "@/components/animations/FadeIn";
-import { Clock, GraduationCap, ExternalLink, User, CheckCircle2, QrCode, ArrowRight } from "lucide-react";
-import Button from "@/components/ui/Button";
+import { Clock, GraduationCap, ExternalLink, CheckCircle2, ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 interface EducationProgram {
@@ -64,7 +63,7 @@ export default function EducationPage() {
                         {program.title}
                     </h3>
 
-                    <p className="text-gray-600 mb-6 leading-relaxed flex-grow text-sm">
+                    <p className="text-gray-600 mb-6 leading-relaxed flex-grow text-sm line-clamp-2">
                         {program.description}
                     </p>
 

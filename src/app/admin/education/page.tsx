@@ -224,10 +224,20 @@ export default function AdminEducationPage() {
                                     <label className="block text-sm font-medium mb-1">Display Order</label>
                                     <input
                                         type="number"
+                                        list="order-suggestions"
                                         value={formData.display_order}
                                         onChange={e => setFormData({ ...formData, display_order: Number(e.target.value) })}
                                         className="w-full border p-2 rounded"
+                                        placeholder="Enter order number"
                                     />
+                                    <datalist id="order-suggestions">
+                                        {Array.from(new Set(data.map(item => item.display_order))).sort((a, b) => a - b).map(order => (
+                                            <option key={order} value={order} />
+                                        ))}
+                                    </datalist>
+                                    <p className="text-xs text-gray-500 mt-1">
+                                        Existing orders: {Array.from(new Set(data.map(item => item.display_order))).sort((a, b) => a - b).join(', ') || 'None'}
+                                    </p>
                                 </div>
                             </div>
 
