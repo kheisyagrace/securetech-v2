@@ -29,3 +29,9 @@ npm-debug.log*
 # Misc
 *.tsbuildinfo
 next-env.d.ts
+migration_patch_safe.sql.zip
+securetech_db_fixed.sql.zip
+securetech_db.sql
+securetech_db.sql.zip
+backend/migrations/Arsip.zip
+public/uploads/awards/1772089050799_1619797216119.jpeg

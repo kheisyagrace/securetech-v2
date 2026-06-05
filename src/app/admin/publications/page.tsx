@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, KeyboardEvent } from "react";
 import DataTable from "@/components/admin/DataTable";
 import Button from "@/components/ui/Button";
 import { toast } from "sonner";
 import api from "@/lib/api";
-import { FileText, Award, FlaskConical, ShieldCheck, Briefcase, Image as ImageIcon } from "lucide-react";
+import { FileText, Award, FlaskConical, ShieldCheck, Briefcase, Image as ImageIcon, Tag, X } from "lucide-react";
 
 // ── Types ──────────────────────────────────────────────
 type AdminTab = "papers" | "technical-reports" | "patents" | "case-studies" | "awards";
@@ -22,6 +22,7 @@ interface Publication {
     description: string;
     pdf_path?: string;
     bibtex_path?: string;
+    tags?: string[];
 }
 
 interface TechnicalReport {
@@ -109,6 +110,17 @@ function PapersTab() {
         url: "", description: "", doi: "", abstract: "",
     });
 
+    const [tags, setTags] = useState<string[]>([]);
+    const [tagInput, setTagInput] = useState("");
+
+    const addTag = (value: string) => {
+        const t = value.trim().toLowerCase();
+        if (t && !tags.includes(t)) setTags((prev) => [...prev, t]);
+        setTagInput("");
+    };
+
+    const removeTag = (t: string) => setTags((prev) => prev.filter((x) => x !== t));
+
     const [files, setFiles] = useState<{ pdf: File | null; bibtex: File | null }>({ pdf: null, bibtex: null });
 
     const fetchData = async () => {
@@ -130,6 +142,8 @@ function PapersTab() {
     const handleCreate = () => {
         setEditingItem(null);
         setFormData({ title: "", authors: "", publication_type: "journal", year: new Date().getFullYear(), journal_name: "", journal_url: "", url: "", description: "", doi: "", abstract: "" });
+        setTags([]);
+        setTagInput("");
         setFiles({ pdf: null, bibtex: null });
         setOpenModal(true);
     };
@@ -143,6 +157,8 @@ function PapersTab() {
             url: item.url || "", description: item.description || "",
             doi: item.doi || "", abstract: item.abstract || "",
         });
+        setTags(Array.isArray(item.tags) ? item.tags : []);
+        setTagInput("");
         setFiles({ pdf: null, bibtex: null });
         setOpenModal(true);
     };
@@ -159,7 +175,12 @@ function PapersTab() {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         const endpoint = editingItem ? `/admin/publications/${editingItem.id}` : `/admin/publications`;
-        const payload = { ...formData, year: Number(formData.year), authors: formData.authors ? formData.authors.split(",").map((s: string) => s.trim()) : [] };
+        const payload = {
+            ...formData,
+            year: Number(formData.year),
+            authors: formData.authors ? formData.authors.split(",").map((s: string) => s.trim()) : [],
+            tags,
+        };
 
         try {
             const result = editingItem ? await api.put(endpoint, payload) : await api.post(endpoint, payload);
@@ -228,6 +249,35 @@ function PapersTab() {
                                 <label className="block text-sm font-medium mb-1">Description</label>
                                 <textarea value={formData.description} onChange={e => setFormData({ ...formData, description: e.target.value })} className="w-full border p-2 rounded h-20" />
                             </div>
+
+                            {/* Tags */}
+                            <div>
+                                <label className="block text-sm font-medium mb-1 flex items-center gap-1"><Tag className="w-3.5 h-3.5" /> Tags / Kategori</label>
+                                <div className="flex flex-wrap gap-1.5 mb-2">
+                                    {tags.map((t) => (
+                                        <span key={t} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-gray-50 border border-gray-200 text-gray-900 text-xs font-medium shadow-xs">
+                                            {t}
+                                            <button type="button" onClick={() => removeTag(t)} className="ml-1 text-gray-400 hover:text-red-500 transition-colors p-0.5 rounded hover:bg-gray-200">
+                                                <X className="w-3.5 h-3.5" />
+                                            </button>
+                                        </span>
+                                    ))}
+                                </div>
+                                <input
+                                    value={tagInput}
+                                    onChange={e => setTagInput(e.target.value)}
+                                    onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => {
+                                        if (e.key === "Enter" || e.key === ",") {
+                                            e.preventDefault();
+                                            addTag(tagInput);
+                                        }
+                                    }}
+                                    placeholder="Ketik tag lalu tekan Enter (contoh: honeypot, firewall)"
+                                    className="w-full border p-2 rounded text-sm"
+                                />
+                                <p className="text-xs text-gray-400 mt-1">Tekan Enter atau koma untuk menambahkan tag</p>
+                            </div>
+
                             <div className="grid grid-cols-2 gap-4 border-t pt-4">
                                 <div>
                                     <label className="block text-sm font-medium mb-1">Upload PDF (Optional)</label>

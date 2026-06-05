@@ -31,6 +31,7 @@ export async function PUT(
             journal_url = ?,
             url = ?,
             description = ?,
+            tags = ?,
             updated_at = NOW()
             WHERE id = ?`,
             [
@@ -42,6 +43,7 @@ export async function PUT(
                 body.journal_url,
                 body.url,
                 body.description,
+                JSON.stringify(Array.isArray(body.tags) ? body.tags : []),
                 pubId
             ]
         );

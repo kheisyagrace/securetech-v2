@@ -25,34 +25,26 @@ export async function GET(request: NextRequest) {
 
         // Parse JSON fields - MariaDB JSON type returns objects, not strings
         const publications = result.rows.map((pub: any) => {
-            // Ensure authors is always an array
-            let authors = [];
-
-            if (pub.authors) {
-                // If it's already an array (MariaDB JSON type auto-parses)
-                if (Array.isArray(pub.authors)) {
-                    authors = pub.authors;
-                }
-                // If it's a string (shouldn't happen with JSON type, but handle it)
-                else if (typeof pub.authors === 'string') {
+            // Helper to parse a JSON field into an array
+            const parseJsonArray = (field: any): string[] => {
+                if (!field) return [];
+                if (Array.isArray(field)) return field;
+                if (typeof field === 'string') {
                     try {
-                        const parsed = JSON.parse(pub.authors);
-                        authors = Array.isArray(parsed) ? parsed : [];
-                    } catch (e) {
-                        console.error('Failed to parse authors:', pub.authors, e);
-                        authors = [];
+                        const parsed = JSON.parse(field);
+                        return Array.isArray(parsed) ? parsed : [];
+                    } catch {
+                        return [];
                     }
                 }
-                // If it's an object (shouldn't happen, but handle it)
-                else if (typeof pub.authors === 'object') {
-                    // Convert object to array if needed
-                    authors = Object.values(pub.authors);
-                }
-            }
+                if (typeof field === 'object') return Object.values(field) as string[];
+                return [];
+            };
 
             return {
                 ...pub,
-                authors: Array.isArray(authors) ? authors : []
+                authors: parseJsonArray(pub.authors),
+                tags: parseJsonArray(pub.tags),
             };
         });
 

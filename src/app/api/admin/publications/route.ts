@@ -35,20 +35,22 @@ export async function POST(request: NextRequest) {
         const authors = body.authors || [];
         const pubType = body.publication_type || "paper";
         const year = parseInt(body.year);
+        const tags = Array.isArray(body.tags) ? body.tags : [];
 
         await query(
             `INSERT INTO publications
-            (title, authors, publication_type, year, journal_name, journal_url, url, description, created_at, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
+            (title, authors, publication_type, year, journal_name, journal_url, url, description, tags, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
             [
                 body.title,
-                JSON.stringify(body.authors),
+                JSON.stringify(authors),
                 pubType,
                 year,
                 body.journal_name,
                 body.journal_url,
                 body.url,
-                body.description
+                body.description,
+                JSON.stringify(tags)
             ]
         );
 
