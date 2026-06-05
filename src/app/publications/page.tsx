@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useEffect, KeyboardEvent } from "react";
+import { useMemo, useState, useEffect, useRef, KeyboardEvent } from "react";
 import {
   Select,
   SelectContent,
@@ -21,6 +21,8 @@ import {
   Users,
   Tag,
   X,
+  Plus,
+  Search,
 } from "lucide-react";
 import FadeIn from "@/components/animations/FadeIn";
 import Pagination from "@/components/ui/Pagination";
@@ -232,21 +234,15 @@ function PapersContent() {
   const [data, setData] = useState<Publication[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [totalCount, setTotalCount] = useState(0);
   const ITEMS_PER_PAGE = 12;
 
   const fetchData = async () => {
     try {
       setLoading(true);
-      const res = await fetch(`/api/publications?page=${currentPage}&limit=${ITEMS_PER_PAGE}`);
+      const res = await fetch(`/api/publications?limit=1000`);
       const json = await res.json();
       if (json.success && json.data) {
         setData(json.data.data || []);
-        if (json.data.pagination) {
-          setTotalPages(json.data.pagination.totalPages);
-          setTotalCount(json.data.pagination.total);
-        }
       }
     } catch (error) {
       console.error("Failed to fetch publications:", error);
@@ -257,6 +253,9 @@ function PapersContent() {
 
   useEffect(() => {
     fetchData();
+  }, []);
+
+  useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [currentPage]);
 
@@ -289,6 +288,15 @@ function PapersContent() {
     });
   }, [data, searchQuery, selectedYear, selectedType, selectedTags]);
 
+  const paginatedPublications = useMemo(() => {
+    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    return filteredPublications.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  }, [filteredPublications, currentPage]);
+
+  const totalPages = useMemo(() => {
+    return Math.ceil(filteredPublications.length / ITEMS_PER_PAGE);
+  }, [filteredPublications]);
+
   const getFullUrl = (path: string) => {
     if (!path) return "";
     if (path.startsWith("http://") || path.startsWith("https://")) return path;
@@ -308,6 +316,34 @@ function PapersContent() {
       return next;
     });
   };
+
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [tagSearchQuery, setTagSearchQuery] = useState("");
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    }
+    if (isDropdownOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isDropdownOpen]);
+
+  const availableDropdownTags = useMemo(() => {
+    return allTags.filter((tag) => !selectedTags.includes(tag));
+  }, [allTags, selectedTags]);
+
+  const filteredDropdownTags = useMemo(() => {
+    return availableDropdownTags.filter((tag) =>
+      tag.toLowerCase().includes(tagSearchQuery.toLowerCase())
+    );
+  }, [availableDropdownTags, tagSearchQuery]);
 
   const toggleTagFilter = (tag: string) => {
     setSelectedTags((prev) =>
@@ -359,20 +395,81 @@ function PapersContent() {
       {allTags.length > 0 && (
         <div className="mb-8 flex flex-wrap gap-2 items-center">
           <span className="text-xs text-text-secondary font-medium uppercase tracking-wider mr-1">Filter:</span>
-          {allTags.map((tag) => (
-            <TagChip
+          
+          {/* Active Tag/Category Badges */}
+          {selectedTags.map((tag) => (
+            <span
               key={tag}
-              tag={tag}
-              active={selectedTags.includes(tag)}
-              onClick={() => toggleTagFilter(tag)}
-            />
+              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium border transition-all duration-150 ${
+                TAG_COLORS[tag.toLowerCase()] ?? "bg-gray-50 text-gray-600 border-gray-200"
+              }`}
+            >
+              <Tag className="w-2.5 h-2.5 mr-1" />
+              {tag}
+              <button
+                type="button"
+                onClick={() => toggleTagFilter(tag)}
+                className="w-3.5 h-3.5 rounded-full inline-flex items-center justify-center hover:bg-black/10 transition-colors ml-1 cursor-pointer focus:outline-none"
+              >
+                <X className="w-2.5 h-2.5" />
+              </button>
+            </span>
           ))}
+
+          {/* Plus Button & Dropdown */}
+          <div className="relative" ref={dropdownRef}>
+            <button
+              type="button"
+              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium border border-dashed border-border bg-white text-text-secondary hover:text-text-primary hover:border-accent transition-all duration-150 cursor-pointer focus:outline-none hover:scale-105"
+            >
+              <Plus className="w-3 h-3" /> Add Category
+            </button>
+            
+            {isDropdownOpen && (
+              <div className="absolute left-0 mt-2 w-60 bg-white border border-border rounded-lg shadow-lg z-50 p-2">
+                <div className="relative mb-2">
+                  <Search className="absolute left-2 top-2 h-3.5 w-3.5 text-text-tertiary" />
+                  <input
+                    type="text"
+                    placeholder="Search category..."
+                    value={tagSearchQuery}
+                    onChange={(e) => setTagSearchQuery(e.target.value)}
+                    className="w-full pl-7 pr-3 py-1 text-xs rounded border border-border bg-background focus:outline-none focus:ring-1 focus:ring-accent"
+                    autoFocus
+                  />
+                </div>
+                <div className="max-h-40 overflow-y-auto space-y-0.5">
+                  {filteredDropdownTags.length > 0 ? (
+                    filteredDropdownTags.map((tag) => (
+                      <button
+                        key={tag}
+                        type="button"
+                        onClick={() => {
+                          toggleTagFilter(tag);
+                          setIsDropdownOpen(false);
+                          setTagSearchQuery("");
+                        }}
+                        className="w-full text-left px-2 py-1 text-xs rounded hover:bg-accent/5 hover:text-accent transition-colors flex items-center justify-between"
+                      >
+                        <span>{tag}</span>
+                      </button>
+                    ))
+                  ) : (
+                    <p className="text-text-tertiary text-[11px] py-1 text-center">No categories found</p>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Clear Button */}
           {selectedTags.length > 0 && (
             <button
               onClick={() => setSelectedTags([])}
-              className="inline-flex items-center gap-1 text-xs text-text-secondary hover:text-text-primary transition-colors ml-1"
+              className="inline-flex items-center gap-1 text-xs text-text-secondary hover:text-text-primary transition-colors ml-2"
             >
-              <X className="w-3 h-3" /> Clear
+              <X className="w-3 h-3" /> Clear All
             </button>
           )}
         </div>
@@ -380,7 +477,7 @@ function PapersContent() {
 
       {/* Publications list */}
       <div className="space-y-4">
-        {filteredPublications.map((pub, index) => (
+        {paginatedPublications.map((pub, index) => (
           <FadeIn key={pub.id} delay={index * 50} direction="up">
             <div className="group bg-white border border-border rounded-xl p-6 shadow-sm hover:shadow-lg hover:border-accent/20 transition-all duration-300">
               {/* Top row: type badge + year + venue */}
@@ -430,7 +527,7 @@ function PapersContent() {
                 <p
                   onClick={() => toggleAbstract(pub.id)}
                   className={`text-gray-500 text-sm mb-4 leading-relaxed bg-gray-50 px-4 py-3 rounded-lg border-l-2 border-accent/20 cursor-pointer select-none transition-all duration-300 hover:bg-gray-100 ${
-                    expandedAbstracts.has(pub.id) ? "" : "line-clamp-2"
+                    expandedAbstracts.has(pub.id) ? "" : "line-clamp-1"
                   }`}
                   title={expandedAbstracts.has(pub.id) ? "Click to collapse" : "Click to expand"}
                 >
@@ -510,7 +607,7 @@ function PapersContent() {
             currentPage={currentPage}
             totalPages={totalPages}
             onPageChange={setCurrentPage}
-            totalItems={totalCount}
+            totalItems={filteredPublications.length}
             itemsPerPage={ITEMS_PER_PAGE}
           />
         )}
@@ -527,21 +624,15 @@ function TechnicalReportsContent() {
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [totalCount, setTotalCount] = useState(0);
   const ITEMS_PER_PAGE = 12;
 
   const fetchData = async () => {
     try {
       setLoading(true);
-      const res = await fetch(`/api/technical-reports?page=${currentPage}&limit=${ITEMS_PER_PAGE}`);
+      const res = await fetch(`/api/technical-reports?limit=1000`);
       const json = await res.json();
       if (json.success && json.data) {
         setData(json.data.data || []);
-        if (json.data.pagination) {
-          setTotalPages(json.data.pagination.totalPages);
-          setTotalCount(json.data.pagination.total);
-        }
       }
     } catch (error) {
       console.error("Failed to fetch technical reports:", error);
@@ -552,6 +643,9 @@ function TechnicalReportsContent() {
 
   useEffect(() => {
     fetchData();
+  }, []);
+
+  useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [currentPage]);
 
@@ -562,6 +656,15 @@ function TechnicalReportsContent() {
       (r.institution && r.institution.toLowerCase().includes(searchQuery.toLowerCase()))
     );
   }, [data, searchQuery]);
+
+  const paginatedReports = useMemo(() => {
+    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    return filtered.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  }, [filtered, currentPage]);
+
+  const totalPages = useMemo(() => {
+    return Math.ceil(filtered.length / ITEMS_PER_PAGE);
+  }, [filtered]);
 
   const [expandedAbstracts, setExpandedAbstracts] = useState<Set<number>>(new Set());
   const toggleAbstract = (id: number) => {
@@ -599,7 +702,7 @@ function TechnicalReportsContent() {
       </div>
 
       <div className="space-y-4">
-        {filtered.map((report, index) => (
+        {paginatedReports.map((report, index) => (
           <FadeIn key={report.id} delay={index * 50} direction="up">
             <div className="group bg-white border border-border rounded-xl p-6 shadow-sm hover:shadow-lg hover:border-accent/20 transition-all duration-300">
               <div className="flex flex-wrap items-center gap-2 mb-2.5">
@@ -638,8 +741,9 @@ function TechnicalReportsContent() {
                 <p
                   onClick={() => toggleAbstract(report.id)}
                   className={`text-gray-500 text-sm mb-4 leading-relaxed bg-gray-50 px-4 py-3 rounded-lg border-l-2 border-blue-200 cursor-pointer select-none transition-all duration-300 hover:bg-gray-100 ${
-                    expandedAbstracts.has(report.id) ? "" : "line-clamp-2"
+                    expandedAbstracts.has(report.id) ? "" : "line-clamp-1"
                   }`}
+                  title={expandedAbstracts.has(report.id) ? "Click to collapse" : "Click to expand"}
                 >
                   {report.description || report.abstract}
                 </p>
@@ -687,7 +791,7 @@ function TechnicalReportsContent() {
             currentPage={currentPage}
             totalPages={totalPages}
             onPageChange={setCurrentPage}
-            totalItems={totalCount}
+            totalItems={filtered.length}
             itemsPerPage={ITEMS_PER_PAGE}
           />
         )}
@@ -704,21 +808,15 @@ function AwardsContent() {
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [totalCount, setTotalCount] = useState(0);
   const ITEMS_PER_PAGE = 12;
 
   const fetchData = async () => {
     try {
       setLoading(true);
-      const res = await fetch(`/api/awards?page=${currentPage}&limit=${ITEMS_PER_PAGE}`);
+      const res = await fetch(`/api/awards?limit=1000`);
       const json = await res.json();
       if (json.success && json.data) {
         setData(json.data.data || []);
-        if (json.data.pagination) {
-          setTotalPages(json.data.pagination.totalPages);
-          setTotalCount(json.data.pagination.total);
-        }
       }
     } catch (error) {
       console.error("Failed to fetch awards:", error);
@@ -729,6 +827,9 @@ function AwardsContent() {
 
   useEffect(() => {
     fetchData();
+  }, []);
+
+  useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [currentPage]);
 
@@ -743,6 +844,15 @@ function AwardsContent() {
         (a.description && a.description.toLowerCase().includes(q))
     );
   }, [data, searchQuery]);
+
+  const paginatedAwards = useMemo(() => {
+    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    return filtered.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  }, [filtered, currentPage]);
+
+  const totalPages = useMemo(() => {
+    return Math.ceil(filtered.length / ITEMS_PER_PAGE);
+  }, [filtered]);
 
   if (loading)
     return <div className="text-center py-20 text-gray-400">Loading awards...</div>;
@@ -771,7 +881,7 @@ function AwardsContent() {
       </div>
 
       <div className="space-y-6">
-        {filtered.map((award, index) => (
+        {paginatedAwards.map((award, index) => (
           <FadeIn key={award.id} delay={index * 60} direction="up">
             <div className="group bg-white rounded-xl shadow-sm border border-border overflow-hidden hover:shadow-xl hover:scale-[1.005] transition-all duration-300">
               <div className="flex flex-col md:flex-row">
@@ -859,7 +969,7 @@ function AwardsContent() {
             currentPage={currentPage}
             totalPages={totalPages}
             onPageChange={setCurrentPage}
-            totalItems={totalCount}
+            totalItems={filtered.length}
             itemsPerPage={ITEMS_PER_PAGE}
           />
         </div>
