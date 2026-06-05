@@ -15,6 +15,7 @@ interface Publication {
     title: string;
     authors: string[];
     publication_type: string;
+    date?: string;
     year: number;
     journal_name: string;
     journal_url: string;
@@ -106,6 +107,7 @@ function PapersTab() {
 
     const [formData, setFormData] = useState({
         title: "", authors: "", publication_type: "journal",
+        date: "",
         year: new Date().getFullYear(), journal_name: "", journal_url: "",
         url: "", description: "", doi: "", abstract: "",
         pdf_path: "", bibtex_path: "",
@@ -163,6 +165,7 @@ function PapersTab() {
         setEditingItem(null);
         setFormData({
             title: "", authors: "", publication_type: "journal",
+            date: "",
             year: new Date().getFullYear(), journal_name: "", journal_url: "",
             url: "", description: "", doi: "", abstract: "",
             pdf_path: "", bibtex_path: "",
@@ -177,7 +180,9 @@ function PapersTab() {
         setEditingItem(item);
         setFormData({
             title: item.title || "", authors: item.authors ? item.authors.join(", ") : "",
-            publication_type: item.publication_type || "journal", year: item.year || new Date().getFullYear(),
+            publication_type: item.publication_type || "journal",
+            date: item.date ? new Date(item.date).toISOString().split('T')[0] : "",
+            year: item.year || new Date().getFullYear(),
             journal_name: item.journal_name || "", journal_url: item.journal_url || "",
             url: item.url || "", description: item.description || "",
             doi: item.doi || "", abstract: item.abstract || "",
@@ -253,6 +258,7 @@ function PapersTab() {
                 data={data}
                 columns={[
                     { header: "Year", accessorKey: "year" },
+                    { header: "Date", accessorKey: "date", cell: (item) => item.date ? new Date(item.date).toLocaleDateString('id-ID') : "-" },
                     { header: "Type", accessorKey: "publication_type", cell: (item) => <span className="capitalize">{item.publication_type}</span> },
                     { header: "Title", accessorKey: "title" },
                     { header: "Journal/Venue", accessorKey: "journal_name" },
@@ -275,7 +281,7 @@ function PapersTab() {
                                 <label className="block text-sm font-medium mb-1">Authors (comma separated)</label>
                                 <input value={formData.authors} onChange={e => setFormData({ ...formData, authors: e.target.value })} className="w-full border p-2 rounded" placeholder="John Doe, Jane Smith" />
                             </div>
-                            <div className="grid grid-cols-2 gap-4">
+                            <div className="grid grid-cols-3 gap-4">
                                 <div>
                                     <label className="block text-sm font-medium mb-1">Type</label>
                                     <select value={formData.publication_type} onChange={e => setFormData({ ...formData, publication_type: e.target.value })} className="w-full border p-2 rounded bg-white">
@@ -284,6 +290,10 @@ function PapersTab() {
                                         <option value="book">Book</option>
                                         <option value="chapter">Book Chapter</option>
                                     </select>
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-medium mb-1">Publication Date</label>
+                                    <input type="date" value={formData.date} onChange={e => setFormData({ ...formData, date: e.target.value })} className="w-full border p-2 rounded bg-white" />
                                 </div>
                                 <div>
                                     <label className="block text-sm font-medium mb-1">Year</label>

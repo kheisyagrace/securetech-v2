@@ -26,6 +26,7 @@ export async function PUT(
             title = ?,
             authors = ?,
             publication_type = ?,
+            date = ?,
             year = ?,
             journal_name = ?,
             journal_url = ?,
@@ -40,6 +41,7 @@ export async function PUT(
                 body.title,
                 JSON.stringify(body.authors), // MySQL doesn't support array types directly, usage JSON
                 body.publication_type,
+                body.date || null,
                 parseInt(body.year),
                 body.journal_name,
                 body.journal_url,

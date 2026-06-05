@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
         // Allow users to view? Usually admin only for management.
         if (user.role !== "admin") return forbiddenResponse();
 
-        const result = await query('SELECT * FROM publications ORDER BY year DESC');
+        const result = await query('SELECT * FROM publications ORDER BY year DESC, date DESC');
         return successResponse(result.rows);
     } catch (error) {
         return serverErrorResponse(error);
@@ -36,15 +36,17 @@ export async function POST(request: NextRequest) {
         const pubType = body.publication_type || "paper";
         const year = parseInt(body.year);
         const tags = Array.isArray(body.tags) ? body.tags : [];
+        const pubDate = body.date || null;
 
         await query(
             `INSERT INTO publications
-            (title, authors, publication_type, year, journal_name, journal_url, url, description, tags, pdf_path, bibtex_path, created_at, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
+            (title, authors, publication_type, date, year, journal_name, journal_url, url, description, tags, pdf_path, bibtex_path, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
             [
                 body.title,
                 JSON.stringify(authors),
                 pubType,
+                pubDate,
                 year,
                 body.journal_name,
                 body.journal_url,

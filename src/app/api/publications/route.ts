@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
         // Note: Using string interpolation for LIMIT as MariaDB has issues with prepared statements for LIMIT
         // offset and limit are already validated as integers via parseInt
         const result = await query(
-            `SELECT * FROM publications ORDER BY year DESC LIMIT ${offset}, ${limit}`
+            `SELECT * FROM publications ORDER BY year DESC, date DESC LIMIT ${offset}, ${limit}`
         );
 
         // Parse JSON fields - MariaDB JSON type returns objects, not strings

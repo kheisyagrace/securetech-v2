@@ -34,6 +34,7 @@ interface Publication {
   title: string;
   authors: string[];
   publication_type: string;
+  date?: string;
   year: number;
   journal_name: string;
   journal_url: string;
@@ -136,11 +137,10 @@ function TagChip({ tag, onClick, active }: { tag: string; onClick?: () => void; 
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium border transition-all duration-150 ${
-        active
+      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium border transition-all duration-150 ${active
           ? "ring-2 ring-offset-1 ring-current opacity-100 scale-105"
           : "hover:scale-105 hover:shadow-sm"
-      } ${colorClass}`}
+        } ${colorClass}`}
     >
       <Tag className="w-2.5 h-2.5" />
       {tag}
@@ -182,11 +182,10 @@ export default function PublicationsPage() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 pb-3 text-sm font-medium relative transition-colors whitespace-nowrap ${
-                  activeTab === tab.id
+                className={`flex items-center gap-2 pb-3 text-sm font-medium relative transition-colors whitespace-nowrap ${activeTab === tab.id
                     ? "text-text-primary"
                     : "text-text-secondary hover:text-text-primary"
-                }`}
+                  }`}
               >
                 {tab.icon}
                 {tab.label}
@@ -274,18 +273,27 @@ function PapersContent() {
   }, [data]);
 
   const filteredPublications = useMemo(() => {
-    return data.filter((pub) => {
-      const matchesSearch =
-        pub.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (pub.authors && pub.authors.join(", ").toLowerCase().includes(searchQuery.toLowerCase())) ||
-        (pub.journal_name && pub.journal_name.toLowerCase().includes(searchQuery.toLowerCase()));
-      const matchesYear = selectedYear === "all" || pub.year.toString() === selectedYear;
-      const matchesType = selectedType === "all" || (pub.publication_type?.toLowerCase() === selectedType);
-      const matchesTags =
-        selectedTags.length === 0 ||
-        selectedTags.every((t) => (pub.tags ?? []).includes(t));
-      return matchesSearch && matchesYear && matchesType && matchesTags;
-    });
+    return data
+      .filter((pub) => {
+        const matchesSearch =
+          pub.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          (pub.authors && pub.authors.join(", ").toLowerCase().includes(searchQuery.toLowerCase())) ||
+          (pub.journal_name && pub.journal_name.toLowerCase().includes(searchQuery.toLowerCase()));
+        const matchesYear = selectedYear === "all" || pub.year.toString() === selectedYear;
+        const matchesType = selectedType === "all" || (pub.publication_type?.toLowerCase() === selectedType);
+        const matchesTags =
+          selectedTags.length === 0 ||
+          selectedTags.every((t) => (pub.tags ?? []).includes(t));
+        return matchesSearch && matchesYear && matchesType && matchesTags;
+      })
+      .sort((a, b) => {
+        if (b.year !== a.year) {
+          return b.year - a.year;
+        }
+        const dateA = a.date ? new Date(a.date).getTime() : 0;
+        const dateB = b.date ? new Date(b.date).getTime() : 0;
+        return dateB - dateA;
+      });
   }, [data, searchQuery, selectedYear, selectedType, selectedTags]);
 
   const paginatedPublications = useMemo(() => {
@@ -395,14 +403,13 @@ function PapersContent() {
       {allTags.length > 0 && (
         <div className="mb-8 flex flex-wrap gap-2 items-center">
           <span className="text-xs text-text-secondary font-medium uppercase tracking-wider mr-1">Filter:</span>
-          
+
           {/* Active Tag/Category Badges */}
           {selectedTags.map((tag) => (
             <span
               key={tag}
-              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium border transition-all duration-150 ${
-                TAG_COLORS[tag.toLowerCase()] ?? "bg-gray-50 text-gray-600 border-gray-200"
-              }`}
+              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium border transition-all duration-150 ${TAG_COLORS[tag.toLowerCase()] ?? "bg-gray-50 text-gray-600 border-gray-200"
+                }`}
             >
               <Tag className="w-2.5 h-2.5 mr-1" />
               {tag}
@@ -425,7 +432,7 @@ function PapersContent() {
             >
               <Plus className="w-3 h-3" /> Add Category
             </button>
-            
+
             {isDropdownOpen && (
               <div className="absolute left-0 mt-2 w-60 bg-white border border-border rounded-lg shadow-lg z-50 p-2">
                 <div className="relative mb-2">
@@ -526,9 +533,8 @@ function PapersContent() {
               {pub.description && (
                 <p
                   onClick={() => toggleAbstract(pub.id)}
-                  className={`text-gray-500 text-sm mb-4 leading-relaxed bg-gray-50 px-4 py-3 rounded-lg border-l-2 border-accent/20 cursor-pointer select-none transition-all duration-300 hover:bg-gray-100 ${
-                    expandedAbstracts.has(pub.id) ? "" : "line-clamp-1"
-                  }`}
+                  className={`text-gray-500 text-sm mb-4 leading-relaxed bg-gray-50 px-4 py-3 rounded-lg border-l-2 border-accent/20 cursor-pointer select-none transition-all duration-300 hover:bg-gray-100 ${expandedAbstracts.has(pub.id) ? "" : "line-clamp-1"
+                    }`}
                   title={expandedAbstracts.has(pub.id) ? "Click to collapse" : "Click to expand"}
                 >
                   {pub.description}
@@ -740,9 +746,8 @@ function TechnicalReportsContent() {
               {(report.description || report.abstract) && (
                 <p
                   onClick={() => toggleAbstract(report.id)}
-                  className={`text-gray-500 text-sm mb-4 leading-relaxed bg-gray-50 px-4 py-3 rounded-lg border-l-2 border-blue-200 cursor-pointer select-none transition-all duration-300 hover:bg-gray-100 ${
-                    expandedAbstracts.has(report.id) ? "" : "line-clamp-1"
-                  }`}
+                  className={`text-gray-500 text-sm mb-4 leading-relaxed bg-gray-50 px-4 py-3 rounded-lg border-l-2 border-blue-200 cursor-pointer select-none transition-all duration-300 hover:bg-gray-100 ${expandedAbstracts.has(report.id) ? "" : "line-clamp-1"
+                    }`}
                   title={expandedAbstracts.has(report.id) ? "Click to collapse" : "Click to expand"}
                 >
                   {report.description || report.abstract}
