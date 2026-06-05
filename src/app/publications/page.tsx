@@ -291,8 +291,13 @@ function PapersContent() {
 
   const getFullUrl = (path: string) => {
     if (!path) return "";
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL?.replace("/api", "") || "http://localhost:8080";
-    return `${baseUrl}${path}`;
+    if (path.startsWith("http://") || path.startsWith("https://")) return path;
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+    if (apiUrl) {
+      const baseUrl = apiUrl.replace("/api", "");
+      return `${baseUrl}${path}`;
+    }
+    return path;
   };
 
   const [expandedAbstracts, setExpandedAbstracts] = useState<Set<number | string>>(new Set());
@@ -569,8 +574,13 @@ function TechnicalReportsContent() {
 
   const getFullUrl = (path: string) => {
     if (!path) return "";
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL?.replace("/api", "") || "http://localhost:8080";
-    return `${baseUrl}${path}`;
+    if (path.startsWith("http://") || path.startsWith("https://")) return path;
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+    if (apiUrl) {
+      const baseUrl = apiUrl.replace("/api", "");
+      return `${baseUrl}${path}`;
+    }
+    return path;
   };
 
   if (loading)

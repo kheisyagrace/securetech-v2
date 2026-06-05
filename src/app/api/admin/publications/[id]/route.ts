@@ -32,6 +32,8 @@ export async function PUT(
             url = ?,
             description = ?,
             tags = ?,
+            pdf_path = ?,
+            bibtex_path = ?,
             updated_at = NOW()
             WHERE id = ?`,
             [
@@ -44,6 +46,8 @@ export async function PUT(
                 body.url,
                 body.description,
                 JSON.stringify(Array.isArray(body.tags) ? body.tags : []),
+                body.pdf_path || null,
+                body.bibtex_path || null,
                 pubId
             ]
         );

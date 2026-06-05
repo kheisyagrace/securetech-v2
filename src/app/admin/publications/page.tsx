@@ -108,10 +108,12 @@ function PapersTab() {
         title: "", authors: "", publication_type: "journal",
         year: new Date().getFullYear(), journal_name: "", journal_url: "",
         url: "", description: "", doi: "", abstract: "",
+        pdf_path: "", bibtex_path: "",
     });
 
     const [tags, setTags] = useState<string[]>([]);
     const [tagInput, setTagInput] = useState("");
+    const [saving, setSaving] = useState(false);
 
     const addTag = (value: string) => {
         const t = value.trim().toLowerCase();
@@ -137,11 +139,34 @@ function PapersTab() {
         }
     };
 
+    const uploadFile = async (file: File, type: string): Promise<string> => {
+        const uploadFormData = new FormData();
+        uploadFormData.append("file", file);
+        uploadFormData.append("type", type);
+
+        const res = await fetch("/api/admin/upload", {
+            method: "POST",
+            headers: { Authorization: `Bearer ${localStorage.getItem("access_token")}` },
+            body: uploadFormData,
+        });
+        const json = await res.json();
+        if (json.success && json.data?.url) {
+            return json.data.url;
+        } else {
+            throw new Error(json.error || "Upload failed");
+        }
+    };
+
     useEffect(() => { fetchData(); }, []);
 
     const handleCreate = () => {
         setEditingItem(null);
-        setFormData({ title: "", authors: "", publication_type: "journal", year: new Date().getFullYear(), journal_name: "", journal_url: "", url: "", description: "", doi: "", abstract: "" });
+        setFormData({
+            title: "", authors: "", publication_type: "journal",
+            year: new Date().getFullYear(), journal_name: "", journal_url: "",
+            url: "", description: "", doi: "", abstract: "",
+            pdf_path: "", bibtex_path: "",
+        });
         setTags([]);
         setTagInput("");
         setFiles({ pdf: null, bibtex: null });
@@ -156,6 +181,7 @@ function PapersTab() {
             journal_name: item.journal_name || "", journal_url: item.journal_url || "",
             url: item.url || "", description: item.description || "",
             doi: item.doi || "", abstract: item.abstract || "",
+            pdf_path: item.pdf_path || "", bibtex_path: item.bibtex_path || "",
         });
         setTags(Array.isArray(item.tags) ? item.tags : []);
         setTagInput("");
@@ -174,19 +200,48 @@ function PapersTab() {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        setSaving(true);
+
+        let pdfPath = formData.pdf_path;
+        let bibtexPath = formData.bibtex_path;
+
+        try {
+            if (files.pdf) {
+                pdfPath = await uploadFile(files.pdf, "publications");
+            }
+            if (files.bibtex) {
+                bibtexPath = await uploadFile(files.bibtex, "publications");
+            }
+        } catch (error: any) {
+            toast.error(error.message || "Failed to upload file(s)");
+            setSaving(false);
+            return;
+        }
+
         const endpoint = editingItem ? `/admin/publications/${editingItem.id}` : `/admin/publications`;
         const payload = {
             ...formData,
             year: Number(formData.year),
             authors: formData.authors ? formData.authors.split(",").map((s: string) => s.trim()) : [],
             tags,
+            pdf_path: pdfPath,
+            bibtex_path: bibtexPath,
         };
 
         try {
             const result = editingItem ? await api.put(endpoint, payload) : await api.post(endpoint, payload);
-            if (result.success) { setOpenModal(false); toast.success(editingItem ? "Publication updated successfully" : "Publication created successfully"); fetchData(); }
-            else toast.error(result.error || "Failed to save publication");
-        } catch (error: any) { toast.error(error.message || "Failed to save publication"); }
+            if (result.success) { 
+                setOpenModal(false); 
+                toast.success(editingItem ? "Publication updated successfully" : "Publication created successfully"); 
+                fetchData(); 
+            } else { 
+                toast.error(result.error || "Failed to save publication"); 
+            }
+        } catch (error: any) { 
+            toast.error(error.message || "Failed to save publication"); 
+        } finally {
+            setSaving(false);
+        }
     };
 
     if (loading) return <div className="text-center py-20 text-gray-400">Loading publications...</div>;
@@ -281,16 +336,44 @@ function PapersTab() {
                             <div className="grid grid-cols-2 gap-4 border-t pt-4">
                                 <div>
                                     <label className="block text-sm font-medium mb-1">Upload PDF (Optional)</label>
-                                    <input type="file" accept=".pdf" onChange={e => setFiles({ ...files, pdf: e.target.files?.[0] || null })} className="w-full text-sm" />
+                                    {formData.pdf_path && (
+                                        <div className="flex items-center gap-2 mb-2 text-xs text-green-600 bg-green-50 p-2 rounded border border-green-200">
+                                            <span className="truncate max-w-[200px]">Existing: {formData.pdf_path.split('/').pop()}</span>
+                                            <button 
+                                                type="button" 
+                                                onClick={() => setFormData({ ...formData, pdf_path: "" })}
+                                                className="text-red-500 hover:text-red-700 font-bold ml-auto"
+                                                title="Delete file reference"
+                                                disabled={saving}
+                                            >
+                                                Remove
+                                            </button>
+                                        </div>
+                                    )}
+                                    <input type="file" accept=".pdf" onChange={e => setFiles({ ...files, pdf: e.target.files?.[0] || null })} className="w-full text-sm" disabled={saving} />
                                 </div>
                                 <div>
                                     <label className="block text-sm font-medium mb-1">Upload BibTeX (Optional)</label>
-                                    <input type="file" accept=".bib,.txt" onChange={e => setFiles({ ...files, bibtex: e.target.files?.[0] || null })} className="w-full text-sm" />
+                                    {formData.bibtex_path && (
+                                        <div className="flex items-center gap-2 mb-2 text-xs text-blue-600 bg-blue-50 p-2 rounded border border-blue-200">
+                                            <span className="truncate max-w-[200px]">Existing: {formData.bibtex_path.split('/').pop()}</span>
+                                            <button 
+                                                type="button" 
+                                                onClick={() => setFormData({ ...formData, bibtex_path: "" })}
+                                                className="text-red-500 hover:text-red-700 font-bold ml-auto"
+                                                title="Delete file reference"
+                                                disabled={saving}
+                                            >
+                                                Remove
+                                            </button>
+                                        </div>
+                                    )}
+                                    <input type="file" accept=".bib,.txt" onChange={e => setFiles({ ...files, bibtex: e.target.files?.[0] || null })} className="w-full text-sm" disabled={saving} />
                                 </div>
                             </div>
                             <div className="flex justify-end gap-3 mt-6">
-                                <Button variant="outline" type="button" onClick={() => setOpenModal(false)}>Cancel</Button>
-                                <Button variant="solid" type="submit">Save</Button>
+                                <Button variant="outline" type="button" onClick={() => setOpenModal(false)} disabled={saving}>Cancel</Button>
+                                <Button variant="solid" type="submit" disabled={saving}>{saving ? "Saving..." : "Save"}</Button>
                             </div>
                         </form>
                     </div>

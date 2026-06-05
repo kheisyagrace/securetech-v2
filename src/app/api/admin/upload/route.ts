@@ -22,11 +22,21 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        // Validate file type
-        const allowedTypes = ["image/jpeg", "image/jpg", "image/png", "image/svg+xml", "image/webp"];
-        if (!allowedTypes.includes(file.type)) {
+        // Validate file type and extension
+        const originalName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_");
+        const ext = path.extname(originalName).toLowerCase();
+        
+        const allowedExtensions = [".jpg", ".jpeg", ".png", ".svg", ".webp", ".pdf", ".bib", ".txt", ".doc", ".docx"];
+        const allowedTypes = [
+            "image/jpeg", "image/jpg", "image/png", "image/svg+xml", "image/webp",
+            "application/pdf", 
+            "text/plain", "application/x-bibtex", "application/octet-stream",
+            "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        ];
+
+        if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(ext)) {
             return Response.json(
-                { success: false, error: "Invalid file type. Only images are allowed." },
+                { success: false, error: "Invalid file type. Only images and documents (PDF, BibTeX, Word, Text) are allowed." },
                 { status: 400 }
             );
         }
@@ -42,7 +52,6 @@ export async function POST(request: NextRequest) {
 
         // Generate unique filename
         const timestamp = Date.now();
-        const originalName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_");
         const filename = `${timestamp}_${originalName}`;
 
         // Determine upload directory based on form data type

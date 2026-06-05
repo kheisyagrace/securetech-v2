@@ -39,8 +39,8 @@ export async function POST(request: NextRequest) {
 
         await query(
             `INSERT INTO publications
-            (title, authors, publication_type, year, journal_name, journal_url, url, description, tags, created_at, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
+            (title, authors, publication_type, year, journal_name, journal_url, url, description, tags, pdf_path, bibtex_path, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
             [
                 body.title,
                 JSON.stringify(authors),
@@ -50,7 +50,9 @@ export async function POST(request: NextRequest) {
                 body.journal_url,
                 body.url,
                 body.description,
-                JSON.stringify(tags)
+                JSON.stringify(tags),
+                body.pdf_path || null,
+                body.bibtex_path || null
             ]
         );
 
