@@ -8,7 +8,8 @@ import {
   Layers,
   Zap,
   ArrowRight,
-  MonitorSmartphone
+  MonitorSmartphone,
+  Shield
 } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
@@ -24,6 +25,7 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   leaf: Leaf,
   layers: Layers,
   zap: Zap,
+  shield: Shield,
 };
 
 import Image from "next/image";
@@ -161,10 +163,10 @@ export default function Home() {
               };
 
               return (
-                <FadeIn key={theme.id} delay={index * 100} direction="up">
+                <FadeIn key={theme.id} delay={index * 100} direction="up" className="h-full">
                   <div
                     onClick={handleClick}
-                    className="group cursor-pointer"
+                    className="group cursor-pointer h-full"
                   >
                     <Card
                       className="
