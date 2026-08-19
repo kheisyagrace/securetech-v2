@@ -71,14 +71,27 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="
-      sticky top-0 z-50
-      bg-white/70
-      backdrop-blur-md
-      supports-backdrop-filter:bg-white/50
-      border-b border-white/20
-      shadow-sm
-    ">
+    <div className="sticky top-0 z-50">
+      <div className="bg-gradient-to-r from-teal-600 to-emerald-600 text-white px-4 py-2.5 flex items-center justify-center text-sm font-medium shadow-sm flex-wrap">
+        <div>
+            <span className="mr-2">🎓</span>
+            <span className="hidden sm:inline">Take your expertise to the next level. </span> 
+            100% Scholarship available for Master in AI Cybersecurity! 
+        </div>
+        <Link 
+            href="/education#ai-scholarship" 
+            className="inline-flex items-center justify-center bg-white text-teal-700 px-3 py-1 rounded-full text-xs font-bold shadow hover:bg-teal-50 hover:text-teal-800 transition-colors ml-3"
+        >
+            Apply Now
+        </Link>
+      </div>
+      <nav className="
+        bg-white/80
+        backdrop-blur-md
+        supports-backdrop-filter:bg-white/50
+        border-b border-slate-200
+        shadow-sm
+      ">
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
@@ -262,5 +275,6 @@ export default function Navbar() {
         </div>
       </div>
     </nav>
+    </div>
   );
 }

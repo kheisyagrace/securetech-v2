@@ -118,10 +118,100 @@ export default function EducationPage() {
                 </div>
             </section>
 
-            {/* Scholarship Banner Section */}
-            <section className="px-6 md:px-16 py-12">
+            {/* AI Cybersecurity Banner Section */}
+            <section id="ai-scholarship" className="px-6 md:px-16 py-12 pb-6 scroll-mt-[20vh]">
                 <div className="max-w-6xl mx-auto">
-                    <div className="relative flex flex-col lg:flex-row rounded-3xl overflow-hidden border border-slate-200 bg-gradient-to-br from-slate-50 via-blue-50/40 to-violet-50/50 shadow-sm">
+                    <div className="relative flex flex-col lg:flex-row rounded-3xl overflow-hidden border border-slate-200 bg-gradient-to-br from-slate-50 via-teal-50/40 to-emerald-50/50 shadow-sm">
+
+                        {/* Decorative blobs */}
+                        <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-teal-200/20 blur-3xl pointer-events-none" />
+                        <div className="absolute bottom-0 left-0 w-56 h-56 rounded-full bg-emerald-200/20 blur-3xl pointer-events-none" />
+
+                        {/* Right Content (appears on left in row-reverse) */}
+                        <div className="relative z-10 flex flex-col justify-center p-10 md:p-14 lg:w-1/2">
+
+                            {/* Badges */}
+                            <div className="flex flex-wrap gap-2 mb-6">
+                                <Badge className="bg-teal-100 text-teal-700 border border-teal-200 hover:bg-teal-100 rounded-full px-3 py-1 text-xs font-medium tracking-wide uppercase">
+                                    100% Scholarship
+                                </Badge>
+                                <Badge className="bg-teal-100 text-teal-700 border border-teal-200 hover:bg-teal-100 rounded-full px-3 py-1 text-xs font-medium tracking-wide uppercase">
+                                    Monthly Stipend
+                                </Badge>
+                                <Badge className="bg-emerald-100 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 rounded-full px-3 py-1 text-xs font-medium tracking-wide uppercase">
+                                    Sep 2026 Intake
+                                </Badge>
+                            </div>
+
+                            {/* Heading */}
+                            <h2 className="font-serif text-3xl md:text-4xl font-bold text-slate-800 leading-snug mb-3">
+                                Software Engineer ready to master AI and lead in Cybersecurity?
+                            </h2>
+
+                            {/* Subtitle */}
+                            <p className="text-slate-500 text-base md:text-lg font-light mb-8 leading-relaxed">
+                                Master of Information Technology (MIT) program with a groundbreaking focus in{" "}
+                                <span className="text-slate-700 font-medium">Artificial Intelligence for Cybersecurity</span>.
+                            </p>
+
+                            {/* Eligibility card */}
+                            <div className="relative bg-white/70 backdrop-blur-sm border border-slate-200 rounded-2xl px-7 py-6 mb-8">
+                                {/* Left accent bar */}
+                                <div className="absolute left-0 top-5 bottom-5 w-[3px] rounded-r-full bg-gradient-to-b from-teal-300 to-emerald-300" />
+
+                                <p className="text-[10px] font-semibold tracking-[0.12em] uppercase text-slate-400 mb-4">
+                                    Who Can Apply
+                                </p>
+
+                                <ul className="space-y-3 mb-5">
+                                    {[
+                                        "Bachelor's degree in Computer Science or Engineering",
+                                        "Minimum 2 years of relevant work experience (preferred)",
+                                        "Strong academic background (GPA ≥ 3.2)",
+                                        "Successfully pass the Entrance Exam and Interview"
+                                    ].map((item) => (
+                                        <li key={item} className="flex items-start gap-3 text-slate-600 text-sm font-light leading-relaxed">
+                                            <CheckCircle2 className="w-4 h-4 text-teal-500 shrink-0 mt-0.5" />
+                                            {item}
+                                        </li>
+                                    ))}
+                                </ul>
+
+                                <div className="flex items-center gap-2 pt-4 border-t border-slate-100 text-xs text-slate-400">
+                                    <Clock className="w-3.5 h-3.5" />
+                                    Program Duration:{" "}
+                                    <span className="text-slate-600 font-medium">1.5 Years</span>
+                                </div>
+                            </div>
+
+                            {/* CTA */}
+                            <a
+                                href="https://info.sgu.ac.id/sgu-softscheck"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 w-fit bg-gradient-to-r bg-teal-500 text-white text-sm font-medium px-7 py-3.5 rounded-full shadow-md shadow-emerald-200/50 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-200/60"
+                            >
+                                Register Now
+                                <ArrowRight className="w-4 h-4" />
+                            </a>
+                        </div>
+
+                        {/* Image Banner Panel */}
+                        <div className="relative z-10 hidden lg:flex lg:w-1/2 p-6 bg-white border-l border-slate-200 justify-center items-center">
+                            <img
+                                src="/images/beasiswaSGU.jpg"
+                                alt="AI Cybersecurity Scholarship Banner"
+                                className="w-full h-auto object-contain rounded-2xl shadow-sm transition-transform duration-500 hover:scale-[1.02]"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Scholarship Banner Section */}
+            <section className="px-6 md:px-16 pb-12">
+                <div className="max-w-6xl mx-auto">
+                    <div className="relative flex flex-col lg:flex-row rounded-3xl overflow-hidden border border-slate-200 bg-gradient-to-br from-slate-50 via-blue-50/40 to-violet-50/50 shadow-sm mt-4">
 
                         {/* Decorative blobs */}
                         <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-sky-200/20 blur-3xl pointer-events-none" />
@@ -165,6 +255,7 @@ export default function EducationPage() {
                                         "Bachelor's degree in Computer Science or Engineering",
                                         "Minimum 2 years of relevant work experience (preferred)",
                                         "Strong academic background (GPA ≥ 3.2)",
+                                        "Successfully pass the Entrance Exam and Interview"
                                     ].map((item) => (
                                         <li key={item} className="flex items-start gap-3 text-slate-600 text-sm font-light leading-relaxed">
                                             <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
