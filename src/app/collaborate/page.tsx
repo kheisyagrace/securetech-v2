@@ -467,6 +467,7 @@ export default function CollaboratePage() {
             <Modal
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
+                title="Join Our Research Network"
             >
                 <div className="p-6">
                     <h2 className="font-serif text-2xl mb-4">Join Our Research Network</h2>
