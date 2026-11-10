@@ -195,15 +195,15 @@ export default function AdminCollaboratePage() {
     const handleEditPartnership = (item: UniversityPartnership) => {
         setEditingPartnership(item);
         setPartnershipForm({
-            university_name: item.university_name,
-            country: item.country,
-            description: item.description,
-            collaboration_type: item.collaboration_type,
-            start_year: item.start_year,
+            university_name: item.university_name || "",
+            country: item.country || "",
+            description: item.description || "",
+            collaboration_type: item.collaboration_type || "Research",
+            start_year: item.start_year || new Date().getFullYear(),
             end_year: item.end_year,
-            projects_count: item.projects_count,
-            is_active: item.is_active,
-            is_featured: item.is_featured,
+            projects_count: item.projects_count || 0,
+            is_active: Boolean(item.is_active),
+            is_featured: Boolean(item.is_featured),
         });
         setLogoFile(null);
         setLogoPreview(item.logo_url || "");
@@ -432,7 +432,7 @@ export default function AdminCollaboratePage() {
                                     <div>
                                         <label className="block text-sm font-medium mb-1">Title</label>
                                         <input
-                                            value={sectionForm.title}
+                                            value={sectionForm.title || ""}
                                             onChange={e => setSectionForm({ ...sectionForm, title: e.target.value })}
                                             className="w-full border p-2 rounded"
                                         />
@@ -440,7 +440,7 @@ export default function AdminCollaboratePage() {
                                     <div>
                                         <label className="block text-sm font-medium mb-1">Subtitle</label>
                                         <input
-                                            value={sectionForm.subtitle}
+                                            value={sectionForm.subtitle || ""}
                                             onChange={e => setSectionForm({ ...sectionForm, subtitle: e.target.value })}
                                             className="w-full border p-2 rounded"
                                         />
@@ -448,7 +448,7 @@ export default function AdminCollaboratePage() {
                                     <div>
                                         <label className="block text-sm font-medium mb-1">Content (HTML)</label>
                                         <textarea
-                                            value={sectionForm.content}
+                                            value={sectionForm.content || ""}
                                             onChange={e => setSectionForm({ ...sectionForm, content: e.target.value })}
                                             className="w-full border p-2 rounded h-40 font-mono text-sm"
                                         />
@@ -651,7 +651,7 @@ export default function AdminCollaboratePage() {
                                 <label className="block text-sm font-medium mb-1">University Name *</label>
                                 <input
                                     required
-                                    value={partnershipForm.university_name}
+                                    value={partnershipForm.university_name || ""}
                                     onChange={e => setPartnershipForm({ ...partnershipForm, university_name: e.target.value })}
                                     className="w-full border p-2 rounded"
                                 />
@@ -660,7 +660,7 @@ export default function AdminCollaboratePage() {
                                 <div>
                                     <label className="block text-sm font-medium mb-1">Country</label>
                                     <input
-                                        value={partnershipForm.country}
+                                        value={partnershipForm.country || ""}
                                         onChange={e => setPartnershipForm({ ...partnershipForm, country: e.target.value })}
                                         className="w-full border p-2 rounded"
                                     />
@@ -668,7 +668,7 @@ export default function AdminCollaboratePage() {
                                 <div>
                                     <label className="block text-sm font-medium mb-1">Collaboration Type</label>
                                     <input
-                                        value={partnershipForm.collaboration_type}
+                                        value={partnershipForm.collaboration_type || ""}
                                         onChange={e => setPartnershipForm({ ...partnershipForm, collaboration_type: e.target.value })}
                                         className="w-full border p-2 rounded"
                                     />
@@ -689,7 +689,7 @@ export default function AdminCollaboratePage() {
                                     <input
                                         type="number"
                                         placeholder="Ongoing"
-                                        value={partnershipForm.end_year || ""}
+                                        value={partnershipForm.end_year ?? ""}
                                         onChange={e => setPartnershipForm({ ...partnershipForm, end_year: e.target.value ? parseInt(e.target.value) : null })}
                                         className="w-full border p-2 rounded"
                                     />
@@ -698,7 +698,7 @@ export default function AdminCollaboratePage() {
                                     <label className="block text-sm font-medium mb-1">Projects Count</label>
                                     <input
                                         type="number"
-                                        value={partnershipForm.projects_count}
+                                        value={partnershipForm.projects_count ?? 0}
                                         onChange={e => setPartnershipForm({ ...partnershipForm, projects_count: parseInt(e.target.value) || 0 })}
                                         className="w-full border p-2 rounded"
                                     />
@@ -707,7 +707,7 @@ export default function AdminCollaboratePage() {
                             <div>
                                 <label className="block text-sm font-medium mb-1">Description</label>
                                 <textarea
-                                    value={partnershipForm.description}
+                                    value={partnershipForm.description || ""}
                                     onChange={e => setPartnershipForm({ ...partnershipForm, description: e.target.value })}
                                     className="w-full border p-2 rounded h-24"
                                 />
@@ -792,7 +792,7 @@ export default function AdminCollaboratePage() {
                                 <label className="block text-sm font-medium mb-1">Partner Name *</label>
                                 <input
                                     required
-                                    value={partnerForm.name}
+                                    value={partnerForm.name || ""}
                                     onChange={e => setPartnerForm({ ...partnerForm, name: e.target.value })}
                                     className="w-full border p-2 rounded"
                                     placeholder="e.g. BSSN or PT ACSI"
@@ -803,7 +803,7 @@ export default function AdminCollaboratePage() {
                                 <div>
                                     <label className="block text-sm font-medium mb-1">Website URL</label>
                                     <input
-                                        value={partnerForm.website_url}
+                                        value={partnerForm.website_url || ""}
                                         onChange={e => setPartnerForm({ ...partnerForm, website_url: e.target.value })}
                                         className="w-full border p-2 rounded"
                                         placeholder="https://..."
@@ -813,7 +813,7 @@ export default function AdminCollaboratePage() {
                                     <label className="block text-sm font-medium mb-1">Display Order</label>
                                     <input
                                         type="number"
-                                        value={partnerForm.order_index}
+                                        value={partnerForm.order_index ?? 0}
                                         onChange={e => setPartnerForm({ ...partnerForm, order_index: parseInt(e.target.value) || 0 })}
                                         className="w-full border p-2 rounded"
                                     />
@@ -823,7 +823,7 @@ export default function AdminCollaboratePage() {
                             <div>
                                 <label className="block text-sm font-medium mb-1">Description (Optional)</label>
                                 <textarea
-                                    value={partnerForm.description}
+                                    value={partnerForm.description || ""}
                                     onChange={e => setPartnerForm({ ...partnerForm, description: e.target.value })}
                                     className="w-full border p-2 rounded h-20"
                                     placeholder="Brief info about the partner"
