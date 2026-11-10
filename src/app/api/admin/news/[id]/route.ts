@@ -83,3 +83,14 @@ export async function DELETE(
         return serverErrorResponse(error);
     }
 }
+
+export async function POST(
+    request: NextRequest,
+    context: { params: Promise<{ id: string }> }
+) {
+    const override = request.headers.get("x-http-method-override") || request.nextUrl.searchParams.get("_method");
+    if (override?.toUpperCase() === "DELETE") {
+        return DELETE(request, context);
+    }
+    return PUT(request, context);
+}

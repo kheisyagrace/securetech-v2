@@ -49,3 +49,10 @@ export async function PUT(
         return serverErrorResponse(error);
     }
 }
+
+export async function POST(
+    request: NextRequest,
+    context: { params: Promise<{ type: string }> }
+) {
+    return PUT(request, context);
+}

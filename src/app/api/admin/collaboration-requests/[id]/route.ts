@@ -36,3 +36,10 @@ export async function PUT(
         return serverErrorResponse(error);
     }
 }
+
+export async function POST(
+    request: NextRequest,
+    context: { params: Promise<{ id: string }> }
+) {
+    return PUT(request, context);
+}

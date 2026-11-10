@@ -101,6 +101,11 @@ export async function authFetch<T = unknown>(
 }
 
 
+function appendMethodParam(endpoint: string, method: string): string {
+    const separator = endpoint.includes("?") ? "&" : "?";
+    return `${endpoint}${separator}_method=${method}`;
+}
+
 // Shorthand methods
 const api = {
     get: <T = unknown>(endpoint: string) => authFetch<T>(endpoint, { method: "GET" }),
@@ -117,11 +122,20 @@ const api = {
             headers: {},
         }),
     put: <T = unknown>(endpoint: string, body: unknown) =>
-        authFetch<T>(endpoint, {
-            method: "PUT",
+        authFetch<T>(appendMethodParam(endpoint, "PUT"), {
+            method: "POST",
+            headers: {
+                "X-HTTP-Method-Override": "PUT",
+            },
             body: JSON.stringify(body),
         }),
-    delete: <T = unknown>(endpoint: string) => authFetch<T>(endpoint, { method: "DELETE" }),
+    delete: <T = unknown>(endpoint: string) =>
+        authFetch<T>(appendMethodParam(endpoint, "DELETE"), {
+            method: "POST",
+            headers: {
+                "X-HTTP-Method-Override": "DELETE",
+            },
+        }),
 };
 
 export default api;

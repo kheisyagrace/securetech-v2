@@ -211,3 +211,14 @@ export async function DELETE(
         );
     }
 }
+
+export async function POST(
+    request: NextRequest,
+    props: { params: Promise<{ id: string }> }
+) {
+    const override = request.headers.get("x-http-method-override") || request.nextUrl.searchParams.get("_method");
+    if (override?.toUpperCase() === "DELETE") {
+        return DELETE(request, props);
+    }
+    return PUT(request, props);
+}
