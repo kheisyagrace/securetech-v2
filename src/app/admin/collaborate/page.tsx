@@ -6,7 +6,7 @@ import DataTable from "@/components/admin/DataTable";
 import Button from "@/components/ui/Button";
 import { toast } from "sonner";
 import api from "@/lib/api";
-import { Save, Building2, FileText, Inbox, X } from "lucide-react";
+import { Save, Building2, FileText, Inbox, X, Landmark, Briefcase } from "lucide-react";
 
 interface CollaborateSection {
     id: number;
@@ -32,6 +32,17 @@ interface UniversityPartnership {
     is_featured: boolean;
 }
 
+interface PartnerItem {
+    id: number;
+    name: string;
+    partner_type: string;
+    logo_url: string;
+    website_url?: string;
+    description?: string;
+    is_active: boolean;
+    order_index: number;
+}
+
 interface CollaborationRequest {
     id: number;
     name: string;
@@ -44,12 +55,14 @@ interface CollaborationRequest {
     created_at: string;
 }
 
-type TabType = "sections" | "partnerships" | "requests";
+type TabType = "sections" | "government" | "industry" | "partnerships" | "requests";
 
 export default function AdminCollaboratePage() {
     const [activeTab, setActiveTab] = useState<TabType>("sections");
     const [sections, setSections] = useState<CollaborateSection[]>([]);
     const [partnerships, setPartnerships] = useState<UniversityPartnership[]>([]);
+    const [govPartners, setGovPartners] = useState<PartnerItem[]>([]);
+    const [industryPartners, setIndustryPartners] = useState<PartnerItem[]>([]);
     const [requests, setRequests] = useState<CollaborationRequest[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -62,7 +75,7 @@ export default function AdminCollaboratePage() {
         is_published: true,
     });
 
-    // Partnership modal
+    // Partnership modal (University)
     const [partnershipModal, setPartnershipModal] = useState(false);
     const [editingPartnership, setEditingPartnership] = useState<UniversityPartnership | null>(null);
     const [partnershipForm, setPartnershipForm] = useState({
@@ -76,17 +89,32 @@ export default function AdminCollaboratePage() {
         is_active: true,
         is_featured: false,
     });
-
-    // Logo upload state
     const [logoFile, setLogoFile] = useState<File | null>(null);
     const [logoPreview, setLogoPreview] = useState<string>("");
 
+    // General Partner modal (Government / Industry)
+    const [partnerModal, setPartnerModal] = useState(false);
+    const [partnerTypeTarget, setPartnerTypeTarget] = useState<"government" | "industry">("government");
+    const [editingPartner, setEditingPartner] = useState<PartnerItem | null>(null);
+    const [partnerForm, setPartnerForm] = useState({
+        name: "",
+        partner_type: "government",
+        website_url: "",
+        description: "",
+        order_index: 0,
+        is_active: true,
+    });
+    const [partnerLogoFile, setPartnerLogoFile] = useState<File | null>(null);
+    const [partnerLogoPreview, setPartnerLogoPreview] = useState<string>("");
+
     const fetchData = async () => {
         try {
-            const [sectionsRes, partnershipsRes, requestsResult] = await Promise.all([
+            const [sectionsRes, partnershipsRes, requestsResult, govRes, indRes] = await Promise.all([
                 api.get<CollaborateSection[]>('/collaborate-page'),
                 api.get<UniversityPartnership[]>('/university-partnerships?all=true'),
                 api.get<CollaborationRequest[]>('/admin/collaboration-requests'),
+                api.get<PartnerItem[]>('/admin/partners?type=government'),
+                api.get<PartnerItem[]>('/admin/partners?type=industry'),
             ]);
 
             if (sectionsRes.success && sectionsRes.data) {
@@ -101,6 +129,14 @@ export default function AdminCollaboratePage() {
                 setRequests(requestsResult.data);
             } else {
                 setRequests([]);
+            }
+
+            if (govRes.success && govRes.data) {
+                setGovPartners(govRes.data);
+            }
+
+            if (indRes.success && indRes.data) {
+                setIndustryPartners(indRes.data);
             }
         } catch (error) {
             console.error("Failed to fetch data:", error);
@@ -137,7 +173,7 @@ export default function AdminCollaboratePage() {
         }
     };
 
-    // Partnership handlers
+    // Partnership handlers (University)
     const handleCreatePartnership = () => {
         setEditingPartnership(null);
         setPartnershipForm({
@@ -179,7 +215,6 @@ export default function AdminCollaboratePage() {
 
         let logoUrl = logoPreview;
 
-        // Upload logo if new file selected
         if (logoFile) {
             const formData = new FormData();
             formData.append('file', logoFile);
@@ -219,10 +254,99 @@ export default function AdminCollaboratePage() {
     };
 
     const handleDeletePartnership = async (item: UniversityPartnership) => {
-        if (!confirm("Delete this partnership?")) return;
+        if (!confirm(`Delete ${item.university_name}?`)) return;
         const result = await api.delete(`/admin/university-partnerships/${item.id}`);
         if (result.success) {
             toast.success("Partnership deleted");
+            fetchData();
+        } else {
+            toast.error(result.error || "Failed to delete");
+        }
+    };
+
+    // Government & Industry Partner handlers
+    const handleCreatePartner = (type: "government" | "industry") => {
+        setEditingPartner(null);
+        setPartnerTypeTarget(type);
+        const currentList = type === "government" ? govPartners : industryPartners;
+        setPartnerForm({
+            name: "",
+            partner_type: type,
+            website_url: "",
+            description: "",
+            order_index: currentList.length + 1,
+            is_active: true,
+        });
+        setPartnerLogoFile(null);
+        setPartnerLogoPreview("");
+        setPartnerModal(true);
+    };
+
+    const handleEditPartner = (item: PartnerItem) => {
+        setEditingPartner(item);
+        setPartnerTypeTarget(item.partner_type as "government" | "industry");
+        setPartnerForm({
+            name: item.name,
+            partner_type: item.partner_type,
+            website_url: item.website_url || "",
+            description: item.description || "",
+            order_index: item.order_index || 0,
+            is_active: item.is_active,
+        });
+        setPartnerLogoFile(null);
+        setPartnerLogoPreview(item.logo_url || "");
+        setPartnerModal(true);
+    };
+
+    const handleSavePartner = async (e: React.FormEvent) => {
+        e.preventDefault();
+
+        let logoUrl = partnerLogoPreview;
+
+        if (partnerLogoFile) {
+            const formData = new FormData();
+            formData.append('file', partnerLogoFile);
+            formData.append('type', 'partner-industry');
+
+            const uploadResult = await api.postForm<{ url: string }>('/admin/upload', formData);
+            if (uploadResult.success && uploadResult.data) {
+                logoUrl = uploadResult.data.url;
+            } else {
+                toast.error(uploadResult.error || "Failed to upload logo");
+                return;
+            }
+        }
+
+        const payload = {
+            ...partnerForm,
+            partner_type: partnerTypeTarget,
+            logo_url: logoUrl,
+        };
+
+        const endpoint = editingPartner
+            ? `/admin/partners/${editingPartner.id}`
+            : `/admin/partners`;
+
+        const result = editingPartner
+            ? await api.put(endpoint, payload)
+            : await api.post(endpoint, payload);
+
+        if (result.success) {
+            toast.success(editingPartner ? "Partner updated" : "Partner created");
+            setPartnerModal(false);
+            setPartnerLogoFile(null);
+            setPartnerLogoPreview("");
+            fetchData();
+        } else {
+            toast.error(result.error || "Failed to save partner");
+        }
+    };
+
+    const handleDeletePartner = async (item: PartnerItem) => {
+        if (!confirm(`Delete ${item.name}?`)) return;
+        const result = await api.delete(`/admin/partners/${item.id}`);
+        if (result.success) {
+            toast.success("Partner deleted");
             fetchData();
         } else {
             toast.error(result.error || "Failed to delete");
@@ -244,6 +368,8 @@ export default function AdminCollaboratePage() {
 
     const tabs = [
         { id: "sections" as TabType, label: "Page Sections", icon: FileText },
+        { id: "government" as TabType, label: "Government Partners", icon: Landmark },
+        { id: "industry" as TabType, label: "Industry Partners", icon: Briefcase },
         { id: "partnerships" as TabType, label: "University Partnerships", icon: Building2 },
         { id: "requests" as TabType, label: "Collaboration Requests", icon: Inbox },
     ];
@@ -253,14 +379,14 @@ export default function AdminCollaboratePage() {
             <h1 className="font-serif text-3xl mb-8">Collaborate Page Management</h1>
 
             {/* Tabs */}
-            <div className="flex gap-2 mb-8 border-b">
+            <div className="flex gap-2 mb-8 border-b overflow-x-auto">
                 {tabs.map(tab => {
                     const Icon = tab.icon;
                     return (
                         <button
                             key={tab.id}
                             onClick={() => setActiveTab(tab.id)}
-                            className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition-colors ${activeTab === tab.id
+                            className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 whitespace-nowrap transition-colors ${activeTab === tab.id
                                 ? "border-accent text-accent"
                                 : "border-transparent text-gray-500 hover:text-gray-700"
                                 }`}
@@ -288,14 +414,17 @@ export default function AdminCollaboratePage() {
                                     Edit Section
                                 </Button>
                             </div>
-                            <p className="text-gray-500 text-sm">{section.subtitle || "(No subtitle)"}</p>
+                            <p className="text-gray-500 text-sm mb-2">{section.subtitle || "(No subtitle)"}</p>
+                            <span className={`inline-block px-2 py-0.5 rounded text-xs ${section.is_published ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}`}>
+                                {section.is_published ? 'Published' : 'Hidden'}
+                            </span>
                         </div>
                     ))}
 
                     {/* Section Edit Modal */}
                     {editingSection && (
                         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm">
-                            <div className="bg-white p-8 rounded-lg shadow-xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                            <div className="bg-white p-8 rounded-lg shadow-xl w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
                                 <h2 className="text-xl font-serif mb-6">
                                     Edit Section: {editingSection.section_type}
                                 </h2>
@@ -347,7 +476,93 @@ export default function AdminCollaboratePage() {
                 </div>
             )}
 
-            {/* Partnerships Tab */}
+            {/* Government Partners Tab */}
+            {activeTab === "government" && (
+                <DataTable
+                    title="Government Partners"
+                    data={govPartners}
+                    columns={[
+                        {
+                            header: "Logo",
+                            accessorKey: "logo_url",
+                            cell: (item) => (
+                                <div className="relative w-12 h-12 bg-black/5 rounded p-1 flex items-center justify-center">
+                                    {item.logo_url ? (
+                                        <Image
+                                            src={item.logo_url.startsWith('/uploads/') ? `/api${item.logo_url}` : item.logo_url}
+                                            alt={item.name}
+                                            fill
+                                            className="object-contain p-1"
+                                        />
+                                    ) : (
+                                        <Landmark size={20} className="text-gray-400" />
+                                    )}
+                                </div>
+                            )
+                        },
+                        { header: "Partner Name", accessorKey: "name" },
+                        { header: "Website", accessorKey: "website_url" },
+                        { header: "Order", accessorKey: "order_index" },
+                        {
+                            header: "Status",
+                            accessorKey: "is_active",
+                            cell: (item) => (
+                                <span className={`px-2 py-1 rounded text-xs ${item.is_active ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}`}>
+                                    {item.is_active ? 'Active' : 'Inactive'}
+                                </span>
+                            )
+                        }
+                    ]}
+                    onCreate={() => handleCreatePartner("government")}
+                    onEdit={handleEditPartner}
+                    onDelete={handleDeletePartner}
+                />
+            )}
+
+            {/* Industry Partners Tab */}
+            {activeTab === "industry" && (
+                <DataTable
+                    title="Industry Partners"
+                    data={industryPartners}
+                    columns={[
+                        {
+                            header: "Logo",
+                            accessorKey: "logo_url",
+                            cell: (item) => (
+                                <div className="relative w-12 h-12 bg-black/5 rounded p-1 flex items-center justify-center">
+                                    {item.logo_url ? (
+                                        <Image
+                                            src={item.logo_url.startsWith('/uploads/') ? `/api${item.logo_url}` : item.logo_url}
+                                            alt={item.name}
+                                            fill
+                                            className="object-contain p-1"
+                                        />
+                                    ) : (
+                                        <Briefcase size={20} className="text-gray-400" />
+                                    )}
+                                </div>
+                            )
+                        },
+                        { header: "Partner Name", accessorKey: "name" },
+                        { header: "Website", accessorKey: "website_url" },
+                        { header: "Order", accessorKey: "order_index" },
+                        {
+                            header: "Status",
+                            accessorKey: "is_active",
+                            cell: (item) => (
+                                <span className={`px-2 py-1 rounded text-xs ${item.is_active ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}`}>
+                                    {item.is_active ? 'Active' : 'Inactive'}
+                                </span>
+                            )
+                        }
+                    ]}
+                    onCreate={() => handleCreatePartner("industry")}
+                    onEdit={handleEditPartner}
+                    onDelete={handleDeletePartner}
+                />
+            )}
+
+            {/* University Partnerships Tab */}
             {activeTab === "partnerships" && (
                 <DataTable
                     title="University Partnerships"
@@ -424,12 +639,12 @@ export default function AdminCollaboratePage() {
                 </div>
             )}
 
-            {/* Partnership Modal */}
+            {/* University Partnership Modal */}
             {partnershipModal && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm">
-                    <div className="bg-white p-8 rounded-lg shadow-xl w-full mx-4">
+                    <div className="bg-white p-8 rounded-lg shadow-xl w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
                         <h2 className="text-xl font-serif mb-6">
-                            {editingPartnership ? "Edit Partnership" : "New Partnership"}
+                            {editingPartnership ? "Edit University Partnership" : "New University Partnership"}
                         </h2>
                         <form onSubmit={handleSavePartnership} className="space-y-4">
                             <div>
@@ -451,93 +666,88 @@ export default function AdminCollaboratePage() {
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium mb-1">Type</label>
-                                    <select
+                                    <label className="block text-sm font-medium mb-1">Collaboration Type</label>
+                                    <input
                                         value={partnershipForm.collaboration_type}
                                         onChange={e => setPartnershipForm({ ...partnershipForm, collaboration_type: e.target.value })}
-                                        className="w-full border p-2 rounded bg-white"
-                                    >
-                                        <option value="Research">Research</option>
-                                        <option value="Exchange">Exchange</option>
-                                        <option value="Joint Program">Joint Program</option>
-                                        <option value="Industry">Industry</option>
-                                    </select>
+                                        className="w-full border p-2 rounded"
+                                    />
                                 </div>
-                            </div>
-
-                            {/* Logo Upload */}
-                            <div>
-                                <label className="block text-sm font-medium mb-1">University Logo</label>
-
-                                {/* Logo Preview */}
-                                {(logoPreview || (editingPartnership && editingPartnership.logo_url)) && (
-                                    <div className="mb-2 relative w-32 h-32 border rounded bg-gray-50">
-                                        <Image
-                                            src={logoPreview || editingPartnership?.logo_url || ""}
-                                            alt="Logo preview"
-                                            fill
-                                            className="object-contain p-2"
-                                        />
-                                        <button
-                                            type="button"
-                                            onClick={() => {
-                                                setLogoFile(null);
-                                                setLogoPreview("");
-                                            }}
-                                            className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 transition-colors"
-                                        >
-                                            <X size={16} />
-                                        </button>
-                                    </div>
-                                )}
-
-                                {/* File Input */}
-                                <input
-                                    type="file"
-                                    accept="image/*"
-                                    onChange={(e) => {
-                                        const file = e.target.files?.[0];
-                                        if (file) {
-                                            setLogoFile(file);
-                                            setLogoPreview(URL.createObjectURL(file));
-                                        }
-                                    }}
-                                    className="w-full text-sm"
-                                />
-                                <p className="text-xs text-gray-500 mt-1">
-                                    Recommended: PNG or SVG, max 5MB
-                                </p>
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-medium mb-1">Description</label>
-                                <textarea
-                                    value={partnershipForm.description}
-                                    onChange={e => setPartnershipForm({ ...partnershipForm, description: e.target.value })}
-                                    className="w-full border p-2 rounded h-20"
-                                />
                             </div>
                             <div className="grid grid-cols-3 gap-4">
                                 <div>
                                     <label className="block text-sm font-medium mb-1">Start Year</label>
                                     <input
                                         type="number"
-                                        value={partnershipForm.start_year}
-                                        onChange={e => setPartnershipForm({ ...partnershipForm, start_year: parseInt(e.target.value) })}
+                                        value={partnershipForm.start_year || ""}
+                                        onChange={e => setPartnershipForm({ ...partnershipForm, start_year: parseInt(e.target.value) || new Date().getFullYear() })}
                                         className="w-full border p-2 rounded"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium mb-1">Projects</label>
+                                    <label className="block text-sm font-medium mb-1">End Year</label>
+                                    <input
+                                        type="number"
+                                        placeholder="Ongoing"
+                                        value={partnershipForm.end_year || ""}
+                                        onChange={e => setPartnershipForm({ ...partnershipForm, end_year: e.target.value ? parseInt(e.target.value) : null })}
+                                        className="w-full border p-2 rounded"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-medium mb-1">Projects Count</label>
                                     <input
                                         type="number"
                                         value={partnershipForm.projects_count}
-                                        onChange={e => setPartnershipForm({ ...partnershipForm, projects_count: parseInt(e.target.value) })}
+                                        onChange={e => setPartnershipForm({ ...partnershipForm, projects_count: parseInt(e.target.value) || 0 })}
                                         className="w-full border p-2 rounded"
                                     />
                                 </div>
                             </div>
-                            <div className="flex gap-6">
+                            <div>
+                                <label className="block text-sm font-medium mb-1">Description</label>
+                                <textarea
+                                    value={partnershipForm.description}
+                                    onChange={e => setPartnershipForm({ ...partnershipForm, description: e.target.value })}
+                                    className="w-full border p-2 rounded h-24"
+                                />
+                            </div>
+
+                            {/* Logo Upload */}
+                            <div>
+                                <label className="block text-sm font-medium mb-1">Logo</label>
+                                {logoPreview && (
+                                    <div className="relative w-24 h-24 mb-2 border rounded p-2 bg-gray-50 flex items-center justify-center">
+                                        <Image
+                                            src={logoPreview.startsWith('/uploads/') ? `/api${logoPreview}` : logoPreview}
+                                            alt="Logo Preview"
+                                            fill
+                                            className="object-contain p-1"
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() => { setLogoFile(null); setLogoPreview(""); }}
+                                            className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1"
+                                        >
+                                            <X size={12} />
+                                        </button>
+                                    </div>
+                                )}
+                                <input
+                                    type="file"
+                                    accept="image/*"
+                                    onChange={e => {
+                                        const file = e.target.files?.[0];
+                                        if (file) {
+                                            setLogoFile(file);
+                                            setLogoPreview(URL.createObjectURL(file));
+                                        }
+                                    }}
+                                    className="w-full border p-2 rounded text-sm"
+                                />
+                            </div>
+
+                            <div className="flex gap-4">
                                 <label className="flex items-center gap-2">
                                     <input
                                         type="checkbox"
@@ -552,12 +762,125 @@ export default function AdminCollaboratePage() {
                                         checked={partnershipForm.is_featured}
                                         onChange={e => setPartnershipForm({ ...partnershipForm, is_featured: e.target.checked })}
                                     />
-                                    <span className="text-sm">Featured</span>
+                                    <span className="text-sm">Featured (⭐)</span>
                                 </label>
                             </div>
+
                             <div className="flex justify-end gap-3 pt-4 border-t">
-                                <Button variant="outline" type="button" onClick={() => setPartnershipModal(false)}>Cancel</Button>
-                                <Button variant="solid" type="submit">Save</Button>
+                                <Button type="button" variant="outline" onClick={() => setPartnershipModal(false)}>Cancel</Button>
+                                <Button type="submit" variant="solid">
+                                    <Save size={16} className="mr-2" />
+                                    Save
+                                </Button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
+
+            {/* Government / Industry Partner Modal */}
+            {partnerModal && (
+                <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm">
+                    <div className="bg-white p-8 rounded-lg shadow-xl w-full max-w-xl mx-4 max-h-[90vh] overflow-y-auto">
+                        <h2 className="text-xl font-serif mb-6">
+                            {editingPartner
+                                ? `Edit ${partnerTypeTarget === "government" ? "Government" : "Industry"} Partner`
+                                : `New ${partnerTypeTarget === "government" ? "Government" : "Industry"} Partner`}
+                        </h2>
+                        <form onSubmit={handleSavePartner} className="space-y-4">
+                            <div>
+                                <label className="block text-sm font-medium mb-1">Partner Name *</label>
+                                <input
+                                    required
+                                    value={partnerForm.name}
+                                    onChange={e => setPartnerForm({ ...partnerForm, name: e.target.value })}
+                                    className="w-full border p-2 rounded"
+                                    placeholder="e.g. BSSN or PT ACSI"
+                                />
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-sm font-medium mb-1">Website URL</label>
+                                    <input
+                                        value={partnerForm.website_url}
+                                        onChange={e => setPartnerForm({ ...partnerForm, website_url: e.target.value })}
+                                        className="w-full border p-2 rounded"
+                                        placeholder="https://..."
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-medium mb-1">Display Order</label>
+                                    <input
+                                        type="number"
+                                        value={partnerForm.order_index}
+                                        onChange={e => setPartnerForm({ ...partnerForm, order_index: parseInt(e.target.value) || 0 })}
+                                        className="w-full border p-2 rounded"
+                                    />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label className="block text-sm font-medium mb-1">Description (Optional)</label>
+                                <textarea
+                                    value={partnerForm.description}
+                                    onChange={e => setPartnerForm({ ...partnerForm, description: e.target.value })}
+                                    className="w-full border p-2 rounded h-20"
+                                    placeholder="Brief info about the partner"
+                                />
+                            </div>
+
+                            {/* Logo Upload */}
+                            <div>
+                                <label className="block text-sm font-medium mb-1">Logo</label>
+                                {partnerLogoPreview && (
+                                    <div className="relative w-24 h-24 mb-2 border rounded p-2 bg-gray-50 flex items-center justify-center">
+                                        <Image
+                                            src={partnerLogoPreview.startsWith('/uploads/') ? `/api${partnerLogoPreview}` : partnerLogoPreview}
+                                            alt="Logo Preview"
+                                            fill
+                                            className="object-contain p-1"
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() => { setPartnerLogoFile(null); setPartnerLogoPreview(""); }}
+                                            className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1"
+                                        >
+                                            <X size={12} />
+                                        </button>
+                                    </div>
+                                )}
+                                <input
+                                    type="file"
+                                    accept="image/*"
+                                    onChange={e => {
+                                        const file = e.target.files?.[0];
+                                        if (file) {
+                                            setPartnerLogoFile(file);
+                                            setPartnerLogoPreview(URL.createObjectURL(file));
+                                        }
+                                    }}
+                                    className="w-full border p-2 rounded text-sm"
+                                />
+                            </div>
+
+                            <div>
+                                <label className="flex items-center gap-2">
+                                    <input
+                                        type="checkbox"
+                                        checked={partnerForm.is_active}
+                                        onChange={e => setPartnerForm({ ...partnerForm, is_active: e.target.checked })}
+                                    />
+                                    <span className="text-sm">Active</span>
+                                </label>
+                            </div>
+
+                            <div className="flex justify-end gap-3 pt-4 border-t">
+                                <Button type="button" variant="outline" onClick={() => setPartnerModal(false)}>Cancel</Button>
+                                <Button type="submit" variant="solid">
+                                    <Save size={16} className="mr-2" />
+                                    Save
+                                </Button>
                             </div>
                         </form>
                     </div>

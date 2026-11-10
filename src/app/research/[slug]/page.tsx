@@ -6,6 +6,7 @@ import { researchAreas } from "@/lib/mockData";
 import { getIcon } from "@/lib/iconMap";
 import RichContent from "@/components/research/RichContent";
 import Timeline from "@/components/research/Timeline";
+import CyberDeceptionRedesign from "@/components/research/CyberDeceptionRedesign";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 
@@ -33,6 +34,13 @@ export async function generateMetadata({ params }: ResearchPageProps) {
         };
     }
 
+    if (slug === 'cyber-deception') {
+        return {
+            title: "Cyber Deception & Honeynet Research | SecureTech SGU",
+            description: "From honeypot deployment to intelligent threat intelligence. We study adversary activity through distributed deception environments, behavioral analytics and collaborative intelligence engineering.",
+        };
+    }
+
     return {
         title: `${area.title} | SecureTech Research`,
         description: area.overview,
@@ -49,6 +57,59 @@ export default async function ResearchAreaPage({ params }: ResearchPageProps) {
 
     // Get other research areas (all except current)
     const otherAreas = researchAreas.filter((a) => a.slug !== slug);
+
+    if (slug === 'cyber-deception') {
+        return (
+            <main className="min-h-screen">
+                {/* Back Navigation */}
+                <section className="py-6 px-6 border-b border-border bg-white">
+                    <div className="max-w-[1160px] mx-auto">
+                        <Link
+                            href="/#research"
+                            className="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-text-primary transition"
+                        >
+                            <ArrowLeft size={16} />
+                            Back to Research Areas
+                        </Link>
+                    </div>
+                </section>
+
+                {/* Redesigned Cyber Deception Content */}
+                <CyberDeceptionRedesign />
+
+                {/* Other Research Areas */}
+                {otherAreas.length > 0 && (
+                    <section className="py-16 px-6 bg-surface border-t border-border">
+                        <div className="max-w-[1160px] mx-auto">
+                            <h2 className="font-serif text-3xl font-semibold text-gray-900 mb-8">
+                                Other Research Areas
+                            </h2>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                {otherAreas.map((otherArea) => (
+                                    <Link
+                                        key={otherArea.slug}
+                                        href={`/research/${otherArea.slug}`}
+                                    >
+                                        <Card className="p-6 hover:shadow-md transition h-full">
+                                            <h3 className="font-serif text-xl font-semibold mb-3">
+                                                {otherArea.title}
+                                            </h3>
+                                            <p className="text-text-secondary text-sm mb-4">
+                                                {otherArea.shortDescription}
+                                            </p>
+                                            <span className="inline-flex items-center gap-2 text-sm font-semibold text-gray-900">
+                                                Learn more <ArrowRight size={16} />
+                                            </span>
+                                        </Card>
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+                )}
+            </main>
+        );
+    }
 
 
     return (

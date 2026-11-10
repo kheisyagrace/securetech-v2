@@ -5,15 +5,17 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'securetech.sgu.ac.id',
+        hostname: '**',
       },
       {
         protocol: 'http',
         hostname: 'localhost',
       },
+      {
+        protocol: 'http',
+        hostname: '127.0.0.1',
+      },
     ],
-    // Allow unoptimized images for uploaded files
-    unoptimized: process.env.NODE_ENV === 'production',
   },
 };
 

@@ -18,7 +18,21 @@ export async function GET(
         }
 
         if (!fs.existsSync(filePath)) {
-            return NextResponse.json({ error: 'File not found' }, { status: 404 });
+            // Attempt to fetch from production as fallback
+            try {
+                const remoteUrl = `https://securetech.sgu.ac.id/api/uploads/${params.path.join('/')}`;
+                const remoteRes = await fetch(remoteUrl);
+                if (remoteRes.ok) {
+                    const arrayBuffer = await remoteRes.arrayBuffer();
+                    const buffer = Buffer.from(arrayBuffer);
+                    await fs.promises.mkdir(path.dirname(filePath), { recursive: true });
+                    await fs.promises.writeFile(filePath, buffer);
+                } else {
+                    return NextResponse.json({ error: 'File not found' }, { status: 404 });
+                }
+            } catch {
+                return NextResponse.json({ error: 'File not found' }, { status: 404 });
+            }
         }
 
         const fileBuffer = await readFile(filePath);

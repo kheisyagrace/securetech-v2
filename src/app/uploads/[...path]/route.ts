@@ -22,8 +22,29 @@ export async function GET(
 
     try {
       // Check if file exists and get stats
-      const stats = await fs.stat(filePath);
-      if (!stats.isFile()) {
+      let stats;
+      try {
+        stats = await fs.stat(filePath);
+      } catch {
+        // Attempt to fetch from production as fallback
+        try {
+          const remoteUrl = `https://securetech.sgu.ac.id/uploads/${pathParts.join('/')}`;
+          const remoteRes = await fetch(remoteUrl);
+          if (remoteRes.ok) {
+            const arrayBuffer = await remoteRes.arrayBuffer();
+            const buffer = Buffer.from(arrayBuffer);
+            await fs.mkdir(path.dirname(filePath), { recursive: true });
+            await fs.writeFile(filePath, buffer);
+            stats = await fs.stat(filePath);
+          } else {
+            return new NextResponse("Not Found", { status: 404 });
+          }
+        } catch {
+          return new NextResponse("Not Found", { status: 404 });
+        }
+      }
+
+      if (!stats || !stats.isFile()) {
         return new NextResponse("Not Found", { status: 404 });
       }
 
