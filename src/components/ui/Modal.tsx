@@ -29,7 +29,7 @@ const Modal = ({ isOpen, onClose, title, children }: ModalProps) => {
 
     return createPortal(
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-            <div className="bg-surface border border-border rounded-lg shadow-xl w-full relative animate-in fade-in zoom-in-95 duration-200" role="dialog" aria-modal="true">
+            <div className="bg-surface border border-border rounded-lg shadow-xl w-full max-w-[650px] mx-auto relative animate-in fade-in zoom-in-95 duration-200" role="dialog" aria-modal="true">
                 <div className="flex items-center justify-between p-4 border-b border-border">
                     <h3 className="text-xl font-serif font-semibold">{title}</h3>
                     <button
