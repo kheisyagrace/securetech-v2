@@ -355,7 +355,7 @@ export default function AdminCollaboratePage() {
 
     // Request handlers
     const handleUpdateRequestStatus = async (request: CollaborationRequest, status: string) => {
-        const result = await api.put(`/admin/collaboration-requests/${request.id}/status`, { status });
+        const result = await api.put(`/admin/collaboration-requests/${request.id}`, { status });
         if (result.success) {
             toast.success("Status updated");
             fetchData();

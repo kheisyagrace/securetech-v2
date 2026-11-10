@@ -48,10 +48,17 @@ export function verifyRefreshToken(token: string): JWTPayload | null {
 // Get user from request
 export function getUserFromRequest(request: NextRequest): JWTPayload | null {
     const authHeader = request.headers.get("authorization");
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    let token: string | undefined;
+
+    if (authHeader && authHeader.startsWith("Bearer ")) {
+        token = authHeader.substring(7);
+    } else {
+        token = request.cookies.get("access_token")?.value;
+    }
+
+    if (!token) {
         return null;
     }
-    const token = authHeader.substring(7);
     return verifyAccessToken(token);
 }
 
