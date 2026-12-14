@@ -165,6 +165,7 @@ export default function AboutPage() {
                             src={person.photo_url}
                             alt={person.name}
                             fill
+                            unoptimized
                             className="object-contain transition-transform duration-300 group-hover:scale-105"
                           />
                         ) : (

@@ -20,7 +20,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: {
-    default: "SecureTech Research Center | Advancing Cybersecurity Innovation",
+    default: "SecureTech Research Center | Defending Indonesia's Digital Frontier",
     template: "%s | SecureTech Research Center"
   },
   description: "Leading research center dedicated to advancing cybersecurity, network security, and digital innovation through cutting-edge research, collaborative partnerships, and scientific excellence.",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://securetech.edu",
     siteName: "SecureTech Research Center",
-    title: "SecureTech Research Center | Advancing Cybersecurity Innovation",
+    title: "SecureTech Research Center | Defending Indonesia's Digital Frontier",
     description: "Leading research center dedicated to advancing cybersecurity, network security, and digital innovation through cutting-edge research and collaboration.",
     images: [
       {
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SecureTech Research Center | Advancing Cybersecurity Innovation",
+    title: "SecureTech Research Center | Defending Indonesia's Digital Frontier",
     description: "Leading research center dedicated to advancing cybersecurity, network security, and digital innovation.",
     images: ['/securetech_logo.webp'],
   },

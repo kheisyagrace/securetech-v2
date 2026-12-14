@@ -108,10 +108,14 @@ export default function Home() {
               />
             </div>
 
-            <h1 className="max-w-4xl mx-auto font-serif text-5xl md:text-6xl lg:text-7xl mb-6 leading-tight tracking-tight">
+            <h1 className="max-w-4xl mx-auto font-serif text-5xl md:text-6xl lg:text-7xl mb-4 leading-tight tracking-tight">
               SGU Cybersecurity Research <br />
               Center of Excellence
             </h1>
+
+            <p className="max-w-3xl mx-auto text-lg md:text-xl font-medium text-[#122b3f] mb-6 tracking-wide">
+              SecureTech Research Center | Defending Indonesia&apos;s Digital Frontier
+            </p>
 
             {/* News Banner */}
             <NewsBanner />
