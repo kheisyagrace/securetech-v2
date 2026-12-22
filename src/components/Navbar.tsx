@@ -70,6 +70,11 @@ export default function Navbar() {
     router.push("/");
   };
 
+
+
+// di dalam fungsi komponen:
+if (pathname?.startsWith("/beta")) return null;
+
   return (
     <div className="sticky top-0 z-50">
       <div className="bg-gradient-to-r from-teal-600 to-emerald-600 text-white px-4 py-2.5 flex items-center justify-center text-sm font-medium shadow-sm flex-wrap">

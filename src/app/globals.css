@@ -112,14 +112,13 @@ body {
 }
 
 /* Typography Scale - Serif for Headings */
-/*
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif);
   font-weight: 400;
   line-height: 1.2;
   color: var(--text-primary);
 }
-*/
+
 h1 {
   font-size: 3rem;
   letter-spacing: -0.02em;
@@ -148,15 +147,13 @@ h6 {
 }
 
 /* Paragraph and Body Text */
-/*
 p {
   font-family: var(--font-sans);
   line-height: 1.7;
   color: var(--text-secondary);
-}*/
+}
 
 /* Links */
-/*
 a {
   color: var(--text-primary);
   text-decoration: none;
@@ -166,7 +163,6 @@ a {
 a:hover {
   color: var(--accent);
 }
-*/
 
 /* Thin Borders Everywhere */
 .border-thin {

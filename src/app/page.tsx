@@ -1,1077 +1,359 @@
 "use client";
 
-import React, { useState } from "react";
+import Link from "next/link";
 import {
+  Bug,
+  Dna,
+  Leaf,
+  Layers,
+  Zap,
   ArrowRight,
-  ArrowUpRight,
-  BookOpen,
-  Building2,
-  GraduationCap,
-  Moon,
-  Shield,
-  Sun,
-  X,
+  MonitorSmartphone,
+  Shield
 } from "lucide-react";
+import Button from "@/components/ui/Button";
+import Card from "@/components/ui/Card";
+import { researchThemes, partners, governments, researchAreas } from "@/lib/mockData";
+import FadeIn from "@/components/animations/FadeIn";
+import NewsBanner from "@/components/home/NewsBanner";
 
-type Lang = "en" | "id";
-type FeaturedKey = "soc" | "honeypot" | "ipv6";
-type NewsFilter = "all" | "news" | "research";
-type PartnerFilter = "all" | "government" | "industry";
-
-const RESEARCH_AREAS = [
-  {
-    id: "honeypot",
-    tag: "THREAT TELEMETRY",
-    title: "Cyber Deception (Honeypot)",
-    desc: "Deception infrastructure observing and sharing cyberattack intelligence across Indonesia.",
-    img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "soc",
-    tag: "CYBER DEFENSE",
-    title: "Security Operations Center",
-    desc: "Transforming reactive alert handling into resilient, intelligence-driven cyber defense.",
-    img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "ipv6",
-    tag: "NETWORK INFRASTRUCTURE",
-    title: "IPv6 Development",
-    desc: "Supporting Indonesia's 31% IPv6 adoption target by 2030 via Netciti & Tangerang IX.",
-    img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "ot",
-    tag: "CRITICAL INFRASTRUCTURE",
-    title: "OT Security",
-    desc: "Protecting industrial control systems (ICS), SCADA networks, and critical infrastructure.",
-    img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "lms",
-    tag: "CYBER EDUCATION",
-    title: "Learning Management Platform",
-    desc: "Accessible, data-driven, outcome-oriented lifelong learning and cybersecurity upskilling.",
-    img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "intel",
-    tag: "PROACTIVE DEFENSE",
-    title: "Threat Intelligence",
-    desc: "Turning raw threat telemetry into operational methodologies for proactive cyber defense.",
-    img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
-  },
-];
-
-const FEATURED_DATA: Record<
-  FeaturedKey,
-  {
-    label: string;
-    tag: string;
-    title: string;
-    desc: string;
-    bullets: string[];
-    img: string;
-  }
-> = {
-  soc: {
-    label: "SOC",
-    tag: "CYBER DEFENSE",
-    title: "Security Operations Center",
-    desc: "The Security Operations Center (SOC) Research Center of Excellence focuses on advancing rigorous, ethical, and operationally validated SOC research, transforming SOCs into resilient, intelligence-driven, and governable cyber-defense systems.",
-    bullets: [
-      "Detection engineering and validation",
-      "Incident response and readiness",
-      "SOC governance and measurement",
-    ],
-    img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80",
-  },
-  honeypot: {
-    label: "Honeypot",
-    tag: "THREAT TELEMETRY",
-    title: "IHP-Honeypot Network",
-    desc: "A collaborative deception sensor network capturing real-world intrusion attempts, SSH brute-force patterns, and malware payloads to strengthen national cyber resilience across academia and industry.",
-    bullets: [
-      "Distributed sensor deployment & telemetry",
-      "Automated IOC enrichment via MISP",
-      "Real-time attack pattern correlation",
-    ],
-    img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80",
-  },
-  ipv6: {
-    label: "IPv6 / Tangerang IX",
-    tag: "NETWORK INFRASTRUCTURE",
-    title: "IPv6 & Tangerang IX Readiness",
-    desc: "Partnering with Netciti and network operators to accelerate Indonesia's transition toward IPv6 infrastructure, improving routing security, scalability, and latency benchmarks.",
-    bullets: [
-      "Dual-stack & IPv6-only lab testbeds",
-      "RPKI & BGP routing hygiene research",
-      "National adoption benchmarking toward 2030",
-    ],
-    img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=1000&q=80",
-  },
+// Icon mapping
+const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+  bug: Bug,
+  monitorSmartphone: MonitorSmartphone,
+  dna: Dna,
+  leaf: Leaf,
+  layers: Layers,
+  zap: Zap,
+  shield: Shield,
 };
 
-const NEWS_ITEMS = [
-  {
-    id: 1,
-    type: "news" as const,
-    tag: "FEATURED BLOG",
-    year: "2026",
-    title: "Protecting the Digital Classroom: Lessons from the Canvas Security Incident",
-    desc: "Architectural and operational lessons for universities hardening Learning Management Systems against modern cyber threats.",
-    img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: 2,
-    type: "news" as const,
-    tag: "INFRASTRUCTURE",
-    year: "2026",
-    title: "Accelerating Indonesia's 2030 IPv6 Readiness Through Tangerang IX",
-    desc: "How SGU and Netciti collaborate on network engineering research to reach Indonesia's 31% IPv6 adoption goal.",
-    img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: 3,
-    type: "research" as const,
-    tag: "RESEARCH",
-    year: "2026",
-    title: "Strengthening National Cyber Resilience via Collaborative Honeypot Telemetry",
-    desc: "Systematic collection, analysis, and sharing of cyberattack telemetry across academia, government, and industry.",
-    img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
-  },
-];
+import Image from "next/image";
 
-const PARTNERS = [
-  { name: "BSSN", sub: "GOVERNMENT", type: "government" as const },
-  { name: "BRIN", sub: "GOVERNMENT", type: "government" as const },
-  { name: "ACSI", sub: "INDUSTRY", type: "industry" as const },
-  { name: "ALFA SIBER", sub: "INDUSTRY", type: "industry" as const },
-  { name: "AMANDATA", sub: "INDUSTRY", type: "industry" as const },
-  { name: "APNIC", sub: "INDUSTRY", type: "industry" as const },
-  { name: "ARUBA", sub: "INDUSTRY", type: "industry" as const },
-  { name: "IHP", sub: "INDUSTRY", type: "industry" as const },
-  { name: "SOFTCHECK", sub: "INDUSTRY", type: "industry" as const },
-  { name: "XYNEXIS", sub: "INDUSTRY", type: "industry" as const },
-  { name: "NETCITI", sub: "INDUSTRY", type: "industry" as const },
-  { name: "PT GSK", sub: "GARUDA SOLUSI..", type: "industry" as const },
-  { name: "MGI", sub: "MITRA GERBANG..", type: "industry" as const },
-  { name: "Nexera", sub: "INDUSTRY", type: "industry" as const },
-];
-
-export default function HomePage() {
-  const [dark, setDark] = useState(false);
-  const [lang, setLang] = useState<Lang>("en");
-  const [showBanner, setShowBanner] = useState(true);
-  const [featuredTab, setFeaturedTab] = useState<FeaturedKey>("soc");
-  const [newsFilter, setNewsFilter] = useState<NewsFilter>("all");
-  const [partnerFilter, setPartnerFilter] = useState<PartnerFilter>("all");
-  const [selectedArea, setSelectedArea] = useState<string | null>(null);
-
-  const filteredNews =
-    newsFilter === "all"
-      ? NEWS_ITEMS
-      : NEWS_ITEMS.filter((item) => item.type === newsFilter);
-
-  const filteredPartners =
-    partnerFilter === "all"
-      ? PARTNERS
-      : PARTNERS.filter((p) => p.type === partnerFilter);
-
-  const currentFeatured = FEATURED_DATA[featuredTab];
-
+const ResearchSplitLayout = () => {
   return (
-    <div
-      className={`min-h-screen transition-colors duration-300 ${
-        dark ? "bg-[#070B14] text-slate-100" : "bg-white text-slate-900"
-      }`}
-    >
-      {/* Top Announcement Bar */}
-      {showBanner && (
-        <div className="bg-[#070B14] text-white text-sm py-3 px-6 border-b border-slate-800">
-          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3 flex-wrap">
-              <span className="bg-[#0066FF] text-white font-semibold px-2.5 py-1 rounded text-xs tracking-wider uppercase">
-                Scholarship
-              </span>
-              <span className="text-slate-200">
-                {lang === "en"
-                  ? "100% Scholarship available for Master in AI Cybersecurity at Swiss German University."
-                  : "Beasiswa 100% tersedia untuk Magister AI Cybersecurity di Swiss German University."}
-              </span>
-              <a
-                href="#scholarship"
-                className="underline font-medium hover:text-[#3898FF] transition-colors"
-              >
-                {lang === "en" ? "Apply Now" : "Daftar Sekarang"}
-              </a>
-            </div>
-            <button
-              onClick={() => setShowBanner(false)}
-              className="text-slate-400 hover:text-white transition-colors shrink-0"
-              aria-label="Close banner"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-      )}
+    <div className="min-h-screen bg-[#eaf2f8] px-6 py-20" id="research">
+      <div className="max-w-7xl mx-auto flex flex-col gap-32">
+        {researchAreas.map((item, index) => {
+          const isImageLeft = index % 2 === 0;
 
-      {/* Navbar */}
-      <header
-        className={`sticky top-0 z-40 border-b backdrop-blur-md transition-colors ${
-          dark
-            ? "bg-[#070B14]/90 border-slate-800"
-            : "bg-white/90 border-slate-200"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
-          <a href="#" className="flex items-center gap-3.5 group shrink-0">
-            <img
-              src="/securetech_logo.webp"
-              alt="SecureTech Logo"
-              className="w-12 h-12 object-contain rounded-lg transition-transform duration-300 group-hover:scale-105"
-            />
-            <div className="leading-tight">
-              <div className="font-bold text-lg tracking-tight">SecureTech</div>
-              <div className="text-[11px] font-semibold tracking-widest text-[#0066FF] uppercase">
-                SGU Research Center
-              </div>
-            </div>
-          </a>
-
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-base font-medium">
-            {[
-              { label: "Home", href: "#home" },
-              { label: "About", href: "#about" },
-              { label: "Education", href: "#scholarship" },
-              { label: "Publications", href: "#news" },
-              { label: "Services", href: "#research" },
-              { label: "News", href: "#news" },
-              { label: "Collaborate", href: "#collaborate" },
-            ].map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className={`whitespace-nowrap transition-colors hover:text-[#0066FF] ${
-                  dark ? "text-slate-300" : "text-slate-600"
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-3 shrink-0">
-            {/* Language Switcher */}
+          return (
             <div
-              className={`hidden sm:flex items-center rounded-full p-1 border text-sm font-semibold ${
-                dark
-                  ? "border-slate-700 bg-slate-900"
-                  : "border-slate-200 bg-slate-50"
-              }`}
+              key={item.id}
+              id={`research-${item.id}`}
+              className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center bg-white rounded-xl scroll-mt-20"
             >
-              <button
-                onClick={() => setLang("id")}
-                className={`px-3 py-1 rounded-full transition-all ${
-                  lang === "id"
-                    ? "bg-[#0066FF] text-white shadow-sm"
-                    : "text-slate-500 hover:text-[#0066FF]"
-                }`}
+              {/* IMAGE */}
+              <FadeIn
+                delay={200}
+                direction={isImageLeft ? "left" : "right"}
+                className={`order-2 ${isImageLeft ? "lg:order-1" : "lg:order-2"}`}
               >
-                ID
-              </button>
-              <button
-                onClick={() => setLang("en")}
-                className={`px-3 py-1 rounded-full transition-all ${
-                  lang === "en"
-                    ? "bg-[#0066FF] text-white shadow-sm"
-                    : "text-slate-500 hover:text-[#0066FF]"
-                }`}
+                <div className="bg-[#6e9bc5] rounded-2xl shadow-xl border border-black/5 p-8 hover:shadow-2xl transition-shadow duration-300">
+                  <div className="w-full h-110 relative rounded-xl overflow-hidden">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      className="object-contain"
+                    />
+                  </div>
+                </div>
+              </FadeIn>
+
+              {/* TEXT */}
+              <FadeIn
+                delay={400}
+                direction={isImageLeft ? "right" : "left"}
+                className={`order-1 ${isImageLeft ? "lg:order-2" : "lg:order-1"}`}
               >
-                EN
-              </button>
+                <div className="flex flex-col gap-6 p-6">
+                  <h2 className="font-serif text-4xl font-semibold text-gray-900">
+                    {item.title}
+                  </h2>
+                  <div className="h-px w-24 bg-gray-300" />
+                  <p className="text-lg text-gray-700 leading-relaxed">
+                    {item.overview}
+                  </p>
+                  <Link href={`/research/${item.slug}`}>
+                    <button className="mt-4 w-fit inline-flex items-center gap-2 rounded-lg border border-gray-900 px-5 py-3 text-sm font-semibold hover:bg-gray-900 hover:text-white hover:scale-105 transition-all duration-300">
+                      Learn more <ArrowRight size={16} />
+                    </button>
+                  </Link>
+                </div>
+              </FadeIn>
             </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
 
-            {/* Dark Mode Toggle */}
-            <button
-              onClick={() => setDark(!dark)}
-              className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all hover:border-[#0066FF] hover:text-[#0066FF] ${
-                dark
-                  ? "border-slate-700 bg-slate-900 text-amber-300"
-                  : "border-slate-200 bg-white text-slate-600"
-              }`}
-              aria-label="Toggle theme"
-            >
-              {dark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-            </button>
-
-            {/* Login & Register dengan gaya baru */}
-            <a
-              href="/login"
-              className={`hidden sm:inline-flex items-center px-5 py-2.5 rounded-full text-sm font-semibold border transition-all active:scale-95 ${
-                dark
-                  ? "border-slate-700 text-slate-200 hover:border-[#0066FF] hover:text-[#3898FF]"
-                  : "border-slate-300 text-slate-700 hover:border-[#0066FF] hover:text-[#0066FF]"
-              }`}
-            >
-              Login
-            </a>
-            <a
-              href="/register"
-              className="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full text-sm font-semibold bg-[#0066FF] text-white hover:bg-[#0052CC] active:scale-95 transition-all shadow-sm"
-            >
-              Register
-            </a>
-          </div>
-        </div>
-      </header>
-      
+export default function Home() {
+  return (
+    <main>
       {/* Hero Section */}
-      <section
-        id="home"
-        className={`relative border-b overflow-hidden ${
-          dark ? "border-slate-800" : "border-slate-200"
-        }`}
-      >
-        {/* Subtle Grid Background */}
-        <div
-          className={`pointer-events-none absolute inset-0 opacity-40 ${
-            dark
-              ? "bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)]"
-              : "bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)]"
-          } bg-[size:48px_48px]`}
-        />
-
-        <div className="relative max-w-7xl mx-auto px-6 py-12 lg:py-16 grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <div
-              className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase border ${
-                dark
-                  ? "bg-slate-900/90 border-slate-700 text-slate-300"
-                  : "bg-blue-50/70 border-blue-100 text-slate-700"
-              }`}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0066FF]" />
-              Swiss German University • Tangerang
+      <section className="py-8 px-6">
+        <FadeIn>
+          <div className="max-w-6xl mx-auto text-center">
+            {/* Main Logo */}
+            <div className="mb-8 flex justify-center">
+              <Image
+                src="/securetech_logo.webp"
+                alt="SecureTech Logo"
+                width={120}
+                height={120}
+                className="object-contain"
+              />
             </div>
 
-            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
-              Cybersecurity
-              <br />
-              Research Center
-              <br />
-              <span className="text-[#0066FF]">of Excellence</span>
+            <h1 className="max-w-4xl mx-auto font-serif text-5xl md:text-6xl lg:text-7xl mb-4 leading-tight tracking-tight">
+              SGU Cybersecurity Research <br />
+              Center of Excellence
             </h1>
 
-            <div className="flex items-center gap-3 text-sm font-semibold">
-              <span className="w-1 h-4 bg-[#0066FF] rounded-full" />
-              <span>
-                SecureTech Research Center{" "}
-                <span className={dark ? "text-slate-400" : "text-slate-500"}>
-                  | Defending Indonesia&apos;s Digital Frontier
-                </span>
-              </span>
-            </div>
-
-            <p
-              className={`text-sm sm:text-base leading-relaxed max-w-xl ${
-                dark ? "text-slate-400" : "text-slate-600"
-              }`}
-            >
-              {lang === "en"
-                ? "A multidisciplinary research center at Swiss German University advancing cyber deception, SOC engineering, IPv6 infrastructure, OT security, and threat intelligence with industry and government."
-                : "Pusat riset multidisiplin di Swiss German University yang mengembangkan cyber deception, rekayasa SOC, infrastruktur IPv6, keamanan OT, dan threat intelligence bersama industri dan pemerintah."}
+            <p className="max-w-3xl mx-auto text-lg md:text-xl font-medium text-[#122b3f] mb-6 tracking-wide">
+              SecureTech Research Center | Defending Indonesia&apos;s Digital Frontier
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a
-                href="#research"
-                className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0066FF] text-white text-xs font-bold tracking-wider uppercase shadow-sm hover:bg-[#0052CC] hover:-translate-y-0.5 active:scale-95 transition-all"
-              >
-                Explore Research
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
-              <a
-                href="#collaborate"
-                className={`group inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold tracking-wider uppercase hover:-translate-y-0.5 active:scale-95 transition-all border ${
-                  dark
-                    ? "bg-slate-900 border-slate-700 text-white hover:border-[#0066FF]"
-                    : "bg-[#070B14] border-[#070B14] text-white hover:bg-slate-800"
-                }`}
-              >
-                Join Us
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </a>
+            {/* News Banner */}
+            <NewsBanner />
+
+            <p className="max-w-4xl mx-auto text-lg md:text-xl text-text-secondary mb-10 mx-auto leading-relaxed">
+              We are a multidisciplinary research center dedicated to solving the
+              world&apos;s most pressing challenges through scientific excellence and
+              collaborative innovation.
+            </p>
+            <div className="max-w-4xl mx-auto flex items-center justify-center gap-4">
+              <Link href="/publications">
+                <Button variant="solid" className="bg-[#6e9bc5]! text-white hover:bg-[#6e9bc5]/80! hover:text-white">
+                  Explore Publications
+                  <ArrowRight className="ml-2 w-4 h-4" />
+                </Button>
+              </Link>
+              <Link href="/collaborate">
+                <Button variant="outline" className="bg-[#EAE0CF]! hover:bg-[#EAE0CF]/70!">Join Us</Button>
+              </Link>
             </div>
           </div>
-
-          {/* Right Featured News Card */}
-          <div className="lg:col-span-6">
-            <div className="relative rounded-2xl overflow-hidden bg-[#070B14] shadow-xl group cursor-pointer border border-slate-800">
-              <img
-                src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80"
-                alt="SGU SOC Lab"
-                className="w-full h-[320px] sm:h-[360px] object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/40 to-transparent" />
-              <div className="absolute top-4 left-4 inline-flex items-center gap-2 bg-[#070B14]/80 backdrop-blur px-3 py-1 rounded-full border border-slate-700 text-[10px] font-bold tracking-widest text-white uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0066FF]" />
-                SGU • SOC Lab
-              </div>
-              <div className="absolute bottom-5 left-5 right-5 text-white">
-                <div className="text-[10px] font-bold tracking-widest text-[#3898FF] uppercase mb-1.5">
-                  Featured News
-                </div>
-                <h2 className="text-xl sm:text-2xl font-bold leading-snug mb-3">
-                  Protecting the Digital Classroom &amp; Advancing Next-Gen SOC
-                  Operations at SGU
-                </h2>
-                <a
-                  href="#news"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 group-hover:text-[#3898FF] transition-colors"
-                >
-                  Read Preview
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-       {/* Stats Row - Enhanced Interactive Version */}
-        <div
-          className={`relative border-t transition-colors ${
-            dark
-              ? "border-slate-800 bg-[#070B14]"
-              : "border-slate-200 bg-slate-50/40"
-          }`}
-        >
-          <div className="max-w-7xl mx-auto px-6 py-8">
-            <div
-              className={`grid grid-cols-2 md:grid-cols-4 rounded-2xl border overflow-hidden divide-y md:divide-y-0 md:divide-x ${
-                dark
-                  ? "border-slate-800 divide-slate-800 bg-slate-900/40"
-                  : "border-slate-200/80 divide-slate-200/80 bg-white shadow-sm"
-              }`}
-            >
-              {[
-                {
-                  value: "06",
-                  label: "Research Areas",
-                  sub: "Core cybersecurity pillars",
-                  href: "#research",
-                  accent: false,
-                  icon: Shield,
-                },
-                {
-                  value: "12",
-                  label: "Industry Partners",
-                  sub: "Active tech collaborations",
-                  href: "#partners",
-                  accent: false,
-                  icon: Building2,
-                },
-                {
-                  value: "02",
-                  label: "Government Partners",
-                  sub: "BSSN & BRIN alignment",
-                  href: "#partners",
-                  accent: true,
-                  icon: BookOpen,
-                },
-                {
-                  value: "01",
-                  label: "Security Ops Center",
-                  sub: "Dedicated SGU SOC lab",
-                  href: "#featured",
-                  accent: false,
-                  icon: GraduationCap,
-                },
-              ].map((stat) => {
-                const Icon = stat.icon;
-                return (
-                  <a
-                    key={stat.label}
-                    href={stat.href}
-                    className={`group relative p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 ${
-                      dark
-                        ? "hover:bg-slate-800/60"
-                        : "hover:bg-blue-50/50"
-                    }`}
-                  >
-                    {/* Top accent line on hover */}
-                    <span className="absolute top-0 left-0 right-0 h-0.5 bg-[#0066FF] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-
-                    <div className="flex items-start justify-between gap-2 mb-3">
-                      <span
-                        className={`font-mono text-3xl sm:text-4xl font-extrabold tracking-tight transition-colors ${
-                          stat.accent
-                            ? "text-[#0066FF]"
-                            : dark
-                            ? "text-white group-hover:text-[#3898FF]"
-                            : "text-[#070B14] group-hover:text-[#0066FF]"
-                        }`}
-                      >
-                        {stat.value}
-                      </span>
-
-                      <span
-                        className={`w-9 h-9 rounded-xl flex items-center justify-center border transition-all duration-300 group-hover:-translate-y-0.5 ${
-                          stat.accent
-                            ? "bg-[#0066FF]/10 border-[#0066FF]/20 text-[#0066FF]"
-                            : dark
-                            ? "bg-slate-800 border-slate-700 text-slate-400 group-hover:border-[#0066FF]/40 group-hover:text-[#3898FF]"
-                            : "bg-slate-50 border-slate-200 text-slate-500 group-hover:bg-[#0066FF]/10 group-hover:border-[#0066FF]/20 group-hover:text-[#0066FF]"
-                        }`}
-                      >
-                        <Icon className="w-4 h-4" />
-                      </span>
-                    </div>
-
-                    <div>
-                      <div
-                        className={`text-xs font-bold tracking-wider uppercase flex items-center justify-between ${
-                          dark ? "text-slate-200" : "text-slate-800"
-                        }`}
-                      >
-                        <span>{stat.label}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 text-[#0066FF] transition-all" />
-                      </div>
-                      <p
-                        className={`text-[11px] mt-1 ${
-                          dark ? "text-slate-400" : "text-slate-500"
-                        }`}
-                      >
-                        {stat.sub}
-                      </p>
-                    </div>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-        </div>
+        </FadeIn>
       </section>
 
-      {/* Research Areas Section */}
-      <section id="research" className="max-w-7xl mx-auto px-6 py-16">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <div className="text-[11px] font-bold tracking-widest text-[#0066FF] uppercase mb-2">
-              Research Areas
+      {/* Research Themes Preview */}
+      <section className="py-16 px-6 bg-surface">
+        <div className="max-w-7xl mx-auto">
+          <FadeIn>
+            <div className="text-center mb-12">
+              <h2 className="font-serif text-3xl md:text-4xl mb-4">
+                Research Areas
+              </h2>
+              <p className="text-text-secondary mx-auto">
+                Our work spans multiple disciplines, united by a commitment to
+                scientific rigor and real-world impact.
+              </p>
             </div>
-            <h2 className="text-3xl font-extrabold tracking-tight">
-              Our work spans multiple disciplines
-            </h2>
-            <p
-              className={`text-sm mt-2 max-w-xl ${
-                dark ? "text-slate-400" : "text-slate-600"
-              }`}
-            >
-              Unified into 6 concise interactive cards—click any research area to
-              inspect details without endless scrolling.
-            </p>
-          </div>
-          <div
-            className={`text-[11px] font-semibold px-3.5 py-1.5 rounded-full border self-start md:self-auto ${
-              dark
-                ? "border-slate-700 bg-slate-900 text-slate-300"
-                : "border-slate-200 bg-slate-50 text-slate-600"
-            }`}
-          >
-            CLICK ANY CARD FOR FULL DETAIL
-          </div>
-        </div>
+          </FadeIn>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {RESEARCH_AREAS.map((area) => {
-            const isSelected = selectedArea === area.id;
-            return (
-              <button
-                key={area.id}
-                type="button"
-                onClick={() =>
-                  setSelectedArea(isSelected ? null : area.id)
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {researchThemes.map((theme, index) => {
+              const Icon = iconMap[theme.icon];
+
+              const handleClick = () => {
+                const targetElement = document.getElementById(`research-${theme.id}`);
+                if (targetElement) {
+                  targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
-                className={`text-left group rounded-2xl overflow-hidden border transition-all duration-300 flex flex-col hover:-translate-y-1 hover:shadow-lg ${
-                  isSelected
-                    ? "border-[#0066FF] ring-2 ring-[#0066FF]/20"
-                    : dark
-                    ? "border-slate-800 bg-slate-900/60 hover:border-[#0066FF]"
-                    : "border-slate-200 bg-white hover:border-[#0066FF]"
-                }`}
-              >
-                <div className="relative h-40 w-full overflow-hidden bg-slate-900">
-                  <img
-                    src={area.img}
-                    alt={area.title}
-                    className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <span className="absolute top-3 left-3 bg-[#070B14]/80 backdrop-blur px-2.5 py-1 rounded text-[9px] font-bold tracking-widest text-white uppercase">
-                    {area.tag}
-                  </span>
-                </div>
-                <div className="p-5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-bold text-base group-hover:text-[#0066FF] transition-colors">
-                        {area.title}
-                      </h3>
-                      <ArrowUpRight className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-[#0066FF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                    </div>
-                    <p
-                      className={`text-xs leading-relaxed mt-2 ${
-                        dark ? "text-slate-400" : "text-slate-600"
-                      }`}
-                    >
-                      {area.desc}
-                    </p>
-                  </div>
-                  <div className="pt-4 mt-4 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-[11px] font-bold tracking-wider text-[#0066FF] uppercase">
-                    <span>{isSelected ? "Close Preview" : "Explore Area"}</span>
-                    <span>{isSelected ? "−" : "→"}</span>
-                  </div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </section>
+              };
 
-      {/* Featured National Initiatives */}
-      <section id="featured" className="max-w-7xl mx-auto px-6 py-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-          <div>
-            <div className="text-[11px] font-bold tracking-widest text-[#0066FF] uppercase mb-1.5">
-              Featured Research
-            </div>
-            <h2 className="text-3xl font-extrabold tracking-tight">
-              Flagship National Initiatives
-            </h2>
-          </div>
-
-          <div
-            className={`inline-flex p-1 rounded-full border ${
-              dark
-                ? "border-slate-700 bg-slate-900"
-                : "border-slate-200 bg-slate-100"
-            }`}
-          >
-            {(["soc", "honeypot", "ipv6"] as FeaturedKey[]).map((key) => (
-              <button
-                key={key}
-                onClick={() => setFeaturedTab(key)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                  featuredTab === key
-                    ? "bg-[#070B14] text-white shadow-sm"
-                    : "text-slate-500 hover:text-[#0066FF]"
-                }`}
-              >
-                {FEATURED_DATA[key].label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="rounded-3xl bg-[#070B14] text-white overflow-hidden border border-slate-800 grid lg:grid-cols-12 gap-6 p-5 sm:p-8 items-center">
-          <div className="lg:col-span-6 overflow-hidden rounded-2xl">
-            <img
-              src={currentFeatured.img}
-              alt={currentFeatured.title}
-              className="w-full h-[260px] sm:h-[320px] object-cover transition-transform duration-500 hover:scale-105"
-            />
-          </div>
-          <div className="lg:col-span-6 space-y-4">
-            <div className="text-[11px] font-bold tracking-widest text-[#3898FF] uppercase">
-              {currentFeatured.tag}
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold">
-              {currentFeatured.title}
-            </h3>
-            <p className="text-sm text-slate-300 leading-relaxed">
-              {currentFeatured.desc}
-            </p>
-            <ul className="space-y-2 text-xs text-slate-200 pt-1">
-              {currentFeatured.bullets.map((b) => (
-                <li key={b} className="flex items-center gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0066FF]" />
-                  {b}
-                </li>
-              ))}
-            </ul>
-            <div className="pt-2">
-              <button className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold tracking-wider uppercase active:scale-95 transition-all">
-                Read the Research
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Collaboration Section */}
-      <section
-        id="collaborate"
-        className={`border-y py-16 mt-8 ${
-          dark ? "border-slate-800 bg-slate-950/40" : "border-slate-200 bg-slate-50/50"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="mb-10">
-            <div className="text-[11px] font-bold tracking-widest text-[#0066FF] uppercase mb-1.5">
-              Who We Work With
-            </div>
-            <h2 className="text-3xl font-extrabold tracking-tight">
-              A center built for collaboration
-            </h2>
-            <p
-              className={`text-sm mt-2 max-w-xl ${
-                dark ? "text-slate-400" : "text-slate-600"
-              }`}
-            >
-              Researchers, industry teams, public agencies, and prospective
-              students work with SecureTech in tailored ways.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-5">
-            {[
-              {
-                icon: BookOpen,
-                title: "For researchers",
-                desc: "Publish with the center, join a research pillar, or propose a joint study utilizing our SOC and national honeypot infrastructure.",
-                cta: "Join Research",
-                darkIcon: false,
-              },
-              {
-                icon: Building2,
-                title: "For industry partners",
-                desc: "Validate detection and response practices, run pilots in the Tangerang IX environment, or sponsor applied cybersecurity programs.",
-                cta: "Start a Partnership",
-                darkIcon: true,
-              },
-              {
-                icon: GraduationCap,
-                title: "For prospective students",
-                desc: "Study cybersecurity and AI alongside the center, with a 100% scholarship available for the Master in AI Cybersecurity at SGU.",
-                cta: "Apply for Scholarship",
-                darkIcon: false,
-              },
-            ].map((card) => {
-              const Icon = card.icon;
               return (
-                <div
-                  key={card.title}
-                  className={`group rounded-2xl p-6 border transition-all hover:-translate-y-1 hover:border-[#0066FF] hover:shadow-md ${
-                    dark
-                      ? "bg-slate-900/70 border-slate-800"
-                      : "bg-white border-slate-200"
-                  }`}
-                >
+                <FadeIn key={theme.id} delay={index * 100} direction="up" className="h-full">
                   <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center mb-5 ${
-                      card.darkIcon
-                        ? "bg-[#070B14] text-white"
-                        : "bg-blue-50 text-[#0066FF]"
-                    }`}
+                    onClick={handleClick}
+                    className="group cursor-pointer h-full"
                   >
-                    <Icon className="w-5 h-5" />
+                    <Card
+                      className="
+                        p-6 h-full
+                        border border-transparent
+                        hover:border-gray-900
+                        hover:shadow-lg
+                        hover:scale-[1.03]
+                        transition-transform transition-shadow transition-colors
+                        duration-500 ease-out
+                      "
+                    >
+                      <div
+                        className="
+                          mb-4
+                          transition-transform
+                          duration-500
+                          ease-out
+                          group-hover:translate-x-1.5
+                        "
+                      >
+                        <Icon className="w-8 h-8 stroke-[1.5]" />
+                      </div>
+
+                      <h3 className="font-serif text-xl mb-2 transition-colors duration-300 group-hover:text-gray-900">
+                        {theme.title}
+                      </h3>
+
+                      <p className="text-text-secondary text-sm">
+                        {theme.description}
+                      </p>
+                    </Card>
                   </div>
-                  <h3 className="font-bold text-lg">{card.title}</h3>
-                  <p
-                    className={`text-xs leading-relaxed mt-2 mb-6 ${
-                      dark ? "text-slate-400" : "text-slate-600"
-                    }`}
-                  >
-                    {card.desc}
-                  </p>
-                  <button className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0066FF] uppercase group-hover:gap-2.5 transition-all">
-                    {card.cta}
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+                </FadeIn>
+
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* News & Publications */}
-      <section id="news" className="max-w-7xl mx-auto px-6 py-16">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <div className="text-[11px] font-bold tracking-widest text-[#0066FF] uppercase mb-1.5">
-              News &amp; Publications
-            </div>
-            <h2 className="text-3xl font-extrabold tracking-tight">
-              Latest from the center
-            </h2>
-          </div>
-
-          <div
-            className={`inline-flex p-1 rounded-full border ${
-              dark
-                ? "border-slate-700 bg-slate-900"
-                : "border-slate-200 bg-slate-100"
-            }`}
-          >
-            {(["all", "news", "research"] as NewsFilter[]).map((filter) => (
-              <button
-                key={filter}
-                onClick={() => setNewsFilter(filter)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold capitalize transition-all ${
-                  newsFilter === filter
-                    ? "bg-[#070B14] text-white shadow-sm"
-                    : "text-slate-500 hover:text-[#0066FF]"
-                }`}
-              >
-                {filter}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-5">
-          {filteredNews.map((item) => (
-            <article
-              key={item.id}
-              className={`group rounded-2xl overflow-hidden border transition-all hover:-translate-y-1 hover:border-[#0066FF] flex flex-col ${
-                dark
-                  ? "border-slate-800 bg-slate-900/60"
-                  : "border-slate-200 bg-white"
-              }`}
-            >
-              <div className="h-44 overflow-hidden bg-slate-900">
-                <img
-                  src={item.img}
-                  alt={item.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div className="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between text-[10px] font-bold tracking-widest uppercase mb-2">
-                    <span className="text-[#0066FF]">{item.tag}</span>
-                    <span className="text-slate-400">{item.year}</span>
-                  </div>
-                  <h3 className="font-bold text-base leading-snug group-hover:text-[#0066FF] transition-colors">
-                    {item.title}
-                  </h3>
-                  <p
-                    className={`text-xs leading-relaxed mt-2 ${
-                      dark ? "text-slate-400" : "text-slate-600"
-                    }`}
-                  >
-                    {item.desc}
-                  </p>
-                </div>
-                <button className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0066FF] uppercase group-hover:gap-2.5 transition-all">
-                  Read Preview
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </article>
-          ))}
+      {/* Research Hero */}
+      <section className="relative overflow-hidden bg-[#122b3f]">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 py-28">
+          <h1 className="font-serif text-4xl md:text-5xl leading-tight text-white! capitalize">
+            reach the depths of the ocean
+          </h1>
+          <span className="mt-6 text-lg text-white/80 leading-relaxed">
+            Join the Research Center to understand more quickly what science already knows,
+            so that you can discover the unknown.
+          </span>
         </div>
       </section>
 
-      {/* Partners */}
-      <section id="partners" className="max-w-7xl mx-auto px-6 py-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-          <div>
-            <div className="text-[11px] font-bold tracking-widest text-[#0066FF] uppercase mb-1.5">
-              Our Partners
-            </div>
-            <h2 className="text-3xl font-extrabold tracking-tight">
-              Built with industry and government
-            </h2>
+
+      {/* Research Page */}
+      <ResearchSplitLayout />
+
+      {/* Partners Section */}
+      {/* <section className="py-16 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <p className="text-sm text-text-tertiary uppercase tracking-wider mb-6">
+              Our industry partner(Contributor)
+            </p>
           </div>
 
-          <div
-            className={`inline-flex p-1 rounded-full border ${
-              dark
-                ? "border-slate-700 bg-slate-900"
-                : "border-slate-200 bg-slate-100"
-            }`}
-          >
-            {[
-              { id: "all", label: "All (14)" },
-              { id: "government", label: "Government (2)" },
-              { id: "industry", label: "Industry (12)" },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setPartnerFilter(tab.id as PartnerFilter)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                  partnerFilter === tab.id
-                    ? "bg-[#070B14] text-white shadow-sm"
-                    : "text-slate-500 hover:text-[#0066FF]"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3">
-          {filteredPartners.map((p) => (
-            <div
-              key={p.name}
-              className={`rounded-xl border px-3 py-4 text-center transition-all hover:border-[#0066FF] hover:-translate-y-0.5 ${
-                dark
-                  ? "border-slate-800 bg-slate-900/60"
-                  : "border-slate-200 bg-white"
-              }`}
-            >
+          <div className="flex flex-wrap items-center justify-center gap-12">
+            {partners.map((partner) => (
               <div
-                className={`font-bold text-xs ${
-                  p.type === "government" ? "text-[#0066FF]" : ""
-                }`}
+                key={partner.id}
+                className="text-2xl font-serif text-text-tertiary opacity-40 hover:opacity-60 transition-opacity"
               >
-                {p.name}
-              </div>
-              <div className="text-[9px] font-semibold tracking-wider text-slate-400 uppercase mt-1 truncate">
-                {p.sub}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Scholarship Banner */}
-        <div
-          id="scholarship"
-          className="mt-12 rounded-3xl bg-gradient-to-r from-[#070B14] via-[#0A1328] to-[#070B14] text-white p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 border border-slate-800"
-        >
-          <div className="max-w-xl">
-            <div className="text-[11px] font-bold tracking-widest text-[#3898FF] uppercase mb-2">
-              Education
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold">
-              Master in AI Cybersecurity — 100% Scholarship
-            </h3>
-            <p className="text-sm text-slate-300 mt-2">
-              Take your expertise to the next level with a scholarship-supported
-              master&apos;s program at Swiss German University, taught alongside
-              the SecureTech Research Center.
-            </p>
-          </div>
-          <button className="group shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold tracking-wider uppercase shadow-lg shadow-[#0066FF]/20 active:scale-95 transition-all">
-            Apply Now
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </button>
-        </div>
-      </section>
-
-      {/* Join Community */}
-      <section
-        className={`border-t mt-8 py-12 ${
-          dark ? "border-slate-800" : "border-slate-200"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <h2 className="text-2xl font-extrabold tracking-tight">
-              Join our research community
-            </h2>
-            <p
-              className={`text-sm mt-1.5 max-w-lg ${
-                dark ? "text-slate-400" : "text-slate-600"
-              }`}
-            >
-              We&apos;re always looking for talented researchers, students, and
-              collaborators who share our passion for defending Indonesia&apos;s
-              digital frontier.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <button
-              className={`px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase border hover:border-[#0066FF] hover:text-[#0066FF] active:scale-95 transition-all ${
-                dark
-                  ? "border-slate-700 bg-slate-900"
-                  : "border-slate-300 bg-white"
-              }`}
-            >
-              Meet the Center
-            </button>
-            <button className="px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase bg-[#070B14] text-white border border-slate-700 hover:bg-[#0066FF] hover:border-[#0066FF] active:scale-95 transition-all">
-              Apply for Fellowship
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-[#070B14] text-white border-t border-slate-800">
-        <div className="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-12 gap-8">
-          <div className="md:col-span-5 space-y-3">
-            <div className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-lg bg-white text-[#070B14] flex items-center justify-center">
-                <Shield className="w-4 h-4" />
-              </span>
-              <div>
-                <div className="font-bold text-sm">
-                  SecureTech Research Center
-                </div>
-                <div className="text-[11px] text-[#3898FF]">
-                  Defending Indonesia&apos;s Digital Frontier
-                </div>
-              </div>
-            </div>
-            <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              The Cybersecurity Research Center of Excellence at Swiss German
-              University — advancing honeypot, SOC, IPv6, OT security, and threat
-              intelligence research.
-            </p>
-          </div>
-
-          <div className="md:col-span-3 space-y-2 text-xs">
-            <div className="text-[10px] font-bold tracking-widest text-slate-500 uppercase mb-3">
-              Explore
-            </div>
-            {["Research", "Featured", "News", "Partners"].map((link) => (
-              <div key={link}>
-                <a
-                  href={`#${link.toLowerCase()}`}
-                  className="text-slate-300 hover:text-[#3898FF] transition-colors"
-                >
-                  {link}
-                </a>
+                {partner.logo}
               </div>
             ))}
           </div>
+        </div>
+      </section> */}
+      {/* Partners Section */}
+      <section className="py-20 px-6 border-t bg-surface">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="font-serif text-3xl">
+              Our Industry Partners
+            </h2>
+          </div>
 
-          <div className="md:col-span-4 space-y-2 text-xs">
-            <div className="text-[10px] font-bold tracking-widest text-slate-500 uppercase mb-3">
-              Center Location
-            </div>
-            <p className="text-slate-300 leading-relaxed">
-              Swiss German University (SGU)
-              <br />
-              The Prominence Tower, Alam Sutera
-              <br />
-              Tangerang, Banten, Indonesia
-            </p>
-            <a
-              href="https://securetech.sgu.ac.id"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-block text-[#3898FF] hover:underline pt-1"
-            >
-              securetech.sgu.ac.id
-            </a>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-8">
+            {partners.map((partner) => (
+              <div
+                key={partner.id}
+                className="
+                  group
+                  flex flex-col items-center justify-center
+                  rounded-xl border border-border
+                  bg-white p-6
+                  transition-all duration-300
+                  hover:shadow-md hover:-translate-y-1
+                "
+              >
+                {/* Logo */}
+                <div className="relative h-16 w-full mb-4 bg-black/10 rounded-lg">
+                  <Image
+                    src={partner.logo}
+                    alt={partner.name}
+                    fill
+                    className="object-contain group-hover:grayscale-0 transition-all duration-300 p-2"
+                  />
+                </div>
+
+                {/* Name */}
+                <p className="text-sm font-medium text-text-secondary text-center group-hover:text-text-primary transition-colors">
+                  {partner.name}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
-        <div className="border-t border-slate-800/80 py-4 px-6">
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between gap-2 text-[10px] text-slate-500 uppercase tracking-wider">
-            <span>© 2026 SecureTech • Swiss German University</span>
-            <span className="text-[#3898FF]">
-              White + SGU Blue + Black • ID/EN &amp; Light/Night Mode
-            </span>
+      </section>
+
+      {/* Gov Partners Section */}
+      <section className="py-20 px-6 border-t bg-surface">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="font-serif text-3xl">
+              Our Government Partners
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-8">
+            {governments.map((government) => (
+              <div
+                key={government.id}
+                className="
+                  group
+                  flex flex-col items-center justify-center
+                  rounded-xl border border-border
+                  bg-white p-6
+                  transition-all duration-300
+                  hover:shadow-md hover:-translate-y-1
+                "
+              >
+                {/* Logo */}
+                <div className="relative h-16 w-full mb-4 bg-black/10 rounded-lg">
+                  <Image
+                    src={government.logo}
+                    alt={government.name}
+                    fill
+                    className="object-contain group-hover:grayscale-0 transition-all duration-300 p-2"
+                  />
+                </div>
+
+                {/* Name */}
+                <p className="text-sm font-medium text-text-secondary text-center group-hover:text-text-primary transition-colors">
+                  {government.name}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
-      </footer>
-    </div>
+      </section>
+
+      {/* Call to Action */}
+      <section className="py-20 px-6 border-t border-border">
+        <div className="mx-auto">
+          <h2 className="font-serif text-3xl md:text-4xl mb-6 text-center">
+            Join Our Research Community
+          </h2>
+          <p className="text-text-secondary mb-10 mx-auto leading-relaxed text-center">
+            We&apos;re always looking for talented researchers, students, and
+            collaborators who share our passion for advancing knowledge.
+          </p>
+          <div className="flex items-center justify-center gap-4">
+            <Link href="/about">
+              <Button variant="outline">Meet Our Team</Button>
+            </Link>
+            <Link href="/collaborate">
+              <Button variant="solid">Apply for Fellowship</Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
