@@ -603,13 +603,13 @@ export default function HomePage() {
         <div className="bg-[#070B14] text-white text-sm py-3 px-6 border-b border-slate-800">
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 flex-wrap">
-              <span className="bg-[#0066FF] text-white font-semibold px-2.5 py-1 rounded text-xs tracking-wider uppercase">
+              <span className="bg-[#0066FF] !text-white font-semibold px-2.5 py-1 rounded text-xs tracking-wider uppercase">
                 {t.bannerBadge}
               </span>
-              <span className="text-slate-200">{t.bannerText}</span>
+              <span className="!text-slate-200">{t.bannerText}</span>
               <a
                 href="#scholarship"
-                className="underline font-medium hover:text-[#3898FF] transition-colors"
+                className="underline font-medium !text-white hover:!text-[#3898FF] transition-colors"
               >
                 {t.bannerCta}
               </a>
@@ -683,7 +683,7 @@ export default function HomePage() {
                 onClick={() => setLang("id")}
                 className={`px-3 py-1 rounded-full transition-all ${
                   lang === "id"
-                    ? "bg-[#0066FF] text-white shadow-sm"
+                    ? "bg-[#0066FF] !text-white shadow-sm"
                     : "text-slate-500 hover:text-[#0066FF]"
                 }`}
               >
@@ -693,7 +693,7 @@ export default function HomePage() {
                 onClick={() => setLang("en")}
                 className={`px-3 py-1 rounded-full transition-all ${
                   lang === "en"
-                    ? "bg-[#0066FF] text-white shadow-sm"
+                    ? "bg-[#0066FF] !text-white shadow-sm"
                     : "text-slate-500 hover:text-[#0066FF]"
                 }`}
               >
@@ -726,7 +726,7 @@ export default function HomePage() {
             </a>
             <a
               href="/auth/register"
-              className="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full text-sm font-semibold bg-[#0066FF] text-white hover:bg-[#0052CC] active:scale-95 transition-all shadow-sm"
+              className="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full text-sm font-semibold bg-[#0066FF] !text-white hover:bg-[#0052CC] active:scale-95 transition-all shadow-sm"
             >
               {t.nav.register}
             </a>
@@ -791,7 +791,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href="#research"
-                className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0066FF] text-white text-xs font-bold tracking-wider uppercase shadow-sm hover:bg-[#0052CC] hover:-translate-y-0.5 active:scale-95 transition-all"
+                className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0066FF] !text-white text-xs font-bold tracking-wider uppercase shadow-sm hover:bg-[#0052CC] hover:-translate-y-0.5 active:scale-95 transition-all"
               >
                 {t.hero.ctaPrimary}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -800,8 +800,8 @@ export default function HomePage() {
                 href="#collaborate"
                 className={`group inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold tracking-wider uppercase hover:-translate-y-0.5 active:scale-95 transition-all border ${
                   dark
-                    ? "bg-slate-900 border-slate-700 text-white hover:border-[#0066FF]"
-                    : "bg-[#070B14] border-[#070B14] text-white hover:bg-slate-800"
+                    ? "bg-slate-900 border-slate-700 !text-white hover:border-[#0066FF]"
+                    : "bg-[#070B14] border-[#070B14] !text-white hover:bg-slate-800"
                 }`}
               >
                 {t.hero.ctaSecondary}
@@ -819,20 +819,20 @@ export default function HomePage() {
                 className="w-full h-[320px] sm:h-[360px] object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/40 to-transparent" />
-              <div className="absolute top-4 left-4 inline-flex items-center gap-2 bg-[#070B14]/80 backdrop-blur px-3 py-1 rounded-full border border-slate-700 text-[10px] font-bold tracking-widest text-white uppercase">
+              <div className="absolute top-4 left-4 inline-flex items-center gap-2 bg-[#070B14]/80 backdrop-blur px-3 py-1 rounded-full border border-slate-700 text-[10px] font-bold tracking-widest !text-white uppercase">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0066FF]" />
                 SGU • SOC Lab
               </div>
-              <div className="absolute bottom-5 left-5 right-5 text-white">
-                <div className="text-[10px] font-bold tracking-widest text-[#3898FF] uppercase mb-1.5">
+              <div className="absolute bottom-5 left-5 right-5 !text-white">
+                <div className="text-[10px] font-bold tracking-widest !text-[#3898FF] uppercase mb-1.5">
                   {t.hero.featuredLabel}
                 </div>
-                <h2 className="text-xl sm:text-2xl font-bold leading-snug mb-3">
+                <h2 className="text-xl sm:text-2xl font-bold leading-snug mb-3 !text-white">
                   {t.hero.featuredTitle}
                 </h2>
                 <a
                   href="#news"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 group-hover:text-[#3898FF] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold !text-slate-100 group-hover:!text-[#3898FF] transition-colors"
                 >
                   {t.hero.readPreview}
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -969,7 +969,7 @@ export default function HomePage() {
                     alt={area.title}
                     className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
                   />
-                  <span className="absolute top-3 left-3 bg-[#070B14]/80 backdrop-blur px-2.5 py-1 rounded text-[9px] font-bold tracking-widest text-white uppercase">
+                  <span className="absolute top-3 left-3 bg-[#070B14]/80 backdrop-blur px-2.5 py-1 rounded text-[9px] font-bold tracking-widest !text-white uppercase">
                     {area.tag}
                   </span>
                 </div>
@@ -1025,7 +1025,7 @@ export default function HomePage() {
                 onClick={() => setFeaturedTab(key)}
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
                   featuredTab === key
-                    ? "bg-[#070B14] text-white shadow-sm"
+                    ? "bg-[#070B14] !text-white shadow-sm"
                     : "text-slate-500 hover:text-[#0066FF]"
                 }`}
               >
@@ -1035,7 +1035,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="rounded-3xl bg-[#070B14] text-white overflow-hidden border border-slate-800 grid lg:grid-cols-12 gap-6 p-5 sm:p-8 items-center">
+        <div className="rounded-3xl bg-[#070B14] !text-white overflow-hidden border border-slate-800 grid lg:grid-cols-12 gap-6 p-5 sm:p-8 items-center">
           <div className="lg:col-span-6 overflow-hidden rounded-2xl">
             <img
               src={currentFeatured.img}
@@ -1044,16 +1044,16 @@ export default function HomePage() {
             />
           </div>
           <div className="lg:col-span-6 space-y-4">
-            <div className="text-[11px] font-bold tracking-widest text-[#3898FF] uppercase">
+            <div className="text-[11px] font-bold tracking-widest !text-[#3898FF] uppercase">
               {currentFeatured.tag}
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold">
+            <h3 className="text-2xl sm:text-3xl font-extrabold !text-white">
               {currentFeatured.title}
             </h3>
-            <p className="text-sm text-slate-300 leading-relaxed">
+            <p className="text-sm !text-slate-200 leading-relaxed">
               {currentFeatured.desc}
             </p>
-            <ul className="space-y-2 text-xs text-slate-200 pt-1">
+            <ul className="space-y-2 text-xs !text-slate-200 pt-1">
               {currentFeatured.bullets.map((b) => (
                 <li key={b} className="flex items-center gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#0066FF]" />
@@ -1062,7 +1062,7 @@ export default function HomePage() {
               ))}
             </ul>
             <div className="pt-2">
-              <button className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold tracking-wider uppercase active:scale-95 transition-all">
+              <button className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0066FF] hover:bg-[#0052CC] !text-white text-xs font-bold tracking-wider uppercase active:scale-95 transition-all">
                 {t.featured.cta}
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </button>
@@ -1162,7 +1162,7 @@ export default function HomePage() {
                 onClick={() => setNewsFilter(filter)}
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
                   newsFilter === filter
-                    ? "bg-[#070B14] text-white shadow-sm"
+                    ? "bg-[#070B14] !text-white shadow-sm"
                     : "text-slate-500 hover:text-[#0066FF]"
                 }`}
               >
@@ -1241,7 +1241,7 @@ export default function HomePage() {
                 onClick={() => setPartnerFilter(tab.id as PartnerFilter)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                   partnerFilter === tab.id
-                    ? "bg-[#070B14] text-white shadow-sm"
+                    ? "bg-[#070B14] !text-white shadow-sm"
                     : "text-slate-500 hover:text-[#0066FF]"
                 }`}
               >
@@ -1251,7 +1251,7 @@ export default function HomePage() {
           </div>
         </div>
 
-       <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3">
           {filteredPartners.map((p) => (
             <div
               key={p.name}
@@ -1287,18 +1287,18 @@ export default function HomePage() {
         {/* Scholarship Banner */}
         <div
           id="scholarship"
-          className="mt-12 rounded-3xl bg-gradient-to-r from-[#070B14] via-[#0A1328] to-[#070B14] text-white p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 border border-slate-800"
+          className="mt-12 rounded-3xl bg-gradient-to-r from-[#070B14] via-[#0A1328] to-[#070B14] !text-white p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 border border-slate-800"
         >
           <div className="max-w-xl">
-            <div className="text-[11px] font-bold tracking-widest text-[#3898FF] uppercase mb-2">
+            <div className="text-[11px] font-bold tracking-widest !text-[#3898FF] uppercase mb-2">
               {t.scholarship.eyebrow}
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold">
+            <h3 className="text-2xl sm:text-3xl font-extrabold !text-white">
               {t.scholarship.title}
             </h3>
-            <p className="text-sm text-slate-300 mt-2">{t.scholarship.desc}</p>
+            <p className="text-sm !text-slate-200 mt-2">{t.scholarship.desc}</p>
           </div>
-          <button className="group shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold tracking-wider uppercase shadow-lg shadow-[#0066FF]/20 active:scale-95 transition-all">
+          <button className="group shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0066FF] hover:bg-[#0052CC] !text-white text-xs font-bold tracking-wider uppercase shadow-lg shadow-[#0066FF]/20 active:scale-95 transition-all">
             {t.scholarship.cta}
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </button>
@@ -1334,7 +1334,7 @@ export default function HomePage() {
             >
               {t.community.ctaSecondary}
             </button>
-            <button className="px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase bg-[#070B14] text-white border border-slate-700 hover:bg-[#0066FF] hover:border-[#0066FF] active:scale-95 transition-all">
+            <button className="px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase bg-[#070B14] !text-white border border-slate-700 hover:bg-[#0066FF] hover:border-[#0066FF] active:scale-95 transition-all">
               {t.community.ctaPrimary}
             </button>
           </div>
@@ -1342,7 +1342,7 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#070B14] text-white border-t border-slate-800">
+      <footer className="bg-[#070B14] !text-white border-t border-slate-800">
         <div className="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-12 gap-8">
           <div className="md:col-span-5 space-y-3">
             <div className="flex items-center gap-2.5">
@@ -1350,28 +1350,28 @@ export default function HomePage() {
                 <Shield className="w-4 h-4" />
               </span>
               <div>
-                <div className="font-bold text-sm">
+                <div className="font-bold text-sm !text-white">
                   SecureTech Research Center
                 </div>
-                <div className="text-[11px] text-[#3898FF]">
+                <div className="text-[11px] !text-[#3898FF]">
                   {t.footer.tagline}
                 </div>
               </div>
             </div>
-            <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
+            <p className="text-xs !text-slate-300 leading-relaxed max-w-sm">
               {t.footer.desc}
             </p>
           </div>
 
           <div className="md:col-span-3 space-y-2 text-xs">
-            <div className="text-[10px] font-bold tracking-widest text-slate-500 uppercase mb-3">
+            <div className="text-[10px] font-bold tracking-widest !text-slate-400 uppercase mb-3">
               {t.footer.exploreTitle}
             </div>
             {t.footer.exploreLinks.map((link) => (
               <div key={link.label}>
                 <a
                   href={link.href}
-                  className="text-slate-300 hover:text-[#3898FF] transition-colors"
+                  className="!text-slate-200 hover:!text-[#3898FF] transition-colors"
                 >
                   {link.label}
                 </a>
@@ -1380,10 +1380,10 @@ export default function HomePage() {
           </div>
 
           <div className="md:col-span-4 space-y-2 text-xs">
-            <div className="text-[10px] font-bold tracking-widest text-slate-500 uppercase mb-3">
+            <div className="text-[10px] font-bold tracking-widest !text-slate-400 uppercase mb-3">
               {t.footer.locationTitle}
             </div>
-            <p className="text-slate-300 leading-relaxed">
+            <p className="!text-slate-200 leading-relaxed">
               Swiss German University (SGU)
               <br />
               The Prominence Tower, Alam Sutera
@@ -1394,16 +1394,16 @@ export default function HomePage() {
               href="https://securetech.sgu.ac.id"
               target="_blank"
               rel="noreferrer"
-              className="inline-block text-[#3898FF] hover:underline pt-1"
+              className="inline-block !text-[#3898FF] hover:underline pt-1"
             >
               securetech.sgu.ac.id
             </a>
           </div>
         </div>
         <div className="border-t border-slate-800/80 py-4 px-6">
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between gap-2 text-[10px] text-slate-500 uppercase tracking-wider">
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between gap-2 text-[10px] !text-slate-400 uppercase tracking-wider">
             <span>© 2026 SecureTech • Swiss German University</span>
-            <span className="text-[#3898FF]">{t.footer.bottomNote}</span>
+            <span className="!text-[#3898FF]">{t.footer.bottomNote}</span>
           </div>
         </div>
       </footer>
