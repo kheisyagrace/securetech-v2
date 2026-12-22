@@ -1,17 +1,24 @@
 "use client";
 
 import React, { useState } from "react";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
   Building2,
   GraduationCap,
+  Menu,
   Moon,
   Shield,
   Sun,
   X,
 } from "lucide-react";
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+});
 
 type Lang = "en" | "id";
 type FeaturedKey = "soc" | "honeypot" | "ipv6";
@@ -577,8 +584,19 @@ export default function HomePage() {
   const [newsFilter, setNewsFilter] = useState<NewsFilter>("all");
   const [partnerFilter, setPartnerFilter] = useState<PartnerFilter>("all");
   const [selectedArea, setSelectedArea] = useState<string | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const t = COPY[lang];
+
+  const navLinks = [
+    { label: t.nav.home, href: "#home" },
+    { label: t.nav.about, href: "#about" },
+    { label: t.nav.education, href: "#scholarship" },
+    { label: t.nav.publications, href: "#news" },
+    { label: t.nav.services, href: "#research" },
+    { label: t.nav.news, href: "#news" },
+    { label: t.nav.collaborate, href: "#collaborate" },
+  ];
 
   const filteredNews =
     newsFilter === "all"
@@ -594,7 +612,7 @@ export default function HomePage() {
 
   return (
     <div
-      className={`min-h-screen transition-colors duration-300 ${
+      className={`${jakarta.className} min-h-screen transition-colors duration-300 ${
         dark ? "bg-[#070B14] text-slate-100" : "bg-white text-slate-900"
       }`}
     >
@@ -642,22 +660,14 @@ export default function HomePage() {
             />
             <div className="leading-tight">
               <div className="font-bold text-lg tracking-tight">SecureTech</div>
-              <div className="text-[11px] font-semibold tracking-widest text-[#0066FF] uppercase">
+              <div className="text-[11px] font-semibold tracking-[0.15em] text-[#0066FF] uppercase">
                 {t.nav.subtitle}
               </div>
             </div>
           </a>
 
           <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-base font-medium">
-            {[
-              { label: t.nav.home, href: "#home" },
-              { label: t.nav.about, href: "#about" },
-              { label: t.nav.education, href: "#scholarship" },
-              { label: t.nav.publications, href: "#news" },
-              { label: t.nav.services, href: "#research" },
-              { label: t.nav.news, href: "#news" },
-              { label: t.nav.collaborate, href: "#collaborate" },
-            ].map((item) => (
+            {navLinks.map((item) => (
               <a
                 key={item.href + item.label}
                 href={item.href}
@@ -730,8 +740,49 @@ export default function HomePage() {
             >
               {t.nav.register}
             </a>
+
+            {/* Mobile Menu Toggle */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className={`lg:hidden w-10 h-10 rounded-full border flex items-center justify-center transition-all hover:border-[#0066FF] hover:text-[#0066FF] ${
+                dark
+                  ? "border-slate-700 bg-slate-900 text-slate-200"
+                  : "border-slate-200 bg-white text-slate-700"
+              }`}
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
+            </button>
           </div>
         </div>
+
+        {/* Mobile Dropdown Menu */}
+        {mobileMenuOpen && (
+          <div
+            className={`lg:hidden border-t px-6 py-4 space-y-2 ${
+              dark
+                ? "bg-[#070B14] border-slate-800"
+                : "bg-white border-slate-200"
+            }`}
+          >
+            {navLinks.map((item) => (
+              <a
+                key={item.href + item.label}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`block py-2 text-sm font-medium transition-colors hover:text-[#0066FF] ${
+                  dark ? "text-slate-200" : "text-slate-700"
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        )}
       </header>
 
       {/* Hero Section */}
@@ -824,7 +875,7 @@ export default function HomePage() {
                 SGU • SOC Lab
               </div>
               <div className="absolute bottom-5 left-5 right-5 !text-white">
-                <div className="text-[10px] font-bold tracking-widest !text-[#3898FF] uppercase mb-1.5">
+                <div className="text-[10px] font-semibold tracking-[0.15em] !text-[#3898FF] uppercase mb-1.5">
                   {t.hero.featuredLabel}
                 </div>
                 <h2 className="text-xl sm:text-2xl font-bold leading-snug mb-3 !text-white">
@@ -922,7 +973,7 @@ export default function HomePage() {
       <section id="research" className="max-w-7xl mx-auto px-6 py-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <div className="text-[11px] font-bold tracking-widest text-[#0066FF] uppercase mb-2">
+            <div className="text-xs font-semibold tracking-[0.15em] text-[#0066FF] uppercase mb-2">
               {t.research.eyebrow}
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight">
@@ -989,7 +1040,7 @@ export default function HomePage() {
                       {area.desc}
                     </p>
                   </div>
-                  <div className="pt-4 mt-4 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-[11px] font-bold tracking-wider text-[#0066FF] uppercase">
+                  <div className="pt-4 mt-4 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold tracking-[0.12em] text-[#0066FF] uppercase">
                     <span>{isSelected ? t.research.close : t.research.explore}</span>
                     <span>{isSelected ? "−" : "→"}</span>
                   </div>
@@ -1004,7 +1055,7 @@ export default function HomePage() {
       <section id="featured" className="max-w-7xl mx-auto px-6 py-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
-            <div className="text-[11px] font-bold tracking-widest text-[#0066FF] uppercase mb-1.5">
+            <div className="text-xs font-semibold tracking-[0.15em] text-[#0066FF] uppercase mb-1.5">
               {t.featured.eyebrow}
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight">
@@ -1044,7 +1095,7 @@ export default function HomePage() {
             />
           </div>
           <div className="lg:col-span-6 space-y-4">
-            <div className="text-[11px] font-bold tracking-widest !text-[#3898FF] uppercase">
+            <div className="text-xs font-semibold tracking-[0.15em] !text-[#3898FF] uppercase">
               {currentFeatured.tag}
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold !text-white">
@@ -1082,7 +1133,7 @@ export default function HomePage() {
       >
         <div className="max-w-7xl mx-auto px-6">
           <div className="mb-10">
-            <div className="text-[11px] font-bold tracking-widest text-[#0066FF] uppercase mb-1.5">
+            <div className="text-xs font-semibold tracking-[0.15em] text-[#0066FF] uppercase mb-1.5">
               {t.collaborate.eyebrow}
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight">
@@ -1126,7 +1177,7 @@ export default function HomePage() {
                   >
                     {card.desc}
                   </p>
-                  <button className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0066FF] uppercase group-hover:gap-2.5 transition-all">
+                  <button className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.12em] text-[#0066FF] uppercase group-hover:gap-2.5 transition-all">
                     {card.cta}
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
@@ -1141,7 +1192,7 @@ export default function HomePage() {
       <section id="news" className="max-w-7xl mx-auto px-6 py-16">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <div className="text-[11px] font-bold tracking-widest text-[#0066FF] uppercase mb-1.5">
+            <div className="text-xs font-semibold tracking-[0.15em] text-[#0066FF] uppercase mb-1.5">
               {t.news.eyebrow}
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight">
@@ -1191,7 +1242,7 @@ export default function HomePage() {
               </div>
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between text-[10px] font-bold tracking-widest uppercase mb-2">
+                  <div className="flex items-center justify-between text-[10px] font-semibold tracking-[0.14em] uppercase mb-2">
                     <span className="text-[#0066FF]">{item.tag}</span>
                     <span className="text-slate-400">{item.year}</span>
                   </div>
@@ -1206,7 +1257,7 @@ export default function HomePage() {
                     {item.desc}
                   </p>
                 </div>
-                <button className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0066FF] uppercase group-hover:gap-2.5 transition-all">
+                <button className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.12em] text-[#0066FF] uppercase group-hover:gap-2.5 transition-all">
                   {t.news.readPreview}
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
@@ -1220,7 +1271,7 @@ export default function HomePage() {
       <section id="partners" className="max-w-7xl mx-auto px-6 py-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
-            <div className="text-[11px] font-bold tracking-widest text-[#0066FF] uppercase mb-1.5">
+            <div className="text-xs font-semibold tracking-[0.15em] text-[#0066FF] uppercase mb-1.5">
               {t.partners.eyebrow}
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight">
@@ -1290,7 +1341,7 @@ export default function HomePage() {
           className="mt-12 rounded-3xl bg-gradient-to-r from-[#070B14] via-[#0A1328] to-[#070B14] !text-white p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 border border-slate-800"
         >
           <div className="max-w-xl">
-            <div className="text-[11px] font-bold tracking-widest !text-[#3898FF] uppercase mb-2">
+            <div className="text-xs font-semibold tracking-[0.15em] !text-[#3898FF] uppercase mb-2">
               {t.scholarship.eyebrow}
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold !text-white">
