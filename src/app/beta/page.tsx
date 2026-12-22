@@ -159,7 +159,7 @@ const COPY = {
             "Incident response and readiness",
             "SOC governance and measurement",
           ],
-          img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&/images/ipv6.png&q=80",
+          img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80",
         },
         honeypot: {
           label: "Honeypot",
@@ -171,7 +171,7 @@ const COPY = {
             "Automated IOC enrichment via MISP",
             "Real-time attack pattern correlation",
           ],
-          img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&/images/ipv6.png&q=80",
+          img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80",
         },
         ipv6: {
           label: "IPv6 / Tangerang IX",
@@ -183,7 +183,7 @@ const COPY = {
             "RPKI & BGP routing hygiene research",
             "National adoption benchmarking toward 2030",
           ],
-          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&/images/ipv6.png&q=80",
+          img: "/images/ipv6.png",
         },
       },
     },
@@ -421,7 +421,7 @@ const COPY = {
             "Respons insiden dan kesiapsiagaan",
             "Tata kelola dan pengukuran kinerja SOC",
           ],
-          img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&/images/ipv6.png&q=80",
+          img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80",
         },
         honeypot: {
           label: "Honeypot",
@@ -433,7 +433,7 @@ const COPY = {
             "Pengayaan IOC otomatis melalui MISP",
             "Korelasi pola serangan secara real-time",
           ],
-          img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&/images/ipv6.png&q=80",
+          img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80",
         },
         ipv6: {
           label: "IPv6 / Tangerang IX",
@@ -445,7 +445,7 @@ const COPY = {
             "Riset higienitas routing RPKI & BGP",
             "Tolok ukur adopsi nasional menuju 2030",
           ],
-          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&/images/ipv6.png&q=80",
+          img: "/images/ipv6.png",
         },
       },
     },
@@ -865,7 +865,7 @@ export default function HomePage() {
           <div className="lg:col-span-6">
             <div className="relative rounded-2xl overflow-hidden bg-[#070B14] shadow-xl group cursor-pointer border border-slate-800">
               <img
-                src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&/images/ipv6.png&q=80"
+                src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80"
                 alt="SGU SOC Lab"
                 className="w-full h-[320px] sm:h-[360px] object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"
               />
