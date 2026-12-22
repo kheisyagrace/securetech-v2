@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Newsreader, Inter } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import AnnouncementBar from "@/components/AnnouncementBar";
 import { Toaster } from "sonner";
 
 const newsreader = Newsreader({
@@ -82,10 +80,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${newsreader.variable} ${inter.variable} antialiased bg-[#eaf2f8]`}
+        className={`${newsreader.variable} ${inter.variable} antialiased bg-white`}
       >
-        <Navbar />
-        <AnnouncementBar />
+        {/* <Navbar /> */}
+        {/* <AnnouncementBar /> */}
         <Toaster position="top-center" richColors />
         {children}
       </body>
