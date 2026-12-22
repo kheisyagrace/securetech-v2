@@ -18,146 +18,556 @@ type FeaturedKey = "soc" | "honeypot" | "ipv6";
 type NewsFilter = "all" | "news" | "research";
 type PartnerFilter = "all" | "government" | "industry";
 
-const RESEARCH_AREAS = [
-  {
-    id: "honeypot",
-    tag: "THREAT TELEMETRY",
-    title: "Cyber Deception (Honeypot)",
-    desc: "Deception infrastructure observing and sharing cyberattack intelligence across Indonesia.",
-    img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "soc",
-    tag: "CYBER DEFENSE",
-    title: "Security Operations Center",
-    desc: "Transforming reactive alert handling into resilient, intelligence-driven cyber defense.",
-    img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "ipv6",
-    tag: "NETWORK INFRASTRUCTURE",
-    title: "IPv6 Development",
-    desc: "Supporting Indonesia's 31% IPv6 adoption target by 2030 via Netciti & Tangerang IX.",
-    img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "ot",
-    tag: "CRITICAL INFRASTRUCTURE",
-    title: "OT Security",
-    desc: "Protecting industrial control systems (ICS), SCADA networks, and critical infrastructure.",
-    img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "lms",
-    tag: "CYBER EDUCATION",
-    title: "Learning Management Platform",
-    desc: "Accessible, data-driven, outcome-oriented lifelong learning and cybersecurity upskilling.",
-    img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "intel",
-    tag: "PROACTIVE DEFENSE",
-    title: "Threat Intelligence",
-    desc: "Turning raw threat telemetry into operational methodologies for proactive cyber defense.",
-    img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
-  },
-];
-
-const FEATURED_DATA: Record<
-  FeaturedKey,
-  {
-    label: string;
-    tag: string;
-    title: string;
-    desc: string;
-    bullets: string[];
-    img: string;
-  }
-> = {
-  soc: {
-    label: "SOC",
-    tag: "CYBER DEFENSE",
-    title: "Security Operations Center",
-    desc: "The Security Operations Center (SOC) Research Center of Excellence focuses on advancing rigorous, ethical, and operationally validated SOC research, transforming SOCs into resilient, intelligence-driven, and governable cyber-defense systems.",
-    bullets: [
-      "Detection engineering and validation",
-      "Incident response and readiness",
-      "SOC governance and measurement",
+const COPY = {
+  en: {
+    bannerBadge: "Scholarship",
+    bannerText:
+      "100% Scholarship available for Master in AI Cybersecurity at Swiss German University.",
+    bannerCta: "Apply Now",
+    nav: {
+      subtitle: "SGU Research Center",
+      home: "Home",
+      about: "About",
+      education: "Education",
+      publications: "Publications",
+      services: "Services",
+      news: "News",
+      collaborate: "Collaborate",
+      login: "Login",
+      register: "Register",
+    },
+    hero: {
+      badge: "Swiss German University • Tangerang",
+      titleLine1: "Cybersecurity",
+      titleLine2: "Research Center",
+      titleHighlight: "of Excellence",
+      taglinePrefix: "SecureTech Research Center",
+      taglineSuffix: "| Defending Indonesia's Digital Frontier",
+      desc: "A multidisciplinary research center at Swiss German University advancing cyber deception, SOC engineering, IPv6 infrastructure, OT security, and threat intelligence with industry and government.",
+      ctaPrimary: "Explore Research",
+      ctaSecondary: "Join Us",
+      featuredLabel: "Featured News",
+      featuredTitle:
+        "Protecting the Digital Classroom & Advancing Next-Gen SOC Operations at SGU",
+      readPreview: "Read Preview",
+    },
+    stats: [
+      {
+        value: "06",
+        label: "Research Areas",
+        sub: "Core cybersecurity pillars",
+        href: "#research",
+        accent: false,
+        icon: "shield",
+      },
+      {
+        value: "12",
+        label: "Industry Partners",
+        sub: "Active tech collaborations",
+        href: "#partners",
+        accent: false,
+        icon: "building",
+      },
+      {
+        value: "02",
+        label: "Government Partners",
+        sub: "BSSN & BRIN alignment",
+        href: "#partners",
+        accent: true,
+        icon: "book",
+      },
+      {
+        value: "01",
+        label: "Security Ops Center",
+        sub: "Dedicated SGU SOC lab",
+        href: "#featured",
+        accent: false,
+        icon: "grad",
+      },
     ],
-    img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80",
+    research: {
+      eyebrow: "Research Areas",
+      title: "Our work spans multiple disciplines",
+      desc: "Unified into 6 concise interactive cards—click any research area to inspect details without endless scrolling.",
+      hint: "CLICK ANY CARD FOR FULL DETAIL",
+      explore: "Explore Area",
+      close: "Close Preview",
+      areas: [
+        {
+          id: "honeypot",
+          tag: "THREAT TELEMETRY",
+          title: "Cyber Deception (Honeypot)",
+          desc: "Deception infrastructure observing and sharing cyberattack intelligence across Indonesia.",
+          img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          id: "soc",
+          tag: "CYBER DEFENSE",
+          title: "Security Operations Center",
+          desc: "Transforming reactive alert handling into resilient, intelligence-driven cyber defense.",
+          img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          id: "ipv6",
+          tag: "NETWORK INFRASTRUCTURE",
+          title: "IPv6 Development",
+          desc: "Supporting Indonesia's 31% IPv6 adoption target by 2030 via Netciti & Tangerang IX.",
+          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          id: "ot",
+          tag: "CRITICAL INFRASTRUCTURE",
+          title: "OT Security",
+          desc: "Protecting industrial control systems (ICS), SCADA networks, and critical infrastructure.",
+          img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          id: "lms",
+          tag: "CYBER EDUCATION",
+          title: "Learning Management Platform",
+          desc: "Accessible, data-driven, outcome-oriented lifelong learning and cybersecurity upskilling.",
+          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          id: "intel",
+          tag: "PROACTIVE DEFENSE",
+          title: "Threat Intelligence",
+          desc: "Turning raw threat telemetry into operational methodologies for proactive cyber defense.",
+          img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+        },
+      ],
+    },
+    featured: {
+      eyebrow: "Featured Research",
+      title: "Flagship National Initiatives",
+      cta: "Read the Research",
+      data: {
+        soc: {
+          label: "SOC",
+          tag: "CYBER DEFENSE",
+          title: "Security Operations Center",
+          desc: "The Security Operations Center (SOC) Research Center of Excellence focuses on advancing rigorous, ethical, and operationally validated SOC research, transforming SOCs into resilient, intelligence-driven, and governable cyber-defense systems.",
+          bullets: [
+            "Detection engineering and validation",
+            "Incident response and readiness",
+            "SOC governance and measurement",
+          ],
+          img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80",
+        },
+        honeypot: {
+          label: "Honeypot",
+          tag: "THREAT TELEMETRY",
+          title: "IHP-Honeypot Network",
+          desc: "A collaborative deception sensor network capturing real-world intrusion attempts, SSH brute-force patterns, and malware payloads to strengthen national cyber resilience across academia and industry.",
+          bullets: [
+            "Distributed sensor deployment & telemetry",
+            "Automated IOC enrichment via MISP",
+            "Real-time attack pattern correlation",
+          ],
+          img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80",
+        },
+        ipv6: {
+          label: "IPv6 / Tangerang IX",
+          tag: "NETWORK INFRASTRUCTURE",
+          title: "IPv6 & Tangerang IX Readiness",
+          desc: "Partnering with Netciti and network operators to accelerate Indonesia's transition toward IPv6 infrastructure, improving routing security, scalability, and latency benchmarks.",
+          bullets: [
+            "Dual-stack & IPv6-only lab testbeds",
+            "RPKI & BGP routing hygiene research",
+            "National adoption benchmarking toward 2030",
+          ],
+          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=1000&q=80",
+        },
+      },
+    },
+    collaborate: {
+      eyebrow: "Who We Work With",
+      title: "A center built for collaboration",
+      desc: "Researchers, industry teams, public agencies, and prospective students work with SecureTech in tailored ways.",
+      cards: [
+        {
+          icon: "book",
+          title: "For researchers",
+          desc: "Publish with the center, join a research pillar, or propose a joint study utilizing our SOC and national honeypot infrastructure.",
+          cta: "Join Research",
+          darkIcon: false,
+        },
+        {
+          icon: "building",
+          title: "For industry partners",
+          desc: "Validate detection and response practices, run pilots in the Tangerang IX environment, or sponsor applied cybersecurity programs.",
+          cta: "Start a Partnership",
+          darkIcon: true,
+        },
+        {
+          icon: "grad",
+          title: "For prospective students",
+          desc: "Study cybersecurity and AI alongside the center, with a 100% scholarship available for the Master in AI Cybersecurity at SGU.",
+          cta: "Apply for Scholarship",
+          darkIcon: false,
+        },
+      ],
+    },
+    news: {
+      eyebrow: "News & Publications",
+      title: "Latest from the center",
+      filters: { all: "All", news: "News", research: "Research" },
+      readPreview: "Read Preview",
+      items: [
+        {
+          id: 1,
+          type: "news" as const,
+          tag: "FEATURED BLOG",
+          year: "2026",
+          title:
+            "Protecting the Digital Classroom: Lessons from the Canvas Security Incident",
+          desc: "Architectural and operational lessons for universities hardening Learning Management Systems against modern cyber threats.",
+          img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          id: 2,
+          type: "news" as const,
+          tag: "INFRASTRUCTURE",
+          year: "2026",
+          title:
+            "Accelerating Indonesia's 2030 IPv6 Readiness Through Tangerang IX",
+          desc: "How SGU and Netciti collaborate on network engineering research to reach Indonesia's 31% IPv6 adoption goal.",
+          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          id: 3,
+          type: "research" as const,
+          tag: "RESEARCH",
+          year: "2026",
+          title:
+            "Strengthening National Cyber Resilience via Collaborative Honeypot Telemetry",
+          desc: "Systematic collection, analysis, and sharing of cyberattack telemetry across academia, government, and industry.",
+          img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+        },
+      ],
+    },
+    partners: {
+      eyebrow: "Our Partners",
+      title: "Built with industry and government",
+      tabs: [
+        { id: "all", label: "All (14)" },
+        { id: "government", label: "Government (2)" },
+        { id: "industry", label: "Industry (12)" },
+      ],
+    },
+    scholarship: {
+      eyebrow: "Education",
+      title: "Master in AI Cybersecurity — 100% Scholarship",
+      desc: "Take your expertise to the next level with a scholarship-supported master's program at Swiss German University, taught alongside the SecureTech Research Center.",
+      cta: "Apply Now",
+    },
+    community: {
+      title: "Join our research community",
+      desc: "We're always looking for talented researchers, students, and collaborators who share our passion for defending Indonesia's digital frontier.",
+      ctaSecondary: "Meet the Center",
+      ctaPrimary: "Apply for Fellowship",
+    },
+    footer: {
+      tagline: "Defending Indonesia's Digital Frontier",
+      desc: "The Cybersecurity Research Center of Excellence at Swiss German University — advancing honeypot, SOC, IPv6, OT security, and threat intelligence research.",
+      exploreTitle: "Explore",
+      exploreLinks: [
+        { label: "Research", href: "#research" },
+        { label: "Featured", href: "#featured" },
+        { label: "News", href: "#news" },
+        { label: "Partners", href: "#partners" },
+      ],
+      locationTitle: "Center Location",
+      bottomNote: "White + SGU Blue + Black • ID/EN & Light/Night Mode",
+    },
   },
-  honeypot: {
-    label: "Honeypot",
-    tag: "THREAT TELEMETRY",
-    title: "IHP-Honeypot Network",
-    desc: "A collaborative deception sensor network capturing real-world intrusion attempts, SSH brute-force patterns, and malware payloads to strengthen national cyber resilience across academia and industry.",
-    bullets: [
-      "Distributed sensor deployment & telemetry",
-      "Automated IOC enrichment via MISP",
-      "Real-time attack pattern correlation",
+  id: {
+    bannerBadge: "Beasiswa",
+    bannerText:
+      "Beasiswa 100% tersedia untuk Magister AI Cybersecurity di Swiss German University.",
+    bannerCta: "Daftar Sekarang",
+    nav: {
+      subtitle: "Pusat Riset SGU",
+      home: "Beranda",
+      about: "Tentang",
+      education: "Pendidikan",
+      publications: "Publikasi",
+      services: "Layanan",
+      news: "Berita",
+      collaborate: "Kolaborasi",
+      login: "Masuk",
+      register: "Daftar",
+    },
+    hero: {
+      badge: "Swiss German University • Tangerang",
+      titleLine1: "Pusat Riset",
+      titleLine2: "Keamanan Siber",
+      titleHighlight: "Unggulan",
+      taglinePrefix: "SecureTech Research Center",
+      taglineSuffix: "| Menjaga Garda Digital Indonesia",
+      desc: "Pusat riset multidisiplin di Swiss German University yang mengembangkan cyber deception, rekayasa SOC, infrastruktur IPv6, keamanan OT, dan threat intelligence bersama industri dan pemerintah.",
+      ctaPrimary: "Jelajahi Riset",
+      ctaSecondary: "Gabung Bersama Kami",
+      featuredLabel: "Berita Utama",
+      featuredTitle:
+        "Melindungi Ruang Kelas Digital & Memajukan Operasional SOC Generasi Berikutnya di SGU",
+      readPreview: "Baca Ringkasan",
+    },
+    stats: [
+      {
+        value: "06",
+        label: "Bidang Riset",
+        sub: "Pilar inti keamanan siber",
+        href: "#research",
+        accent: false,
+        icon: "shield",
+      },
+      {
+        value: "12",
+        label: "Mitra Industri",
+        sub: "Kolaborasi teknologi aktif",
+        href: "#partners",
+        accent: false,
+        icon: "building",
+      },
+      {
+        value: "02",
+        label: "Mitra Pemerintah",
+        sub: "Sinergi BSSN & BRIN",
+        href: "#partners",
+        accent: true,
+        icon: "book",
+      },
+      {
+        value: "01",
+        label: "Security Ops Center",
+        sub: "Lab SOC khusus SGU",
+        href: "#featured",
+        accent: false,
+        icon: "grad",
+      },
     ],
-    img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80",
+    research: {
+      eyebrow: "Bidang Riset",
+      title: "Pekerjaan kami mencakup berbagai disiplin ilmu",
+      desc: "Dirangkum dalam 6 kartu interaktif—klik bidang riset mana saja untuk melihat detailnya tanpa perlu scroll panjang.",
+      hint: "KLIK KARTU UNTUK DETAIL LENGKAP",
+      explore: "Jelajahi Bidang",
+      close: "Tutup Ringkasan",
+      areas: [
+        {
+          id: "honeypot",
+          tag: "TELEMETRI ANCAMAN",
+          title: "Cyber Deception (Honeypot)",
+          desc: "Infrastruktur deception untuk mengamati dan berbagi intelijen serangan siber di seluruh Indonesia.",
+          img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          id: "soc",
+          tag: "PERTAHANAN SIBER",
+          title: "Security Operations Center",
+          desc: "Mengubah penanganan peringatan reaktif menjadi pertahanan siber yang tangguh dan berbasis intelijen.",
+          img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          id: "ipv6",
+          tag: "INFRASTRUKTUR JARINGAN",
+          title: "Pengembangan IPv6",
+          desc: "Mendukung target adopsi IPv6 Indonesia 31% pada 2030 melalui Netciti & Tangerang IX.",
+          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          id: "ot",
+          tag: "INFRASTRUKTUR KRITIS",
+          title: "Keamanan OT",
+          desc: "Melindungi sistem kontrol industri (ICS), jaringan SCADA, dan infrastruktur kritis nasional.",
+          img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          id: "lms",
+          tag: "EDUKASI SIBER",
+          title: "Platform Manajemen Pembelajaran",
+          desc: "Pembelajaran sepanjang hayat dan peningkatan keahlian keamanan siber yang mudah diakses dan berbasis data.",
+          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          id: "intel",
+          tag: "PERTAHANAN PROAKTIF",
+          title: "Threat Intelligence",
+          desc: "Mengolah telemetri ancaman mentah menjadi metodologi operasional untuk pertahanan siber proaktif.",
+          img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+        },
+      ],
+    },
+    featured: {
+      eyebrow: "Riset Unggulan",
+      title: "Inisiatif Nasional Utama",
+      cta: "Baca Riset",
+      data: {
+        soc: {
+          label: "SOC",
+          tag: "PERTAHANAN SIBER",
+          title: "Security Operations Center",
+          desc: "Pusat Riset Unggulan SOC berfokus pada riset operasional yang ketat, etis, dan tervalidasi—mengubah SOC menjadi sistem pertahanan siber yang tangguh, berbasis intelijen, dan terkelola dengan baik.",
+          bullets: [
+            "Rekayasa dan validasi deteksi ancaman",
+            "Respons insiden dan kesiapsiagaan",
+            "Tata kelola dan pengukuran kinerja SOC",
+          ],
+          img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80",
+        },
+        honeypot: {
+          label: "Honeypot",
+          tag: "TELEMETRI ANCAMAN",
+          title: "Jaringan IHP-Honeypot",
+          desc: "Jaringan sensor deception kolaboratif yang menangkap percobaan intrusi nyata, pola brute-force SSH, dan payload malware untuk memperkuat ketahanan siber nasional di kalangan akademisi dan industri.",
+          bullets: [
+            "Penerapan sensor terdistribusi & telemetri",
+            "Pengayaan IOC otomatis melalui MISP",
+            "Korelasi pola serangan secara real-time",
+          ],
+          img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80",
+        },
+        ipv6: {
+          label: "IPv6 / Tangerang IX",
+          tag: "INFRASTRUKTUR JARINGAN",
+          title: "Kesiapan IPv6 & Tangerang IX",
+          desc: "Bermitra dengan Netciti dan operator jaringan untuk mempercepat transisi Indonesia menuju infrastruktur IPv6, meningkatkan keamanan routing, skalabilitas, dan tolok ukur latensi.",
+          bullets: [
+            "Testbed lab dual-stack & IPv6-only",
+            "Riset higienitas routing RPKI & BGP",
+            "Tolok ukur adopsi nasional menuju 2030",
+          ],
+          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=1000&q=80",
+        },
+      },
+    },
+    collaborate: {
+      eyebrow: "Mitra Kolaborasi",
+      title: "Pusat riset yang dibangun untuk kolaborasi",
+      desc: "Peneliti, tim industri, instansi publik, dan calon mahasiswa dapat bekerja sama dengan SecureTech sesuai kebutuhan masing-masing.",
+      cards: [
+        {
+          icon: "book",
+          title: "Untuk peneliti",
+          desc: "Publikasikan riset bersama kami, bergabung dengan pilar riset, atau ajukan studi kolaboratif memanfaatkan infrastruktur SOC dan honeypot nasional.",
+          cta: "Gabung Riset",
+          darkIcon: false,
+        },
+        {
+          icon: "building",
+          title: "Untuk mitra industri",
+          desc: "Validasi praktik deteksi dan respons, jalankan proyek uji coba di lingkungan Tangerang IX, atau sponsori program keamanan siber terapan.",
+          cta: "Mulai Kemitraan",
+          darkIcon: true,
+        },
+        {
+          icon: "grad",
+          title: "Untuk calon mahasiswa",
+          desc: "Pelajari keamanan siber dan AI langsung bersama pusat riset, dengan beasiswa 100% tersedia untuk Magister AI Cybersecurity di SGU.",
+          cta: "Daftar Beasiswa",
+          darkIcon: false,
+        },
+      ],
+    },
+    news: {
+      eyebrow: "Berita & Publikasi",
+      title: "Terbaru dari pusat riset",
+      filters: { all: "Semua", news: "Berita", research: "Riset" },
+      readPreview: "Baca Ringkasan",
+      items: [
+        {
+          id: 1,
+          type: "news" as const,
+          tag: "BLOG UNGGULAN",
+          year: "2026",
+          title:
+            "Melindungi Ruang Kelas Digital: Pelajaran dari Insiden Keamanan Canvas",
+          desc: "Pelajaran arsitektur dan operasional bagi universitas dalam memperkuat Learning Management System dari ancaman siber modern.",
+          img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          id: 2,
+          type: "news" as const,
+          tag: "INFRASTRUKTUR",
+          year: "2026",
+          title:
+            "Mempercepat Kesiapan IPv6 Indonesia 2030 Melalui Tangerang IX",
+          desc: "Bagaimana SGU dan Netciti berkolaborasi dalam riset rekayasa jaringan untuk mencapai target adopsi IPv6 Indonesia sebesar 31%.",
+          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          id: 3,
+          type: "research" as const,
+          tag: "RISET",
+          year: "2026",
+          title:
+            "Memperkuat Ketahanan Siber Nasional via Telemetri Honeypot Kolaboratif",
+          desc: "Pengumpulan, analisis, dan berbagi telemetri serangan siber secara sistematis di kalangan akademisi, pemerintah, dan industri.",
+          img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+        },
+      ],
+    },
+    partners: {
+      eyebrow: "Mitra Kami",
+      title: "Dibangun bersama industri dan pemerintah",
+      tabs: [
+        { id: "all", label: "Semua (14)" },
+        { id: "government", label: "Pemerintah (2)" },
+        { id: "industry", label: "Industri (12)" },
+      ],
+    },
+    scholarship: {
+      eyebrow: "Pendidikan",
+      title: "Magister AI Cybersecurity — Beasiswa 100%",
+      desc: "Tingkatkan keahlian Anda ke level berikutnya melalui program magister berbeasiswa di Swiss German University yang diajarkan langsung bersama SecureTech Research Center.",
+      cta: "Daftar Sekarang",
+    },
+    community: {
+      title: "Bergabunglah dengan komunitas riset kami",
+      desc: "Kami selalu terbuka bagi peneliti, mahasiswa, dan kolaborator berbakat yang memiliki semangat menjaga garda digital Indonesia.",
+      ctaSecondary: "Kenali Pusat Riset",
+      ctaPrimary: "Daftar Fellowship",
+    },
+    footer: {
+      tagline: "Menjaga Garda Digital Indonesia",
+      desc: "Pusat Riset Keamanan Siber Unggulan di Swiss German University — mengembangkan riset honeypot, SOC, IPv6, keamanan OT, dan threat intelligence.",
+      exploreTitle: "Jelajahi",
+      exploreLinks: [
+        { label: "Riset", href: "#research" },
+        { label: "Unggulan", href: "#featured" },
+        { label: "Berita", href: "#news" },
+        { label: "Mitra", href: "#partners" },
+      ],
+      locationTitle: "Lokasi Pusat Riset",
+      bottomNote: "Putih + Biru SGU + Hitam • Mode ID/EN & Terang/Gelap",
+    },
   },
-  ipv6: {
-    label: "IPv6 / Tangerang IX",
-    tag: "NETWORK INFRASTRUCTURE",
-    title: "IPv6 & Tangerang IX Readiness",
-    desc: "Partnering with Netciti and network operators to accelerate Indonesia's transition toward IPv6 infrastructure, improving routing security, scalability, and latency benchmarks.",
-    bullets: [
-      "Dual-stack & IPv6-only lab testbeds",
-      "RPKI & BGP routing hygiene research",
-      "National adoption benchmarking toward 2030",
-    ],
-    img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=1000&q=80",
-  },
-};
-
-const NEWS_ITEMS = [
-  {
-    id: 1,
-    type: "news" as const,
-    tag: "FEATURED BLOG",
-    year: "2026",
-    title: "Protecting the Digital Classroom: Lessons from the Canvas Security Incident",
-    desc: "Architectural and operational lessons for universities hardening Learning Management Systems against modern cyber threats.",
-    img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: 2,
-    type: "news" as const,
-    tag: "INFRASTRUCTURE",
-    year: "2026",
-    title: "Accelerating Indonesia's 2030 IPv6 Readiness Through Tangerang IX",
-    desc: "How SGU and Netciti collaborate on network engineering research to reach Indonesia's 31% IPv6 adoption goal.",
-    img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: 3,
-    type: "research" as const,
-    tag: "RESEARCH",
-    year: "2026",
-    title: "Strengthening National Cyber Resilience via Collaborative Honeypot Telemetry",
-    desc: "Systematic collection, analysis, and sharing of cyberattack telemetry across academia, government, and industry.",
-    img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
-  },
-];
+} as const;
 
 const PARTNERS = [
-  { name: "BSSN", sub: "GOVERNMENT", type: "government" as const },
-  { name: "BRIN", sub: "GOVERNMENT", type: "government" as const },
-  { name: "ACSI", sub: "INDUSTRY", type: "industry" as const },
-  { name: "ALFA SIBER", sub: "INDUSTRY", type: "industry" as const },
-  { name: "AMANDATA", sub: "INDUSTRY", type: "industry" as const },
-  { name: "APNIC", sub: "INDUSTRY", type: "industry" as const },
-  { name: "ARUBA", sub: "INDUSTRY", type: "industry" as const },
-  { name: "IHP", sub: "INDUSTRY", type: "industry" as const },
-  { name: "SOFTCHECK", sub: "INDUSTRY", type: "industry" as const },
-  { name: "XYNEXIS", sub: "INDUSTRY", type: "industry" as const },
-  { name: "NETCITI", sub: "INDUSTRY", type: "industry" as const },
-  { name: "PT GSK", sub: "GARUDA SOLUSI..", type: "industry" as const },
-  { name: "MGI", sub: "MITRA GERBANG..", type: "industry" as const },
-  { name: "Nexera", sub: "INDUSTRY", type: "industry" as const },
+  { name: "BSSN", sub: "GOVERNMENT", type: "government" as const, logo: "/images/partner-industry/logo-bssn.png" },
+  { name: "BRIN", sub: "GOVERNMENT", type: "government" as const, logo: "/images/partner-industry/logo-brin.svg" },
+  { name: "ACSI", sub: "INDUSTRY", type: "industry" as const, logo: "/images/partner-industry/logo-acsi.png" },
+  { name: "ALFA SIBER", sub: "INDUSTRY", type: "industry" as const, logo: "/images/partner-industry/logo-alfasiber.png" },
+  { name: "AMANDATA", sub: "INDUSTRY", type: "industry" as const, logo: "/images/partner-industry/logo-amandata.png" },
+  { name: "APNIC", sub: "INDUSTRY", type: "industry" as const, logo: "/images/partner-industry/logo-apnic.webp" },
+  { name: "ARUBA", sub: "INDUSTRY", type: "industry" as const, logo: "/images/partner-industry/logo-aruba.svg" },
+  { name: "IHP", sub: "INDUSTRY", type: "industry" as const, logo: "/images/partner-industry/logo-ihp.png" },
+  { name: "SOFTCHECK", sub: "INDUSTRY", type: "industry" as const, logo: "/images/partner-industry/logo-softscheck.svg" },
+  { name: "XYNEXIS", sub: "INDUSTRY", type: "industry" as const, logo: "/images/partner-industry/logo-xynexis.png" },
+  { name: "NETCITI", sub: "INDUSTRY", type: "industry" as const, logo: "/images/partner-industry/logo-netciti.png" },
+  { name: "PT GSK", sub: "GARUDA SOLUSI..", type: "industry" as const, logo: "/images/partner-industry/logo-gsk.png" },
+  { name: "MGI", sub: "MITRA GERBANG..", type: "industry" as const, logo: "/images/partner-industry/logo-mgi.webp" },
+  { name: "Nexera", sub: "INDUSTRY", type: "industry" as const, logo: "/images/partner-industry/logo-nexera.png" },
 ];
+
+const ICON_MAP = {
+  shield: Shield,
+  building: Building2,
+  book: BookOpen,
+  grad: GraduationCap,
+};
 
 export default function HomePage() {
   const [dark, setDark] = useState(false);
@@ -168,17 +578,19 @@ export default function HomePage() {
   const [partnerFilter, setPartnerFilter] = useState<PartnerFilter>("all");
   const [selectedArea, setSelectedArea] = useState<string | null>(null);
 
+  const t = COPY[lang];
+
   const filteredNews =
     newsFilter === "all"
-      ? NEWS_ITEMS
-      : NEWS_ITEMS.filter((item) => item.type === newsFilter);
+      ? t.news.items
+      : t.news.items.filter((item) => item.type === newsFilter);
 
   const filteredPartners =
     partnerFilter === "all"
       ? PARTNERS
       : PARTNERS.filter((p) => p.type === partnerFilter);
 
-  const currentFeatured = FEATURED_DATA[featuredTab];
+  const currentFeatured = t.featured.data[featuredTab];
 
   return (
     <div
@@ -192,18 +604,14 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 flex-wrap">
               <span className="bg-[#0066FF] text-white font-semibold px-2.5 py-1 rounded text-xs tracking-wider uppercase">
-                Scholarship
+                {t.bannerBadge}
               </span>
-              <span className="text-slate-200">
-                {lang === "en"
-                  ? "100% Scholarship available for Master in AI Cybersecurity at Swiss German University."
-                  : "Beasiswa 100% tersedia untuk Magister AI Cybersecurity di Swiss German University."}
-              </span>
+              <span className="text-slate-200">{t.bannerText}</span>
               <a
                 href="#scholarship"
                 className="underline font-medium hover:text-[#3898FF] transition-colors"
               >
-                {lang === "en" ? "Apply Now" : "Daftar Sekarang"}
+                {t.bannerCta}
               </a>
             </div>
             <button
@@ -235,23 +643,23 @@ export default function HomePage() {
             <div className="leading-tight">
               <div className="font-bold text-lg tracking-tight">SecureTech</div>
               <div className="text-[11px] font-semibold tracking-widest text-[#0066FF] uppercase">
-                SGU Research Center
+                {t.nav.subtitle}
               </div>
             </div>
           </a>
 
           <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-base font-medium">
             {[
-              { label: "Home", href: "#home" },
-              { label: "About", href: "#about" },
-              { label: "Education", href: "#scholarship" },
-              { label: "Publications", href: "#news" },
-              { label: "Services", href: "#research" },
-              { label: "News", href: "#news" },
-              { label: "Collaborate", href: "#collaborate" },
+              { label: t.nav.home, href: "#home" },
+              { label: t.nav.about, href: "#about" },
+              { label: t.nav.education, href: "#scholarship" },
+              { label: t.nav.publications, href: "#news" },
+              { label: t.nav.services, href: "#research" },
+              { label: t.nav.news, href: "#news" },
+              { label: t.nav.collaborate, href: "#collaborate" },
             ].map((item) => (
               <a
-                key={item.label}
+                key={item.href + item.label}
                 href={item.href}
                 className={`whitespace-nowrap transition-colors hover:text-[#0066FF] ${
                   dark ? "text-slate-300" : "text-slate-600"
@@ -306,27 +714,26 @@ export default function HomePage() {
               {dark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </button>
 
-            {/* Login & Register dengan gaya baru */}
             <a
-              href="/login"
+              href="/auth/login"
               className={`hidden sm:inline-flex items-center px-5 py-2.5 rounded-full text-sm font-semibold border transition-all active:scale-95 ${
                 dark
                   ? "border-slate-700 text-slate-200 hover:border-[#0066FF] hover:text-[#3898FF]"
                   : "border-slate-300 text-slate-700 hover:border-[#0066FF] hover:text-[#0066FF]"
               }`}
             >
-              Login
+              {t.nav.login}
             </a>
             <a
-              href="/register"
+              href="/auth/register"
               className="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full text-sm font-semibold bg-[#0066FF] text-white hover:bg-[#0052CC] active:scale-95 transition-all shadow-sm"
             >
-              Register
+              {t.nav.register}
             </a>
           </div>
         </div>
       </header>
-      
+
       {/* Hero Section */}
       <section
         id="home"
@@ -334,7 +741,6 @@ export default function HomePage() {
           dark ? "border-slate-800" : "border-slate-200"
         }`}
       >
-        {/* Subtle Grid Background */}
         <div
           className={`pointer-events-none absolute inset-0 opacity-40 ${
             dark
@@ -353,23 +759,23 @@ export default function HomePage() {
               }`}
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#0066FF]" />
-              Swiss German University • Tangerang
+              {t.hero.badge}
             </div>
 
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
-              Cybersecurity
+              {t.hero.titleLine1}
               <br />
-              Research Center
+              {t.hero.titleLine2}
               <br />
-              <span className="text-[#0066FF]">of Excellence</span>
+              <span className="text-[#0066FF]">{t.hero.titleHighlight}</span>
             </h1>
 
             <div className="flex items-center gap-3 text-sm font-semibold">
               <span className="w-1 h-4 bg-[#0066FF] rounded-full" />
               <span>
-                SecureTech Research Center{" "}
+                {t.hero.taglinePrefix}{" "}
                 <span className={dark ? "text-slate-400" : "text-slate-500"}>
-                  | Defending Indonesia&apos;s Digital Frontier
+                  {t.hero.taglineSuffix}
                 </span>
               </span>
             </div>
@@ -379,9 +785,7 @@ export default function HomePage() {
                 dark ? "text-slate-400" : "text-slate-600"
               }`}
             >
-              {lang === "en"
-                ? "A multidisciplinary research center at Swiss German University advancing cyber deception, SOC engineering, IPv6 infrastructure, OT security, and threat intelligence with industry and government."
-                : "Pusat riset multidisiplin di Swiss German University yang mengembangkan cyber deception, rekayasa SOC, infrastruktur IPv6, keamanan OT, dan threat intelligence bersama industri dan pemerintah."}
+              {t.hero.desc}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -389,7 +793,7 @@ export default function HomePage() {
                 href="#research"
                 className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0066FF] text-white text-xs font-bold tracking-wider uppercase shadow-sm hover:bg-[#0052CC] hover:-translate-y-0.5 active:scale-95 transition-all"
               >
-                Explore Research
+                {t.hero.ctaPrimary}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
               <a
@@ -400,7 +804,7 @@ export default function HomePage() {
                     : "bg-[#070B14] border-[#070B14] text-white hover:bg-slate-800"
                 }`}
               >
-                Join Us
+                {t.hero.ctaSecondary}
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
             </div>
@@ -421,17 +825,16 @@ export default function HomePage() {
               </div>
               <div className="absolute bottom-5 left-5 right-5 text-white">
                 <div className="text-[10px] font-bold tracking-widest text-[#3898FF] uppercase mb-1.5">
-                  Featured News
+                  {t.hero.featuredLabel}
                 </div>
                 <h2 className="text-xl sm:text-2xl font-bold leading-snug mb-3">
-                  Protecting the Digital Classroom &amp; Advancing Next-Gen SOC
-                  Operations at SGU
+                  {t.hero.featuredTitle}
                 </h2>
                 <a
                   href="#news"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 group-hover:text-[#3898FF] transition-colors"
                 >
-                  Read Preview
+                  {t.hero.readPreview}
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </a>
               </div>
@@ -439,7 +842,7 @@ export default function HomePage() {
           </div>
         </div>
 
-       {/* Stats Row - Enhanced Interactive Version */}
+        {/* Stats Row */}
         <div
           className={`relative border-t transition-colors ${
             dark
@@ -455,54 +858,17 @@ export default function HomePage() {
                   : "border-slate-200/80 divide-slate-200/80 bg-white shadow-sm"
               }`}
             >
-              {[
-                {
-                  value: "06",
-                  label: "Research Areas",
-                  sub: "Core cybersecurity pillars",
-                  href: "#research",
-                  accent: false,
-                  icon: Shield,
-                },
-                {
-                  value: "12",
-                  label: "Industry Partners",
-                  sub: "Active tech collaborations",
-                  href: "#partners",
-                  accent: false,
-                  icon: Building2,
-                },
-                {
-                  value: "02",
-                  label: "Government Partners",
-                  sub: "BSSN & BRIN alignment",
-                  href: "#partners",
-                  accent: true,
-                  icon: BookOpen,
-                },
-                {
-                  value: "01",
-                  label: "Security Ops Center",
-                  sub: "Dedicated SGU SOC lab",
-                  href: "#featured",
-                  accent: false,
-                  icon: GraduationCap,
-                },
-              ].map((stat) => {
-                const Icon = stat.icon;
+              {t.stats.map((stat) => {
+                const Icon = ICON_MAP[stat.icon];
                 return (
                   <a
                     key={stat.label}
                     href={stat.href}
                     className={`group relative p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 ${
-                      dark
-                        ? "hover:bg-slate-800/60"
-                        : "hover:bg-blue-50/50"
+                      dark ? "hover:bg-slate-800/60" : "hover:bg-blue-50/50"
                     }`}
                   >
-                    {/* Top accent line on hover */}
                     <span className="absolute top-0 left-0 right-0 h-0.5 bg-[#0066FF] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-
                     <div className="flex items-start justify-between gap-2 mb-3">
                       <span
                         className={`font-mono text-3xl sm:text-4xl font-extrabold tracking-tight transition-colors ${
@@ -515,7 +881,6 @@ export default function HomePage() {
                       >
                         {stat.value}
                       </span>
-
                       <span
                         className={`w-9 h-9 rounded-xl flex items-center justify-center border transition-all duration-300 group-hover:-translate-y-0.5 ${
                           stat.accent
@@ -528,7 +893,6 @@ export default function HomePage() {
                         <Icon className="w-4 h-4" />
                       </span>
                     </div>
-
                     <div>
                       <div
                         className={`text-xs font-bold tracking-wider uppercase flex items-center justify-between ${
@@ -559,18 +923,17 @@ export default function HomePage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <div className="text-[11px] font-bold tracking-widest text-[#0066FF] uppercase mb-2">
-              Research Areas
+              {t.research.eyebrow}
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight">
-              Our work spans multiple disciplines
+              {t.research.title}
             </h2>
             <p
               className={`text-sm mt-2 max-w-xl ${
                 dark ? "text-slate-400" : "text-slate-600"
               }`}
             >
-              Unified into 6 concise interactive cards—click any research area to
-              inspect details without endless scrolling.
+              {t.research.desc}
             </p>
           </div>
           <div
@@ -580,20 +943,18 @@ export default function HomePage() {
                 : "border-slate-200 bg-slate-50 text-slate-600"
             }`}
           >
-            CLICK ANY CARD FOR FULL DETAIL
+            {t.research.hint}
           </div>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {RESEARCH_AREAS.map((area) => {
+          {t.research.areas.map((area) => {
             const isSelected = selectedArea === area.id;
             return (
               <button
                 key={area.id}
                 type="button"
-                onClick={() =>
-                  setSelectedArea(isSelected ? null : area.id)
-                }
+                onClick={() => setSelectedArea(isSelected ? null : area.id)}
                 className={`text-left group rounded-2xl overflow-hidden border transition-all duration-300 flex flex-col hover:-translate-y-1 hover:shadow-lg ${
                   isSelected
                     ? "border-[#0066FF] ring-2 ring-[#0066FF]/20"
@@ -629,7 +990,7 @@ export default function HomePage() {
                     </p>
                   </div>
                   <div className="pt-4 mt-4 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-[11px] font-bold tracking-wider text-[#0066FF] uppercase">
-                    <span>{isSelected ? "Close Preview" : "Explore Area"}</span>
+                    <span>{isSelected ? t.research.close : t.research.explore}</span>
                     <span>{isSelected ? "−" : "→"}</span>
                   </div>
                 </div>
@@ -644,10 +1005,10 @@ export default function HomePage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
             <div className="text-[11px] font-bold tracking-widest text-[#0066FF] uppercase mb-1.5">
-              Featured Research
+              {t.featured.eyebrow}
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight">
-              Flagship National Initiatives
+              {t.featured.title}
             </h2>
           </div>
 
@@ -668,7 +1029,7 @@ export default function HomePage() {
                     : "text-slate-500 hover:text-[#0066FF]"
                 }`}
               >
-                {FEATURED_DATA[key].label}
+                {t.featured.data[key].label}
               </button>
             ))}
           </div>
@@ -702,7 +1063,7 @@ export default function HomePage() {
             </ul>
             <div className="pt-2">
               <button className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold tracking-wider uppercase active:scale-95 transition-all">
-                Read the Research
+                {t.featured.cta}
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </button>
             </div>
@@ -714,52 +1075,31 @@ export default function HomePage() {
       <section
         id="collaborate"
         className={`border-y py-16 mt-8 ${
-          dark ? "border-slate-800 bg-slate-950/40" : "border-slate-200 bg-slate-50/50"
+          dark
+            ? "border-slate-800 bg-slate-950/40"
+            : "border-slate-200 bg-slate-50/50"
         }`}
       >
         <div className="max-w-7xl mx-auto px-6">
           <div className="mb-10">
             <div className="text-[11px] font-bold tracking-widest text-[#0066FF] uppercase mb-1.5">
-              Who We Work With
+              {t.collaborate.eyebrow}
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight">
-              A center built for collaboration
+              {t.collaborate.title}
             </h2>
             <p
               className={`text-sm mt-2 max-w-xl ${
                 dark ? "text-slate-400" : "text-slate-600"
               }`}
             >
-              Researchers, industry teams, public agencies, and prospective
-              students work with SecureTech in tailored ways.
+              {t.collaborate.desc}
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-5">
-            {[
-              {
-                icon: BookOpen,
-                title: "For researchers",
-                desc: "Publish with the center, join a research pillar, or propose a joint study utilizing our SOC and national honeypot infrastructure.",
-                cta: "Join Research",
-                darkIcon: false,
-              },
-              {
-                icon: Building2,
-                title: "For industry partners",
-                desc: "Validate detection and response practices, run pilots in the Tangerang IX environment, or sponsor applied cybersecurity programs.",
-                cta: "Start a Partnership",
-                darkIcon: true,
-              },
-              {
-                icon: GraduationCap,
-                title: "For prospective students",
-                desc: "Study cybersecurity and AI alongside the center, with a 100% scholarship available for the Master in AI Cybersecurity at SGU.",
-                cta: "Apply for Scholarship",
-                darkIcon: false,
-              },
-            ].map((card) => {
-              const Icon = card.icon;
+            {t.collaborate.cards.map((card) => {
+              const Icon = ICON_MAP[card.icon];
               return (
                 <div
                   key={card.title}
@@ -802,10 +1142,10 @@ export default function HomePage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <div className="text-[11px] font-bold tracking-widest text-[#0066FF] uppercase mb-1.5">
-              News &amp; Publications
+              {t.news.eyebrow}
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight">
-              Latest from the center
+              {t.news.title}
             </h2>
           </div>
 
@@ -820,13 +1160,13 @@ export default function HomePage() {
               <button
                 key={filter}
                 onClick={() => setNewsFilter(filter)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold capitalize transition-all ${
+                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
                   newsFilter === filter
                     ? "bg-[#070B14] text-white shadow-sm"
                     : "text-slate-500 hover:text-[#0066FF]"
                 }`}
               >
-                {filter}
+                {t.news.filters[filter]}
               </button>
             ))}
           </div>
@@ -867,7 +1207,7 @@ export default function HomePage() {
                   </p>
                 </div>
                 <button className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0066FF] uppercase group-hover:gap-2.5 transition-all">
-                  Read Preview
+                  {t.news.readPreview}
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -881,10 +1221,10 @@ export default function HomePage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
             <div className="text-[11px] font-bold tracking-widest text-[#0066FF] uppercase mb-1.5">
-              Our Partners
+              {t.partners.eyebrow}
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight">
-              Built with industry and government
+              {t.partners.title}
             </h2>
           </div>
 
@@ -895,11 +1235,7 @@ export default function HomePage() {
                 : "border-slate-200 bg-slate-100"
             }`}
           >
-            {[
-              { id: "all", label: "All (14)" },
-              { id: "government", label: "Government (2)" },
-              { id: "industry", label: "Industry (12)" },
-            ].map((tab) => (
+            {t.partners.tabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setPartnerFilter(tab.id as PartnerFilter)}
@@ -915,25 +1251,34 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3">
+       <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3">
           {filteredPartners.map((p) => (
             <div
               key={p.name}
-              className={`rounded-xl border px-3 py-4 text-center transition-all hover:border-[#0066FF] hover:-translate-y-0.5 ${
+              className={`rounded-xl border px-3 py-4 text-center transition-all hover:border-[#0066FF] hover:-translate-y-0.5 flex flex-col items-center justify-center gap-2 ${
                 dark
                   ? "border-slate-800 bg-slate-900/60"
                   : "border-slate-200 bg-white"
               }`}
             >
-              <div
-                className={`font-bold text-xs ${
-                  p.type === "government" ? "text-[#0066FF]" : ""
-                }`}
-              >
-                {p.name}
+              <div className="w-full h-12 rounded-lg bg-white p-1.5 flex items-center justify-center overflow-hidden">
+                <img
+                  src={p.logo}
+                  alt={p.name}
+                  className="max-h-full max-w-full object-contain"
+                />
               </div>
-              <div className="text-[9px] font-semibold tracking-wider text-slate-400 uppercase mt-1 truncate">
-                {p.sub}
+              <div>
+                <div
+                  className={`font-bold text-xs ${
+                    p.type === "government" ? "text-[#0066FF]" : ""
+                  }`}
+                >
+                  {p.name}
+                </div>
+                <div className="text-[9px] font-semibold tracking-wider text-slate-400 uppercase mt-0.5 truncate max-w-[110px]">
+                  {p.sub}
+                </div>
               </div>
             </div>
           ))}
@@ -946,19 +1291,15 @@ export default function HomePage() {
         >
           <div className="max-w-xl">
             <div className="text-[11px] font-bold tracking-widest text-[#3898FF] uppercase mb-2">
-              Education
+              {t.scholarship.eyebrow}
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold">
-              Master in AI Cybersecurity — 100% Scholarship
+              {t.scholarship.title}
             </h3>
-            <p className="text-sm text-slate-300 mt-2">
-              Take your expertise to the next level with a scholarship-supported
-              master&apos;s program at Swiss German University, taught alongside
-              the SecureTech Research Center.
-            </p>
+            <p className="text-sm text-slate-300 mt-2">{t.scholarship.desc}</p>
           </div>
           <button className="group shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold tracking-wider uppercase shadow-lg shadow-[#0066FF]/20 active:scale-95 transition-all">
-            Apply Now
+            {t.scholarship.cta}
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </button>
         </div>
@@ -973,16 +1314,14 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <h2 className="text-2xl font-extrabold tracking-tight">
-              Join our research community
+              {t.community.title}
             </h2>
             <p
               className={`text-sm mt-1.5 max-w-lg ${
                 dark ? "text-slate-400" : "text-slate-600"
               }`}
             >
-              We&apos;re always looking for talented researchers, students, and
-              collaborators who share our passion for defending Indonesia&apos;s
-              digital frontier.
+              {t.community.desc}
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -993,10 +1332,10 @@ export default function HomePage() {
                   : "border-slate-300 bg-white"
               }`}
             >
-              Meet the Center
+              {t.community.ctaSecondary}
             </button>
             <button className="px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase bg-[#070B14] text-white border border-slate-700 hover:bg-[#0066FF] hover:border-[#0066FF] active:scale-95 transition-all">
-              Apply for Fellowship
+              {t.community.ctaPrimary}
             </button>
           </div>
         </div>
@@ -1015,28 +1354,26 @@ export default function HomePage() {
                   SecureTech Research Center
                 </div>
                 <div className="text-[11px] text-[#3898FF]">
-                  Defending Indonesia&apos;s Digital Frontier
+                  {t.footer.tagline}
                 </div>
               </div>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              The Cybersecurity Research Center of Excellence at Swiss German
-              University — advancing honeypot, SOC, IPv6, OT security, and threat
-              intelligence research.
+              {t.footer.desc}
             </p>
           </div>
 
           <div className="md:col-span-3 space-y-2 text-xs">
             <div className="text-[10px] font-bold tracking-widest text-slate-500 uppercase mb-3">
-              Explore
+              {t.footer.exploreTitle}
             </div>
-            {["Research", "Featured", "News", "Partners"].map((link) => (
-              <div key={link}>
+            {t.footer.exploreLinks.map((link) => (
+              <div key={link.label}>
                 <a
-                  href={`#${link.toLowerCase()}`}
+                  href={link.href}
                   className="text-slate-300 hover:text-[#3898FF] transition-colors"
                 >
-                  {link}
+                  {link.label}
                 </a>
               </div>
             ))}
@@ -1044,7 +1381,7 @@ export default function HomePage() {
 
           <div className="md:col-span-4 space-y-2 text-xs">
             <div className="text-[10px] font-bold tracking-widest text-slate-500 uppercase mb-3">
-              Center Location
+              {t.footer.locationTitle}
             </div>
             <p className="text-slate-300 leading-relaxed">
               Swiss German University (SGU)
@@ -1066,9 +1403,7 @@ export default function HomePage() {
         <div className="border-t border-slate-800/80 py-4 px-6">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between gap-2 text-[10px] text-slate-500 uppercase tracking-wider">
             <span>© 2026 SecureTech • Swiss German University</span>
-            <span className="text-[#3898FF]">
-              White + SGU Blue + Black • ID/EN &amp; Light/Night Mode
-            </span>
+            <span className="text-[#3898FF]">{t.footer.bottomNote}</span>
           </div>
         </div>
       </footer>
