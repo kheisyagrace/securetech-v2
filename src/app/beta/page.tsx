@@ -119,7 +119,7 @@ const COPY = {
           tag: "NETWORK INFRASTRUCTURE",
           title: "IPv6 Development",
           desc: "Supporting Indonesia's 31% IPv6 adoption target by 2030 via Netciti & Tangerang IX.",
-          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=800&q=80",
+          img: "/images/ipv6.png",
         },
         {
           id: "ot",
@@ -133,7 +133,7 @@ const COPY = {
           tag: "CYBER EDUCATION",
           title: "Learning Management Platform",
           desc: "Accessible, data-driven, outcome-oriented lifelong learning and cybersecurity upskilling.",
-          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=800&q=80",
+          img: "/images/ipv6.png",
         },
         {
           id: "intel",
@@ -159,7 +159,7 @@ const COPY = {
             "Incident response and readiness",
             "SOC governance and measurement",
           ],
-          img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80",
+          img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&/images/ipv6.png&q=80",
         },
         honeypot: {
           label: "Honeypot",
@@ -171,7 +171,7 @@ const COPY = {
             "Automated IOC enrichment via MISP",
             "Real-time attack pattern correlation",
           ],
-          img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80",
+          img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&/images/ipv6.png&q=80",
         },
         ipv6: {
           label: "IPv6 / Tangerang IX",
@@ -183,7 +183,7 @@ const COPY = {
             "RPKI & BGP routing hygiene research",
             "National adoption benchmarking toward 2030",
           ],
-          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=1000&q=80",
+          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&/images/ipv6.png&q=80",
         },
       },
     },
@@ -239,7 +239,7 @@ const COPY = {
           title:
             "Accelerating Indonesia's 2030 IPv6 Readiness Through Tangerang IX",
           desc: "How SGU and Netciti collaborate on network engineering research to reach Indonesia's 31% IPv6 adoption goal.",
-          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=800&q=80",
+          img: "/images/ipv6.png",
         },
         {
           id: 3,
@@ -381,7 +381,7 @@ const COPY = {
           tag: "INFRASTRUKTUR JARINGAN",
           title: "Pengembangan IPv6",
           desc: "Mendukung target adopsi IPv6 Indonesia 31% pada 2030 melalui Netciti & Tangerang IX.",
-          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=800&q=80",
+          img: "/images/ipv6.png",
         },
         {
           id: "ot",
@@ -395,7 +395,7 @@ const COPY = {
           tag: "EDUKASI SIBER",
           title: "Platform Manajemen Pembelajaran",
           desc: "Pembelajaran sepanjang hayat dan peningkatan keahlian keamanan siber yang mudah diakses dan berbasis data.",
-          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=800&q=80",
+          img: "/images/ipv6.png",
         },
         {
           id: "intel",
@@ -421,7 +421,7 @@ const COPY = {
             "Respons insiden dan kesiapsiagaan",
             "Tata kelola dan pengukuran kinerja SOC",
           ],
-          img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80",
+          img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&/images/ipv6.png&q=80",
         },
         honeypot: {
           label: "Honeypot",
@@ -433,7 +433,7 @@ const COPY = {
             "Pengayaan IOC otomatis melalui MISP",
             "Korelasi pola serangan secara real-time",
           ],
-          img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80",
+          img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&/images/ipv6.png&q=80",
         },
         ipv6: {
           label: "IPv6 / Tangerang IX",
@@ -445,7 +445,7 @@ const COPY = {
             "Riset higienitas routing RPKI & BGP",
             "Tolok ukur adopsi nasional menuju 2030",
           ],
-          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=1000&q=80",
+          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&/images/ipv6.png&q=80",
         },
       },
     },
@@ -501,7 +501,7 @@ const COPY = {
           title:
             "Mempercepat Kesiapan IPv6 Indonesia 2030 Melalui Tangerang IX",
           desc: "Bagaimana SGU dan Netciti berkolaborasi dalam riset rekayasa jaringan untuk mencapai target adopsi IPv6 Indonesia sebesar 31%.",
-          img: "https://images.unsplash.com/photo-1544197151-b957b52d0044?auto=format&fit=crop&w=800&q=80",
+          img: "/images/ipv6.png",
         },
         {
           id: 3,
@@ -865,7 +865,7 @@ export default function HomePage() {
           <div className="lg:col-span-6">
             <div className="relative rounded-2xl overflow-hidden bg-[#070B14] shadow-xl group cursor-pointer border border-slate-800">
               <img
-                src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80"
+                src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&/images/ipv6.png&q=80"
                 alt="SGU SOC Lab"
                 className="w-full h-[320px] sm:h-[360px] object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"
               />
